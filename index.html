@@ -20,6 +20,7 @@
       --accent-dark: #059669;
       --gold: #f59e0b;
       --sky: #38bdf8;
+      --purple: #a855f7;
       --danger: #ef4444;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -221,6 +222,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 6px;
     }
 
     .card-title {
@@ -378,6 +380,12 @@
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
+    .btn-purple {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
+    }
+
     .btn-sub {
       background: var(--bg-card-alt);
       color: var(--text-main);
@@ -443,6 +451,113 @@
     .zone-promo { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
     .zone-champ { background: rgba(245, 158, 11, 0.28); color: #fcd34d; }
     .zone-releg { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+
+    /* Squad / Roster & Scout */
+    .cap-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cap-pill {
+      flex: 1;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .cap-pill.full {
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+
+    .scout-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .scout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+    .player-row:last-child { margin-bottom: 0; }
+
+    .pos-tag {
+      display: inline-block;
+      width: 28px;
+      text-align: center;
+      padding: 2px 0;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .pos-FW { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .pos-MF { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .pos-DF { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .pos-GK { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .rk-S { background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; }
+    .rk-A { background: rgba(245, 158, 11, 0.25); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.5); }
+    .rk-B { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .rk-C { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .rk-D { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .rk-UNK { background: rgba(168, 85, 247, 0.28); color: #e9d5ff; border: 1px dashed rgba(168, 85, 247, 0.7); }
+
+    .foreign-tag {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-left: 4px;
+    }
+
+    .release-btn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .release-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
 
     /* Upgrade & Tactics */
     .pill-group {
@@ -565,7 +680,7 @@
     .res-D { background: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
     .res-L { background: rgba(239, 68, 68, 0.22); color: #f87171; }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (4 Tabs) */
     .bottom-nav {
       position: absolute;
       bottom: 0;
@@ -576,8 +691,8 @@
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
       z-index: 25;
     }
 
@@ -591,7 +706,7 @@
       justify-content: center;
       gap: 2px;
       padding: 5px 0;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
       position: relative;
@@ -600,16 +715,16 @@
       color: var(--accent);
     }
     .nav-icon {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1;
     }
 
     .nav-dot {
       position: absolute;
       top: 4px;
-      right: calc(50% - 16px);
-      width: 8px;
-      height: 8px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #f59e0b;
       box-shadow: 0 0 8px #f59e0b;
@@ -736,6 +851,23 @@
       gap: 6px;
       margin-bottom: 10px;
     }
+
+    .offseason-list {
+      text-align: left;
+      background: rgba(6, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .offseason-list div {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .offseason-list div:last-child { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -847,7 +979,48 @@
         </div>
       </section>
 
-      <!-- TAB 2: UPGRADE & TACTICS -->
+      <!-- TAB 2: SQUAD & SCOUT -->
+      <section class="tab-pane" id="pane-squad">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔭 新規選手スカウト（5試合出場で能力判明）</div>
+            <span style="font-size:11px; font-weight:800; color:var(--gold);" id="squadPtsDisplay">350 PT</span>
+          </div>
+
+          <div class="cap-bar">
+            <div class="cap-pill" id="rosterCapPill">
+              <span>在籍枠</span>
+              <span id="rosterCapText">16 / 18名</span>
+            </div>
+            <div class="cap-pill" id="foreignCapPill">
+              <span>外国籍枠</span>
+              <span id="foreignCapText">1 / 3名</span>
+            </div>
+          </div>
+
+          <div class="scout-box">
+            <div style="font-size:11px; color:#e9d5ff; font-weight:700;">
+              🎰 獲得直後は能力値・ランクが「？？？（未査定）」状態！公式戦を<strong>5試合</strong>消化すると真のランク（S〜D）が判明します。枠が満員の場合は先に選手を退団させてください。
+            </div>
+            <div class="scout-grid">
+              <button class="btn btn-primary" style="padding:9px 8px; font-size:11px;" id="btnScoutDomestic">
+                🇯🇵 国内スカウト (220 PT)
+              </button>
+              <button class="btn btn-purple" style="padding:9px 8px; font-size:11px;" id="btnScoutForeign">
+                🌍 外国籍助っ人 (380 PT)
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size:11px; color:var(--text-sub); margin-bottom:6px; display:flex; justify-content:space-between;">
+            <span>在籍選手一覧（上位11名の平均＋施設が戦力に反映）</span>
+            <span>最低14名維持</span>
+          </div>
+          <div id="rosterList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: UPGRADE & TACTICS -->
       <section class="tab-pane" id="pane-upgrade">
         <div class="card">
           <div class="card-header">
@@ -872,14 +1045,14 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚡ 選手育成・クラブ施設投資</div>
+            <div class="card-title">⚡ チーム練習・クラブ施設投資</div>
             <span style="font-size:12px; font-weight:800; color:var(--gold);" id="upgPtsDisplay">所持: 350 PT</span>
           </div>
           <div id="upgradeList"></div>
         </div>
       </section>
 
-      <!-- TAB 3: HISTORY & RECORDS -->
+      <!-- TAB 4: HISTORY & RECORDS -->
       <section class="tab-pane" id="pane-history">
         <div class="record-hero">
           <div style="font-size:11px; color:var(--gold); font-weight:800; letter-spacing:0.06em;">🏆 歴代最速 J1優勝レコード</div>
@@ -907,11 +1080,16 @@
       </section>
     </main>
 
-    <!-- Bottom Tab Navigation -->
+    <!-- Bottom Tab Navigation (4 Tabs) -->
     <nav class="bottom-nav">
       <button class="nav-item active" data-tab="match">
         <span class="nav-icon">⚽</span>
         <span>試合・順位</span>
+      </button>
+      <button class="nav-item" data-tab="squad">
+        <span class="nav-dot" id="squadDot"></span>
+        <span class="nav-icon">👥</span>
+        <span>選手・獲得</span>
       </button>
       <button class="nav-item" data-tab="upgrade">
         <span class="nav-dot" id="upgDot"></span>
@@ -937,16 +1115,16 @@
           <button class="btn btn-primary" style="width:100%; padding:9px 12px;" id="btnResumeSave">▶ このクラブの続きから再開する</button>
         </div>
 
-        <label class="field-label" for="prefSelect">ホームタウン抽選（都道府県指定可）</label>
+        <label class="field-label" for="prefSelect">ホームタウン抽選（デフォルト：北海道スタート）</label>
         <select class="form-select" id="prefSelect">
           <option value="ALL">全国47都道府県からランダム抽選</option>
         </select>
 
         <div class="preview-club-box">
-          <div class="preview-pref" id="prevPref">兵庫県 姫路市</div>
-          <div class="preview-name" id="prevClubName">姫路カステッロ FC</div>
-          <div class="preview-origin" id="prevOrigin">由来：カステッロ（イタリア語で「城」＝世界遺産・姫路城）</div>
-          <div class="preview-specialty" id="prevSpecialty">地域の特産・象徴：姫路城・白鷺城・姫路おでん</div>
+          <div class="preview-pref" id="prevPref">北海道 小樽市</div>
+          <div class="preview-name" id="prevClubName">小樽ヴェトロ FC</div>
+          <div class="preview-origin" id="prevOrigin">由来：ヴェトロ（イタリア語で「ガラス」＝小樽ガラス工芸）</div>
+          <div class="preview-specialty" id="prevSpecialty">地域の特産・象徴：ガラス工芸・運河・小樽寿司</div>
         </div>
 
         <label class="field-label">都市とクラブ愛称の語順</label>
@@ -980,13 +1158,14 @@
       </div>
     </div>
 
-    <!-- Season End / Game Over / J1 Champion Modal -->
+    <!-- Season End / Offseason Moves / Game Over / J1 Champion Modal -->
     <div class="overlay" id="eventOverlay">
       <div class="modal-box" style="text-align:center;">
         <div style="font-size:36px; margin-bottom:6px;" id="evIcon">🏆</div>
         <div class="modal-title" id="evTitle">シーズン終了</div>
         <div class="modal-sub" id="evDesc">結果メッセージ</div>
-        <div style="background:var(--bg-card-alt); border-radius:10px; padding:10px; margin-bottom:14px; font-size:12px;" id="evStats"></div>
+        <div style="background:var(--bg-card-alt); border-radius:10px; padding:10px; margin-bottom:10px; font-size:12px;" id="evStats"></div>
+        <div class="offseason-list" id="evOffseasonBox" style="display:none; margin-bottom:12px;"></div>
         <button class="btn btn-primary" style="width:100%;" id="evActionBtn">次のシーズンへ進む</button>
       </div>
     </div>
@@ -996,10 +1175,13 @@
     (function() {
       "use strict";
 
-      const SAVE_KEY = "j_road_sim_save_v3";
+      const SAVE_KEY = "j_road_sim_save_v4";
       const RECORD_KEY = "j_road_sim_record_v1";
+      const MAX_SQUAD = 18;
+      const MIN_SQUAD = 14;
+      const MAX_FOREIGN = 3;
 
-      // 全国47都道府県（実在J1/J2/J3ホームタウン除外）の特産・象徴を欧州風サッカークラブ愛称に昇華した75都市データ
+      // 全国47都道府県（実在J1/J2/J3ホームタウン除外）75都市データ
       const CITIES_47 = [
         { pref: "北海道", city: "小樽", feat: "ガラス工芸・運河・小樽寿司",
           cores: [
@@ -1149,7 +1331,7 @@
         { pref: "長野県", city: "上田", feat: "上田城・真田赤備え・信州紬",
           cores: [
             { name: "ロッソ", origin: "イタリア語で「赤」＝真田幸村の伝説・真田赤備え" },
-            { name: "六文銭（セイス）", origin: "スペイン語で「6」＝真田家の家紋・六文銭" }
+            { name: "セイス", origin: "スペイン語で「6（六文銭）」＝真田家の家紋・六文銭" }
           ]},
         { pref: "岐阜県", city: "高山", feat: "飛騨高山古い町並み・飛騨牛・高山祭",
           cores: [
@@ -1199,7 +1381,7 @@
         { pref: "滋賀県", city: "甲賀", feat: "甲賀流忍者・信楽焼たぬき・朝宮茶",
           cores: [
             { name: "フューマ", origin: "イタリア語で「煙幕・霧」＝甲賀流忍術の秘技" },
-            { name: "タヌキ（プロキオン）", origin: "ラテン語由来＝信楽焼の象徴・福を呼ぶたぬき" }
+            { name: "プロキオン", origin: "ラテン語由来＝信楽焼の象徴・福を呼ぶたぬき" }
           ]},
         { pref: "京都府", city: "宇治", feat: "宇治茶・平等院鳳凰堂・源氏物語",
           cores: [
@@ -1274,7 +1456,7 @@
         { pref: "山口県", city: "下関", feat: "関門海峡・とらふぐ・巌流島",
           cores: [
             { name: "ストレット", origin: "イタリア語で「海峡」＝本州と九州を結ぶ関門海峡" },
-            { name: "フグ（グローボ）", origin: "イタリア語で「球体」＝下関の代名詞・とらふぐ" }
+            { name: "グローボ", origin: "イタリア語で「球体」＝下関の代名詞・とらふぐ" }
           ]},
         { pref: "徳島県", city: "鳴門", feat: "鳴門の渦潮・鳴門金時・大鳴門橋",
           cores: [
@@ -1319,12 +1501,12 @@
         { pref: "長崎県", city: "佐世保", feat: "九十九島・佐世保バーガー・ハウステンボス",
           cores: [
             { name: "イゾレ", origin: "イタリア語で「島々」＝リアス海岸に浮かぶ九十九島" },
-            { name: "オランダ（ネーデル）", origin: "異国情緒あふれる街並みと港町・佐世保" }
+            { name: "ネーデル", origin: "異国情緒あふれる街並みと港町・佐世保" }
           ]},
         { pref: "熊本県", city: "天草", feat: "天草五橋・イルカウォッチング・世界遺産崎津集落",
           cores: [
             { name: "デルフィーノ", origin: "イタリア語で「イルカ」＝野生のイルカが泳ぐ天草の海" },
-            { name: "チンクエ・ポンティ", origin: "イタリア語で「五つの橋」＝九州本土と結ぶ天草五橋" }
+            { name: "ポンティ", origin: "イタリア語で「五つの橋」＝九州本土と結ぶ天草五橋" }
           ]},
         { pref: "熊本県", city: "阿蘇", feat: "阿蘇山カルデラ・あか牛・草千里",
           cores: [
@@ -1373,30 +1555,36 @@
           ]}
       ];
 
-      // 実在Jクラブと一切類似しない完全架空の59クラブ（J1:20, J2:20, J3:19）
-      const RIVAL_NAMES = {
-        J1: [
-          "千代田インペリアル FC", "武蔵野フロンティア SC", "阿倍野スカイスクレイパー FC", "三河メカニクス SC",
-          "駿河ベイサイド FC", "播磨キャッスルズ SC", "安芸マリンズ FC", "筑紫フェニックス SC",
-          "陸奥グランデ FC", "越後スノーピークス SC", "相模オーシャンズ FC", "摂津ブルワーズ SC",
-          "肥後サンライズ FC", "伊予シトラス SC", "信濃アルプス FC", "常陸コスモス SC",
-          "紀伊フォレスト FC", "豊後ホットスプリング SC", "薩摩ボルケーノ FC", "琉球ハイビスカス FC"
-        ],
-        J2: [
-          "下総エアポート FC", "上総サーファーズ SC", "多摩ヒルズ FC", "両毛ウィーバーズ SC",
-          "甲斐ヴィンヤード FC", "加賀ゴールドリーフ SC", "越前ダイナソーズ FC", "美濃セラミックス SC",
-          "遠州メロディ FC", "伊勢パールベイ SC", "近江レイカーズ FC", "丹波チェスナッツ SC",
-          "但馬ストークス FC", "吉備ピーチズ SC", "周防ブリッジ FC", "阿波インディゴ SC",
-          "讃岐ヌードルズ FC", "土佐カツオズ SC", "肥前セラミック FC", "日向フェニックス SC"
-        ],
-        J3: [
-          "道東オホーツク FC", "津軽ねぶた SC", "南部アイアンワークス FC", "羽後ライスフィールズ SC",
-          "庄内チェリーズ FC", "磐城スパリゾート SC", "那須ハイランド FC", "上州ダルマズ SC",
-          "秩父ジオパーク FC", "房総マリンパーク SC", "湘南サンセット FC", "頸城ホワイトアウト SC",
-          "能登キリコズ FC", "若狭フィッシャーマン SC", "飛騨タカヤマクラフト FC", "志摩リアス SC",
-          "山陰サンドデューンズ FC", "石見シルバーマイン SC", "大隅ロケット FC"
-        ]
-      };
+      // 架空選手名データベース
+      const JP_LAST_NAMES = [
+        "佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺", "山本", "中村", "小林", "加藤",
+        "吉田", "山田", "佐々木", "山口", "松本", "井上", "木村", "林", "斎藤", "清水",
+        "山崎", "森", "池田", "橋本", "阿部", "石川", "山下", "中島", "石井", "小川",
+        "前田", "岡田", "長谷川", "藤田", "後藤", "近藤", "村上", "遠藤", "青木", "坂本",
+        "斉藤", "福田", "太田", "西村", "藤井", "金子", "岡本", "藤原", "三浦", "中野",
+        "原田", "小野", "竹内", "田村", "中山", "和田", "石田", "上田", "森田", "原",
+        "柴田", "酒井", "工藤", "横山", "宮崎", "宮本", "内田", "高木", "安藤", "谷口",
+        "大野", "丸山", "今井", "高田", "藤本", "武田", "村田", "上野", "杉山", "増田"
+      ];
+
+      const JP_FIRST_NAMES = [
+        "蓮", "陽翔", "湊", "蒼", "樹", "悠真", "大翔", "律", "朝陽", "健太",
+        "翔太", "拓海", "直樹", "大輔", "和也", "達也", "誠", "亮", "翼", "大地",
+        "海斗", "陸", "颯太", "悠斗", "陽向", "伊吹", "結翔", "大和", "隼人", "涼介",
+        "俊介", "慎吾", "祐介", "圭佑", "剛", "純", "光", "司", "修平", "竜也",
+        "一樹", "智也", "雅人", "秀樹", "裕太", "康平", "航", "奏汰", "碧", "颯"
+      ];
+
+      const FOREIGN_NAMES = [
+        "カルロス・シウバ", "ルーカス・オリベイラ", "マテウス・サントス", "ガブリエル・コスタ",
+        "ラファエル・リマ", "チアゴ・ペレイラ", "ブルーノ・フェレイラ", "ディエゴ・ロドリゲス",
+        "フェリペ・アルメイダ", "ロドリゴ・ゴメス", "マルコス・ソウザ", "レオナルド・アウベス",
+        "アレックス・メンデス", "セバスチャン・ミュラー", "ルーカス・シュミット", "マルコ・ロッシ",
+        "ロレンツォ・ビアンキ", "ダニエル・ガルシア", "パブロ・マルティネス", "ハビエル・ロペス",
+        "ニコラ・ペトロヴィッチ", "ルカ・コヴァチ", "イヴァン・ホルヴァト", "パク・ジフン",
+        "キム・ミンジェ", "チョン・ウヨン", "イ・スンウ", "サミュエル・メンサー",
+        "エマニュエル・ボアテング", "ケビン・ディアス", "ジョアン・カルヴァーリョ", "ペドロ・エンリケ"
+      ];
 
       const FORMATIONS = {
         "4-4-2": [
@@ -1427,21 +1615,21 @@
       };
 
       const UPGRADE_DEFS = [
-        { id: "fw", name: "FW 攻撃陣強化", desc: "決定力・シュート成功率アップ", baseCost: 120, scale: 1.32 },
-        { id: "mf", name: "MF 中盤支配強化", desc: "ボール保持・パス供給力アップ", baseCost: 120, scale: 1.32 },
-        { id: "df", name: "DF 守備ライン強化", desc: "相手の決定機ブロック率アップ", baseCost: 120, scale: 1.32 },
-        { id: "gk", name: "GK 守護神育成", desc: "枠内シュートセーブ率アップ", baseCost: 110, scale: 1.30 },
+        { id: "fw", name: "FW 攻撃戦術トレーニング", desc: "決定力・シュート成功率アップ", baseCost: 120, scale: 1.32 },
+        { id: "mf", name: "MF ポゼッション強化", desc: "ボール保持・パス供給力アップ", baseCost: 120, scale: 1.32 },
+        { id: "df", name: "DF 組織守備トレーニング", desc: "相手の決定機ブロック率アップ", baseCost: 120, scale: 1.32 },
+        { id: "gk", name: "GK ゴールキーパー指導", desc: "枠内シュートセーブ率アップ", baseCost: 110, scale: 1.30 },
         { id: "stadium", name: "ホームスタジアム拡張", desc: "勝利時のサポーター増加量アップ", baseCost: 180, scale: 1.40 },
         { id: "pr", name: "地域密着プロモーション", desc: "試合ごとの獲得PTボーナス倍率上昇", baseCost: 160, scale: 1.38 }
       ];
 
-      // Draft state for setup modal (default: 姫路カステッロ FC)
-      const defaultHimeji = CITIES_47.find((c) => c.city === "姫路") || CITIES_47[0];
-      let draftCity = defaultHimeji;
-      let draftCoreObj = defaultHimeji.cores[0];
+      // Draft state for setup modal (default: 北海道)
+      const defaultHokkaido = CITIES_47.find((c) => c.pref === "北海道") || CITIES_47[0];
+      let draftCity = defaultHokkaido;
+      let draftCoreObj = defaultHokkaido.cores[0];
       let draftOrder = "cityFirst"; // cityFirst | teamFirst
-      let draftAffix = "FC"; // FC | SC | ユナイテッド | シティ | アスレチック | アルビオン | NONE
-      let draftAffixPos = "suffix"; // suffix | prefix | none
+      let draftAffix = "FC";
+      let draftAffixPos = "suffix";
 
       let state = null;
 
@@ -1522,6 +1710,8 @@
           opt.textContent = p;
           sel.appendChild(opt);
         });
+        // デフォルトは北海道からスタート
+        sel.value = "北海道";
       }
 
       function buildClubName(cityObj, coreName, order, affix, affixPos) {
@@ -1570,6 +1760,105 @@
         });
       }
 
+      // 選択されなかった都市から59の他クラブ名をランダム生成（FC/SC/ユナイテッド等もランダム付与・付与なし含む）
+      function generateRivalClubNames(excludedCityName) {
+        const availableCities = CITIES_47.filter((c) => c.city !== excludedCityName);
+        // シャッフル
+        for (let i = availableCities.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = availableCities[i];
+          availableCities[i] = availableCities[j];
+          availableCities[j] = tmp;
+        }
+
+        const affixes = ["FC", "SC", "ユナイテッド", "シティ", "アスレチック", "アルビオン", "NONE", "NONE"];
+        const usedNames = new Set();
+        const result = [];
+
+        for (let i = 0; i < 62; i++) {
+          const cityObj = availableCities[i % availableCities.length];
+          const coreObj = cityObj.cores[i % cityObj.cores.length];
+          const order = Math.random() < 0.72 ? "cityFirst" : "teamFirst";
+          const affix = affixes[Math.floor(Math.random() * affixes.length)];
+          let pos = "none";
+          if (affix !== "NONE") {
+            pos = Math.random() < 0.78 ? "suffix" : "prefix";
+          }
+          let name = buildClubName(cityObj, coreObj.name, order, affix, pos);
+          if (usedNames.has(name)) {
+            name = `${cityObj.city}${coreObj.name} ユナイテッド`;
+          }
+          usedNames.add(name);
+          result.push(name);
+        }
+        return result;
+      }
+
+      // 選手生成・ランク判定
+      function getRankFromOvr(ovr) {
+        if (ovr >= 82) return "S";
+        if (ovr >= 72) return "A";
+        if (ovr >= 62) return "B";
+        if (ovr >= 52) return "C";
+        return "D";
+      }
+
+      function generatePlayerName(isForeign, existingNames) {
+        for (let attempt = 0; attempt < 40; attempt++) {
+          let name;
+          if (isForeign) {
+            name = FOREIGN_NAMES[Math.floor(Math.random() * FOREIGN_NAMES.length)];
+          } else {
+            const ln = JP_LAST_NAMES[Math.floor(Math.random() * JP_LAST_NAMES.length)];
+            const fn = JP_FIRST_NAMES[Math.floor(Math.random() * JP_FIRST_NAMES.length)];
+            name = `${ln} ${fn}`;
+          }
+          if (!existingNames.has(name)) {
+            existingNames.add(name);
+            return name;
+          }
+        }
+        return isForeign ? `カルロス・Jr.${Math.floor(Math.random() * 99)}` : `佐藤 健太${Math.floor(Math.random() * 99)}`;
+      }
+
+      function createPlayer(pos, isForeign, ovr, gamesPlayed, existingNames) {
+        return {
+          id: "PL_" + Math.random().toString(36).slice(2, 9),
+          name: generatePlayerName(isForeign, existingNames),
+          pos,
+          isForeign,
+          ovr,
+          gamesPlayed // 5未満なら能力・ランク非公開（ギャンブル要素）
+        };
+      }
+
+      function createInitialSquad() {
+        const existingNames = new Set();
+        const squad = [];
+        const plan = [
+          { pos: "GK", f: false, ovr: 52 },
+          { pos: "GK", f: false, ovr: 46 },
+          { pos: "DF", f: false, ovr: 53 },
+          { pos: "DF", f: false, ovr: 51 },
+          { pos: "DF", f: false, ovr: 49 },
+          { pos: "DF", f: false, ovr: 48 },
+          { pos: "DF", f: false, ovr: 45 },
+          { pos: "MF", f: false, ovr: 54 },
+          { pos: "MF", f: false, ovr: 52 },
+          { pos: "MF", f: false, ovr: 50 },
+          { pos: "MF", f: false, ovr: 47 },
+          { pos: "MF", f: false, ovr: 45 },
+          { pos: "FW", f: true,  ovr: 58 }, // 初期外国籍助っ人1名
+          { pos: "FW", f: false, ovr: 51 },
+          { pos: "FW", f: false, ovr: 49 },
+          { pos: "FW", f: false, ovr: 46 }
+        ];
+        plan.forEach((p) => {
+          squad.push(createPlayer(p.pos, p.f, p.ovr, 5, existingNames));
+        });
+        return squad;
+      }
+
       function generateSchedule(teamIds) {
         const teams = teamIds.slice();
         const n = teams.length;
@@ -1595,7 +1884,7 @@
         return rounds.concat(secondHalf);
       }
 
-      function createDivisionData(divName, userClubName) {
+      function createDivisionData(divName, userClubName, rivalSlice) {
         const clubs = [];
         if (divName === "J3") {
           clubs.push({
@@ -1606,10 +1895,9 @@
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
           });
         }
-        const rivals = RIVAL_NAMES[divName];
         const baseRange = divName === "J1" ? [74, 88] : divName === "J2" ? [61, 74] : [47, 60];
-        rivals.forEach((rName, idx) => {
-          const ovr = Math.round(baseRange[0] + ((baseRange[1] - baseRange[0]) * idx) / (rivals.length - 1) + (Math.random() * 4 - 2));
+        rivalSlice.forEach((rName, idx) => {
+          const ovr = Math.round(baseRange[0] + ((baseRange[1] - baseRange[0]) * idx) / (rivalSlice.length - 1) + (Math.random() * 4 - 2));
           clubs.push({
             id: `${divName}_${idx}`,
             name: rName,
@@ -1625,6 +1913,8 @@
 
       function startNewCampaign() {
         const clubName = buildClubName(draftCity, draftCoreObj.name, draftOrder, draftAffix, draftAffixPos);
+        const rivalPool = generateRivalClubNames(draftCity.city);
+
         state = {
           clubName,
           city: draftCity.city,
@@ -1634,14 +1924,16 @@
           year: 1,
           week: 1,
           fans: 1200,
-          points: 350,
+          points: 400,
           formation: "4-4-2",
           tactic: "balanced",
           levels: { fw: 1, mf: 1, df: 1, gk: 1, stadium: 1, pr: 1 },
+          squad: createInitialSquad(),
+          rivalPool,
           divisions: {
-            J1: createDivisionData("J1", clubName),
-            J2: createDivisionData("J2", clubName),
-            J3: createDivisionData("J3", clubName)
+            J1: createDivisionData("J1", clubName, rivalPool.slice(0, 20)),
+            J2: createDivisionData("J2", clubName, rivalPool.slice(20, 40)),
+            J3: createDivisionData("J3", clubName, rivalPool.slice(40, 59))
           },
           seasonHistory: [],
           recentMatches: []
@@ -1653,11 +1945,16 @@
         renderAll();
       }
 
+      // 在籍選手上位11名の平均能力 + 練習施設レベルから総合戦力を算出
       function getUserOvr() {
-        if (!state) return 50;
+        if (!state || !state.squad || state.squad.length === 0) return 50;
+        const sortedOvrs = state.squad.map((p) => p.ovr).sort((a, b) => b - a);
+        const top11 = sortedOvrs.slice(0, Math.min(11, sortedOvrs.length));
+        const squadAvg = top11.reduce((acc, v) => acc + v, 0) / top11.length;
+
         const lv = state.levels;
-        const avgPlayer = (lv.fw + lv.mf + lv.df + lv.gk) / 4;
-        return Math.min(99, Math.round(48 + (avgPlayer - 1) * 2.35));
+        const facilityBonus = ((lv.fw + lv.mf + lv.df + lv.gk) / 4 - 1) * 1.45;
+        return Math.min(99, Math.round(squadAvg + facilityBonus));
       }
 
       function getUpgradeCost(def) {
@@ -1811,6 +2108,14 @@
         drawPitch();
       }
 
+      function getRandomScorerName() {
+        if (!state || !state.squad || state.squad.length === 0) return "エースストライカー";
+        const attackers = state.squad.filter((p) => p.pos === "FW" || p.pos === "MF");
+        const pool = attackers.length > 0 ? attackers : state.squad;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        return chosen.name;
+      }
+
       function generateMatchScript(homeOvr, awayOvr, isUserHome) {
         const tacMod = state.tactic === "attacking" ? { att: 1.16, def: 0.86 }
           : state.tactic === "defensive" ? { att: 0.85, def: 1.18 }
@@ -1843,19 +2148,21 @@
 
         const events = [];
         for (let i = 0; i < homeGoals; i++) {
+          const scorer = isUserHome ? `（${getRandomScorerName()}）` : "";
           events.push({
             min: Math.floor(4 + Math.random() * 85),
             side: "home",
             type: "goal",
-            text: `⚽ ${matchSim.homeName} ゴール！！見事な崩しからネットを揺らした！`
+            text: `⚽ ${matchSim.homeName}${scorer} ゴール！！ネットを揺らした！`
           });
         }
         for (let i = 0; i < awayGoals; i++) {
+          const scorer = !isUserHome ? `（${getRandomScorerName()}）` : "";
           events.push({
             min: Math.floor(4 + Math.random() * 85),
             side: "away",
             type: "goal",
-            text: `⚽ ${matchSim.awayName} ゴール！鋭い攻撃で得点を奪った！`
+            text: `⚽ ${matchSim.awayName}${scorer} ゴール！鋭い攻撃から得点！`
           });
         }
 
@@ -2074,6 +2381,17 @@
           });
         });
 
+        // 在籍選手の出場カウント進行（5試合目で能力・ランク判明！）
+        const revealedPlayers = [];
+        state.squad.forEach((pl) => {
+          if (pl.gamesPlayed < 5) {
+            pl.gamesPlayed++;
+            if (pl.gamesPlayed === 5) {
+              revealedPlayers.push(`${pl.name}（ランク${getRankFromOvr(pl.ovr)} / OVR ${pl.ovr}）`);
+            }
+          }
+        });
+
         const mult = getPointMultiplier();
         const stadMult = 1 + (state.levels.stadium - 1) * 0.25;
         let basePts = 40;
@@ -2104,7 +2422,11 @@
         if (state.recentMatches.length > 20) state.recentMatches.pop();
 
         const resText = userResult === "W" ? "勝利！" : userResult === "D" ? "引き分け" : "敗戦…";
-        $("matchCommentary").textContent = `試合終了 [${resText}] +${earnedPts} PT / サポーター ${fanDelta >= 0 ? "+" : ""}${fanDelta.toLocaleString()}人`;
+        let summaryMsg = `終了 [${resText}] +${earnedPts} PT / ファン ${fanDelta >= 0 ? "+" : ""}${fanDelta.toLocaleString()}人`;
+        if (revealedPlayers.length > 0) {
+          summaryMsg += ` ｜ 🔍査定完了: ${revealedPlayers.join("・")}`;
+        }
+        $("matchCommentary").textContent = summaryMsg;
 
         if (state.week >= 38) {
           saveGame();
@@ -2116,6 +2438,47 @@
           renderAll();
           prepareNextMatchUI();
         }
+      }
+
+      // オフシーズンの移籍・新入団・退団イベント処理
+      function processOffseasonSquadChanges() {
+        const logs = [];
+        const existingNames = new Set(state.squad.map((p) => p.name));
+        const positions = ["FW", "MF", "DF", "GK"];
+
+        // 1. 既存選手の成長 or ベテラン衰え
+        state.squad.forEach((pl) => {
+          const delta = Math.random() < 0.72 ? Math.floor(1 + Math.random() * 3) : -1;
+          pl.ovr = Math.max(42, Math.min(96, pl.ovr + delta));
+        });
+
+        // 2. 退団・引き抜き（最低14名は維持）
+        if (state.squad.length > MIN_SQUAD) {
+          const leaveCount = Math.min(state.squad.length - MIN_SQUAD, Math.random() < 0.65 ? 2 : 1);
+          for (let i = 0; i < leaveCount; i++) {
+            // 能力下位から退団または他クラブへ移籍
+            state.squad.sort((a, b) => a.ovr - b.ovr);
+            const leaving = state.squad.shift();
+            if (leaving) {
+              const reason = leaving.ovr >= 65 ? "他クラブへ完全移籍" : "契約満了により退団";
+              logs.push(`📤 【退団/移籍】${leaving.pos} ${leaving.name}（${reason}）`);
+            }
+          }
+        }
+
+        // 3. オフシーズン新入団（在籍上限18名まで空きがあれば1〜2名加入、能力は5節まで非公開）
+        const openSlots = MAX_SQUAD - state.squad.length;
+        const joinCount = Math.min(openSlots, Math.random() < 0.6 ? 2 : 1);
+        for (let i = 0; i < joinCount; i++) {
+          const pos = positions[Math.floor(Math.random() * positions.length)];
+          const divBase = state.division === "J1" ? 72 : state.division === "J2" ? 60 : 50;
+          const ovr = Math.min(92, Math.max(45, Math.round(divBase + (Math.random() * 18 - 6))));
+          const newbie = createPlayer(pos, false, ovr, 0, existingNames);
+          state.squad.push(newbie);
+          logs.push(`📥 【新入団】${newbie.pos} ${newbie.name}（能力・ランクは公式戦5試合で判明）`);
+        }
+
+        return logs;
       }
 
       function handleSeasonEnd() {
@@ -2135,6 +2498,8 @@
 
         const evOverlay = $("eventOverlay");
         const evBtn = $("evActionBtn");
+        const offBox = $("evOffseasonBox");
+        offBox.style.display = "none";
 
         if (div === "J1" && rank === 1) {
           const prevBest = loadRecord();
@@ -2151,48 +2516,54 @@
           evBtn.onclick = () => {
             evOverlay.classList.remove("show");
             clearSavedGame();
-            openSetupModal();
+            openSetupModal(false);
           };
           evOverlay.classList.add("show");
           renderAll();
           return;
         }
 
+        if (rank === 20 && div === "J3") {
+          $("evIcon").textContent = "💔";
+          $("evTitle").textContent = "J3最下位・クラブライセンス剥奪";
+          $("evDesc").textContent = `J3リーグ20位（最下位）となったため、レギュレーションによりクラブ解散・ゲームオーバーとなります。`;
+          $("evStats").textContent = `${state.year}年目 J3 20位（勝点 ${userClub.pts}）`;
+          evBtn.textContent = "初めからやり直す";
+          evBtn.onclick = () => {
+            evOverlay.classList.remove("show");
+            clearSavedGame();
+            openSetupModal(false);
+          };
+          evOverlay.classList.add("show");
+          return;
+        }
+
+        // 昇格・降格・残留時のオフシーズン移籍処理
+        const offseasonLogs = processOffseasonSquadChanges();
+        offBox.innerHTML = `<strong style="color:var(--sky);">🔄 オフシーズン移籍・退団・新入団動向</strong>` +
+          offseasonLogs.map((l) => `<div>${l}</div>`).join("");
+        offBox.style.display = "block";
+
         if (rank === 20) {
-          if (div === "J3") {
-            $("evIcon").textContent = "💔";
-            $("evTitle").textContent = "J3最下位・クラブライセンス剥奪";
-            $("evDesc").textContent = `J3リーグ20位（最下位）となったため、レギュレーションによりクラブ解散・ゲームオーバーとなります。`;
-            $("evStats").textContent = `${state.year}年目 J3 20位（勝点 ${userClub.pts}）`;
-            evBtn.textContent = "初めからやり直す";
-            evBtn.onclick = () => {
-              evOverlay.classList.remove("show");
-              clearSavedGame();
-              openSetupModal();
-            };
-            evOverlay.classList.add("show");
-            return;
-          } else {
-            const nextDiv = div === "J1" ? "J2" : "J3";
-            $("evIcon").textContent = "⬇️";
-            $("evTitle").textContent = `${div} 最下位・${nextDiv}降格`;
-            $("evDesc").textContent = `${div}で20位となったため、来季は${nextDiv}へ降格します。立て直して再び昇格を目指しましょう！`;
-            $("evStats").textContent = `${state.year}年目 ${div} 20位（勝点 ${userClub.pts}）`;
-            evBtn.textContent = `${nextDiv}で新シーズン開幕`;
-            evBtn.onclick = () => {
-              evOverlay.classList.remove("show");
-              advanceToNextSeason(nextDiv);
-            };
-            evOverlay.classList.add("show");
-            return;
-          }
+          const nextDiv = div === "J1" ? "J2" : "J3";
+          $("evIcon").textContent = "⬇️";
+          $("evTitle").textContent = `${div} 最下位・${nextDiv}降格`;
+          $("evDesc").textContent = `${div}で20位となったため、来季は${nextDiv}へ降格します。`;
+          $("evStats").textContent = `${state.year}年目 ${div} 20位（勝点 ${userClub.pts}）`;
+          evBtn.textContent = `${nextDiv}で新シーズン開幕`;
+          evBtn.onclick = () => {
+            evOverlay.classList.remove("show");
+            advanceToNextSeason(nextDiv);
+          };
+          evOverlay.classList.add("show");
+          return;
         }
 
         if ((div === "J3" || div === "J2") && rank <= 2) {
           const nextDiv = div === "J3" ? "J2" : "J1";
           $("evIcon").textContent = "🎉";
           $("evTitle").textContent = `${nextDiv} 昇格決定！！`;
-          $("evDesc").textContent = `${div}リーグ${rank}位で見事${nextDiv}昇格を決めました！さらなる強豪が待ち受けています。`;
+          $("evDesc").textContent = `${div}リーグ${rank}位で見事${nextDiv}昇格を決めました！`;
           $("evStats").textContent = `${state.year}年目 ${div} ${rank}位（勝点 ${userClub.pts}）`;
           evBtn.textContent = `${nextDiv}で新シーズン開幕`;
           evBtn.onclick = () => {
@@ -2205,7 +2576,7 @@
 
         $("evIcon").textContent = "📅";
         $("evTitle").textContent = `${state.year}年目 シーズン終了`;
-        $("evDesc").textContent = `${div}リーグ ${rank}位でフィニッシュしました。オフにクラブを強化して来季こそ頂点へ！`;
+        $("evDesc").textContent = `${div}リーグ ${rank}位でフィニッシュしました。`;
         $("evStats").textContent = `成績: ${userClub.w}勝 ${userClub.d}分 ${userClub.l}敗（勝点 ${userClub.pts}）`;
         evBtn.textContent = `${state.year + 1}年目 シーズンへ`;
         evBtn.onclick = () => {
@@ -2221,17 +2592,18 @@
         state.division = targetDiv;
         state.recentMatches = [];
 
+        const pool = state.rivalPool || generateRivalClubNames(state.city);
         state.divisions = {
-          J1: createDivisionData("J1", state.clubName),
-          J2: createDivisionData("J2", state.clubName),
-          J3: createDivisionData("J3", state.clubName)
+          J1: createDivisionData("J1", state.clubName, pool.slice(0, 20)),
+          J2: createDivisionData("J2", state.clubName, pool.slice(20, 40)),
+          J3: createDivisionData("J3", state.clubName, pool.slice(40, 59))
         };
 
         if (targetDiv !== "J3") {
           state.divisions.J3.clubs = state.divisions.J3.clubs.filter((c) => !c.isUser);
           state.divisions.J3.clubs.push({
             id: "J3_EXTRA",
-            name: "北陸サンダーズ FC",
+            name: pool[59] || "北陸サンダーズ FC",
             isUser: false,
             baseOvr: 52,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
@@ -2252,6 +2624,79 @@
         saveGame();
         prepareNextMatchUI();
         renderAll();
+      }
+
+      // スカウト獲得処理（能力は5節出場まで不明）
+      function recruitScoutPlayer(isForeign) {
+        if (!state || matchSim.running) return;
+        const cost = isForeign ? 380 : 220;
+        if (state.points < cost) {
+          alert(`強化PTが不足しています（必要: ${cost} PT）`);
+          return;
+        }
+        if (state.squad.length >= MAX_SQUAD) {
+          alert(`在籍枠が上限（${MAX_SQUAD}名）に達しています！先に入団枠を空けるため、在籍選手を退団させてください。`);
+          return;
+        }
+        const foreignCount = state.squad.filter((p) => p.isForeign).length;
+        if (isForeign && foreignCount >= MAX_FOREIGN) {
+          alert(`外国籍選手枠が上限（${MAX_FOREIGN}名）に達しています！別の外国籍選手を退団させてください。`);
+          return;
+        }
+
+        state.points -= cost;
+        const existingNames = new Set(state.squad.map((p) => p.name));
+        const positions = ["FW", "MF", "DF", "GK"];
+        const pos = positions[Math.floor(Math.random() * positions.length)];
+
+        // ギャンブル確率分布（S〜Dまで幅広く出現）
+        const roll = Math.random();
+        let ovr;
+        if (isForeign) {
+          if (roll < 0.14) ovr = Math.floor(83 + Math.random() * 9);      // Sランク
+          else if (roll < 0.42) ovr = Math.floor(73 + Math.random() * 9); // Aランク
+          else if (roll < 0.78) ovr = Math.floor(63 + Math.random() * 9); // Bランク
+          else ovr = Math.floor(50 + Math.random() * 11);                 // C〜Dハズレ枠
+        } else {
+          if (roll < 0.07) ovr = Math.floor(82 + Math.random() * 7);      // Sランク大当たり
+          else if (roll < 0.25) ovr = Math.floor(72 + Math.random() * 9); // Aランク
+          else if (roll < 0.62) ovr = Math.floor(62 + Math.random() * 9); // Bランク
+          else if (roll < 0.88) ovr = Math.floor(52 + Math.random() * 9); // Cランク
+          else ovr = Math.floor(44 + Math.random() * 8);                  // Dランク
+        }
+
+        const newPlayer = createPlayer(pos, isForeign, ovr, 0, existingNames);
+        state.squad.unshift(newPlayer);
+
+        saveGame();
+        renderAll();
+        if (!matchSim.running) {
+          const curOvr = getUserOvr();
+          if (matchSim.isUserHome) $("matchHomeOvr").textContent = `OVR ${curOvr}`;
+          else $("matchAwayOvr").textContent = `OVR ${curOvr}`;
+        }
+        alert(`🎉 【${newPlayer.pos} ${newPlayer.name}】が入団しました！\n※能力値とランクは公式戦をあと5試合戦うまで「？？？（未査定）」となります。`);
+      }
+
+      function releasePlayer(playerId) {
+        if (!state || matchSim.running) return;
+        if (state.squad.length <= MIN_SQUAD) {
+          alert(`試合成立のため最低${MIN_SQUAD}名の在籍が必要です。`);
+          return;
+        }
+        const idx = state.squad.findIndex((p) => p.id === playerId);
+        if (idx < 0) return;
+        const target = state.squad[idx];
+        if (!confirm(`${target.pos} ${target.name} を退団させますか？`)) return;
+
+        state.squad.splice(idx, 1);
+        saveGame();
+        renderAll();
+        if (!matchSim.running) {
+          const curOvr = getUserOvr();
+          if (matchSim.isUserHome) $("matchHomeOvr").textContent = `OVR ${curOvr}`;
+          else $("matchAwayOvr").textContent = `OVR ${curOvr}`;
+        }
       }
 
       function renderAll() {
@@ -2281,6 +2726,7 @@
           : "1-2位:J2昇格 / 20位:破綻";
 
         renderStandings();
+        renderSquad();
         renderUpgradesAndTactics();
         renderHistory();
       }
@@ -2311,6 +2757,60 @@
             <td style="font-weight:800;">${c.pts}</td>
           `;
           tbody.appendChild(tr);
+        });
+      }
+
+      function renderSquad() {
+        const squad = state.squad || [];
+        const foreignCount = squad.filter((p) => p.isForeign).length;
+
+        $("squadPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
+        $("rosterCapText").textContent = `${squad.length} / ${MAX_SQUAD}名`;
+        $("foreignCapText").textContent = `${foreignCount} / ${MAX_FOREIGN}名`;
+        $("rosterCapPill").classList.toggle("full", squad.length >= MAX_SQUAD);
+        $("foreignCapPill").classList.toggle("full", foreignCount >= MAX_FOREIGN);
+
+        const canScout = squad.length < MAX_SQUAD && state.points >= 220;
+        $("squadDot").classList.toggle("show", canScout);
+
+        const posOrder = { FW: 1, MF: 2, DF: 3, GK: 4 };
+        const sortedSquad = squad.slice().sort((a, b) => {
+          const aUnk = a.gamesPlayed < 5 ? 0 : 1;
+          const bUnk = b.gamesPlayed < 5 ? 0 : 1;
+          if (aUnk !== bUnk) return aUnk - bUnk;
+          if (posOrder[a.pos] !== posOrder[b.pos]) return posOrder[a.pos] - posOrder[b.pos];
+          return b.ovr - a.ovr;
+        });
+
+        const list = $("rosterList");
+        list.innerHTML = "";
+        const canRelease = squad.length > MIN_SQUAD;
+
+        sortedSquad.forEach((pl) => {
+          const isRevealed = pl.gamesPlayed >= 5;
+          const rk = isRevealed ? getRankFromOvr(pl.ovr) : "UNK";
+          const rankHtml = isRevealed
+            ? `<span class="rank-badge rk-${rk}">ランク${rk} · OVR ${pl.ovr}</span>`
+            : `<span class="rank-badge rk-UNK">？？？ (あと${5 - pl.gamesPlayed}試合で判明)</span>`;
+
+          const foreignHtml = pl.isForeign ? `<span class="foreign-tag">外国籍</span>` : "";
+
+          const row = document.createElement("div");
+          row.className = "player-row";
+          row.innerHTML = `
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:800; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                <span class="pos-tag pos-${pl.pos}">${pl.pos}</span>
+                <span>${pl.name}</span>
+                ${foreignHtml}
+              </div>
+              <div style="margin-top:4px; padding-left:34px;">
+                ${rankHtml}
+              </div>
+            </div>
+            <button class="release-btn" ${canRelease ? "" : "disabled"} data-rel="${pl.id}">退団</button>
+          `;
+          list.appendChild(row);
         });
       }
 
@@ -2391,7 +2891,7 @@
       function openSetupModal(isFirstBoot = false) {
         const saved = loadSavedGame();
         const resumeBox = $("resumeBox");
-        if (saved && saved.clubName) {
+        if (saved && saved.clubName && saved.squad) {
           resumeBox.style.display = "block";
           $("resumeClubInfo").textContent = `${saved.clubName}（${saved.division} / ${saved.year}年目 第${saved.week}節）`;
           $("resumeSubInfo").textContent = `サポーター: ${saved.fans.toLocaleString()}人 / 所持PT: ${saved.points.toLocaleString()} PT`;
@@ -2443,7 +2943,7 @@
         $("btnStartNewGame").addEventListener("click", startNewCampaign);
         $("btnResumeSave").addEventListener("click", () => {
           const saved = loadSavedGame();
-          if (saved) {
+          if (saved && saved.squad) {
             state = saved;
             $("setupOverlay").classList.remove("show");
             prepareNextMatchUI();
@@ -2466,6 +2966,16 @@
           $("btnPlayMatch").textContent = matchSim.speed === 2 ? "▶ 試合開始 (5秒)" : "▶ 試合開始 (10秒)";
         });
 
+        // Squad & Scout Events
+        $("btnScoutDomestic").addEventListener("click", () => recruitScoutPlayer(false));
+        $("btnScoutForeign").addEventListener("click", () => recruitScoutPlayer(true));
+        $("rosterList").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-rel]");
+          if (!btn) return;
+          releasePlayer(btn.dataset.rel);
+        });
+
+        // Tactics & Formation
         $("formationGroup").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-form]");
           if (!btn || !state || matchSim.running) return;
@@ -2484,6 +2994,7 @@
           renderUpgradesAndTactics();
         });
 
+        // Upgrades
         $("upgradeList").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-upg]");
           if (!btn || !state) return;
