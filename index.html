@@ -90,7 +90,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       color: #fff;
       flex-shrink: 0;
       box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
@@ -126,7 +126,7 @@
       letter-spacing: 0.04em;
     }
     .div-J3 { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .div-J2 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .div-J2 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 128, 0.4); }
     .div-J1 { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
 
     .header-actions {
@@ -626,7 +626,7 @@
       -webkit-backdrop-filter: blur(8px);
       z-index: 50;
       display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       padding: 16px;
       overflow-y: auto;
@@ -641,39 +641,40 @@
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
+      margin: auto 0;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .modal-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-align: center;
     }
 
     .modal-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-sub);
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .resume-card {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.14));
       border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
     .preview-club-box {
       background: #060b14;
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 14px 12px;
+      padding: 12px;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .preview-pref {
@@ -683,15 +684,24 @@
     }
 
     .preview-name {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: #fff;
       margin: 4px 0;
+      word-break: break-word;
     }
 
     .preview-specialty {
       font-size: 11px;
       color: var(--gold);
+    }
+
+    .field-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      display: block;
+      font-weight: 700;
     }
 
     .form-select {
@@ -700,15 +710,22 @@
       color: var(--text-main);
       border: 1px solid var(--border-strong);
       border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 13px;
+      padding: 8px 10px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .order-toggle {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -731,7 +748,7 @@
         </div>
         <div class="header-actions">
           <span class="save-pill" id="saveIndicator">💾 保存済</span>
-          <button class="icon-btn" id="btnOpenSetup" title="クラブ再設立・データ管理">⚙️ 設定</button>
+          <button class="icon-btn" id="btnOpenSetup" title="クラブ再設立・セーブ再開">⚙️ 設定</button>
         </div>
       </div>
 
@@ -746,11 +763,11 @@
         </div>
         <div class="stat-box">
           <span class="stat-label">サポーター</span>
-          <span class="stat-val val-green" id="hdrFans">1,000人</span>
+          <span class="stat-val val-green" id="hdrFans">1,200人</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">強化PT</span>
-          <span class="stat-val val-gold" id="hdrPts">300 PT</span>
+          <span class="stat-val val-gold" id="hdrPts">350 PT</span>
         </div>
       </div>
     </header>
@@ -762,12 +779,12 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">🏟️ <span id="stadiumTitle">市民スタジアム</span></div>
-            <span style="font-size:11px; color:var(--text-sub);" id="bonusRateLabel">勝利倍率 x1.0</span>
+            <span style="font-size:11px; color:var(--text-sub);" id="bonusRateLabel">PT倍率 x1.00</span>
           </div>
 
           <div class="matchup-bar">
             <div class="team-side home">
-              <div class="team-tag">HOME (自クラブ)</div>
+              <div class="team-tag">HOME</div>
               <div class="team-title" id="matchHomeName">-</div>
               <div class="team-ovr" id="matchHomeOvr">OVR 50</div>
             </div>
@@ -776,7 +793,7 @@
               <div class="match-clock" id="matchClock">KICK OFF</div>
             </div>
             <div class="team-side away">
-              <div class="team-tag">AWAY (対戦相手)</div>
+              <div class="team-tag">AWAY</div>
               <div class="team-title" id="matchAwayName">-</div>
               <div class="team-ovr" id="matchAwayOvr">OVR 50</div>
             </div>
@@ -849,7 +866,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">⚡ 選手育成・クラブ施設投資</div>
-            <span style="font-size:12px; font-weight:800; color:var(--gold);" id="upgPtsDisplay">所持: 300 PT</span>
+            <span style="font-size:12px; font-weight:800; color:var(--gold);" id="upgPtsDisplay">所持: 350 PT</span>
           </div>
           <div id="upgradeList"></div>
         </div>
@@ -904,33 +921,52 @@
     <div class="overlay show" id="setupOverlay">
       <div class="modal-box">
         <div class="modal-title">J-ROAD クラブ設立</div>
-        <div class="modal-sub">全国47都道府県（実在Jクラブ本拠地を除く）から特産クラブを創設し、最短でJ1優勝を目指せ！</div>
+        <div class="modal-sub">全国47都道府県（実在Jクラブ本拠地を除く）から特産クラブを創設！</div>
 
         <div class="resume-card" id="resumeBox" style="display:none;">
-          <div style="font-size:11px; font-weight:800; color:#6ee7b7; margin-bottom:4px;">💾 保存中のセーブデータが見つかりました</div>
-          <div style="font-size:14px; font-weight:900; margin-bottom:2px;" id="resumeClubInfo">-</div>
-          <div style="font-size:11px; color:var(--text-sub); margin-bottom:10px;" id="resumeSubInfo">-</div>
-          <button class="btn btn-primary" style="width:100%;" id="btnResumeSave">▶ このクラブの続きから再開する</button>
+          <div style="font-size:11px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">💾 保存中のセーブデータがあります</div>
+          <div style="font-size:13px; font-weight:900; margin-bottom:2px;" id="resumeClubInfo">-</div>
+          <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;" id="resumeSubInfo">-</div>
+          <button class="btn btn-primary" style="width:100%; padding:9px 12px;" id="btnResumeSave">▶ このクラブの続きから再開する</button>
         </div>
 
-        <div style="font-size:11px; color:var(--text-sub); margin-bottom:4px;">新規クラブ設立（都道府県で絞り込み可）</div>
+        <label class="field-label" for="prefSelect">ホームタウン抽選（都道府県指定可）</label>
         <select class="form-select" id="prefSelect">
           <option value="ALL">全国47都道府県からランダム抽選</option>
         </select>
 
         <div class="preview-club-box">
           <div class="preview-pref" id="prevPref">北海道 小樽市</div>
-          <div class="preview-name" id="prevClubName">小樽オルゴールズ</div>
-          <div class="preview-specialty" id="prevSpecialty">特産・特徴：ガラス工芸・オルゴール・運河</div>
+          <div class="preview-name" id="prevClubName">小樽シーハーツ FC</div>
+          <div class="preview-specialty" id="prevSpecialty">特産・特徴：ガラス工芸・運河・小樽寿司</div>
         </div>
 
-        <div class="order-toggle">
-          <button class="choice-btn selected" id="btnOrderCityFirst">［都市 ＋ チーム名］</button>
-          <button class="choice-btn" id="btnOrderTeamFirst">［チーム名 ＋ 都市］</button>
+        <label class="field-label">都市とクラブ名の語順</label>
+        <div class="grid-2">
+          <button class="choice-btn selected" id="btnOrderCityFirst">［都市 ＋ クラブ名］</button>
+          <button class="choice-btn" id="btnOrderTeamFirst">［クラブ名 ＋ 都市］</button>
+        </div>
+
+        <label class="field-label" for="affixSelect">クラブ種別（FC / SC / ユナイテッド等）</label>
+        <select class="form-select" id="affixSelect">
+          <option value="FC">FC</option>
+          <option value="SC">SC</option>
+          <option value="ユナイテッド">ユナイテッド</option>
+          <option value="シティ">シティ</option>
+          <option value="アスレチック">アスレチック</option>
+          <option value="アルビオン">アルビオン</option>
+          <option value="NONE">付与しない</option>
+        </select>
+
+        <label class="field-label">クラブ種別の配置位置</label>
+        <div class="grid-3">
+          <button class="choice-btn selected" data-pos="suffix">後ろに付ける</button>
+          <button class="choice-btn" data-pos="prefix">前に付ける</button>
+          <button class="choice-btn" data-pos="none">付けない</button>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn btn-sub" id="btnRerollClub">🎲 都市を再抽選</button>
+          <button class="btn btn-sub" id="btnRerollClub">🎲 都市・名称を再抽選</button>
           <button class="btn btn-gold" id="btnStartNewGame">🚀 このクラブで開幕</button>
         </div>
       </div>
@@ -952,109 +988,109 @@
     (function() {
       "use strict";
 
-      const SAVE_KEY = "j_road_sim_save_v1";
+      const SAVE_KEY = "j_road_sim_save_v2";
       const RECORD_KEY = "j_road_sim_record_v1";
 
-      // 全国47都道府県を網羅し、実在J1/J2/J3クラブのホームタウンを除外した75都市データ
+      // 全国47都道府県を網羅し、実在J1/J2/J3クラブのホームタウンを除外した75都市とサッカークラブらしい名称候補
       const CITIES_47 = [
-        { pref: "北海道", city: "小樽", team: "オルゴールズ", feat: "ガラス工芸・運河・小樽寿司" },
-        { pref: "北海道", city: "帯広", team: "バンバホース", feat: "ばんえい競馬・豚丼・十勝スイーツ" },
-        { pref: "北海道", city: "釧路", team: "タンチョウズ", feat: "釧路湿原・丹頂鶴・炉端焼き" },
-        { pref: "青森県", city: "弘前", team: "アップルズ", feat: "弘前りんご・弘前城・ねぷた" },
-        { pref: "岩手県", city: "花巻", team: "イーハトーブ", feat: "宮沢賢治の童話郷・わんこそば" },
-        { pref: "宮城県", city: "気仙沼", team: "シャークス", feat: "フカヒレ・カツオ漁・三陸の海" },
-        { pref: "秋田県", city: "横手", team: "カマクラズ", feat: "かまくら祭り・横手やきそば" },
-        { pref: "山形県", city: "米沢", team: "ビーフス", feat: "米沢牛・上杉城下町" },
-        { pref: "福島県", city: "会津若松", team: "ビャッコタイ", feat: "鶴ヶ城・赤べこ・喜多方圏" },
-        { pref: "茨城県", city: "大洗", team: "アンコウズ", feat: "あんこう鍋・マリンタワー" },
-        { pref: "栃木県", city: "日光", team: "モンキーズ", feat: "東照宮・華厳の滝・湯葉" },
-        { pref: "群馬県", city: "草津", team: "ユバタケ", feat: "草津温泉・湯畑・湯もみ" },
-        { pref: "埼玉県", city: "秩父", team: "ヨマツリ", feat: "秩父夜祭・わらじかつ・長瀞" },
-        { pref: "埼玉県", city: "川越", team: "コエドスイート", feat: "小江戸蔵造り・さつまいも菓子" },
-        { pref: "千葉県", city: "銚子", team: "ソイソース", feat: "醤油醸造・犬吠埼・水揚げ日本一" },
-        { pref: "千葉県", city: "勝浦", team: "タンタンズ", feat: "勝浦タンタンメン・朝市" },
-        { pref: "東京都", city: "八王子", team: "タカオトレイル", feat: "高尾山・八王子ラーメン" },
-        { pref: "東京都", city: "奥多摩", team: "ワサビーズ", feat: "清流わさび・鍾乳洞" },
-        { pref: "神奈川県", city: "小田原", team: "カマボコズ", feat: "小田原かまぼこ・小田原城" },
-        { pref: "神奈川県", city: "横須賀", team: "ネイビーカレー", feat: "よこすか海軍カレー・軍港" },
-        { pref: "新潟県", city: "佐渡", team: "トキウイングス", feat: "特別天然記念物トキ・佐渡金山" },
-        { pref: "新潟県", city: "魚沼", team: "コシヒカリ", feat: "魚沼産コシヒカリ・豪雪地帯" },
-        { pref: "富山県", city: "高岡", team: "ブロンズ", feat: "高岡銅器・瑞龍寺" },
-        { pref: "石川県", city: "輪島", team: "ラッカーズ", feat: "輪島塗・白米千枚田" },
-        { pref: "石川県", city: "加賀", team: "クタニヤキ", feat: "九谷焼・加賀温泉郷" },
-        { pref: "福井県", city: "鯖江", team: "グラスフレーム", feat: "国産メガネフレーム聖地" },
-        { pref: "福井県", city: "越前", team: "カニクラブ", feat: "越前がに・越前和紙・打刃物" },
-        { pref: "山梨県", city: "富士吉田", team: "ウドンズ", feat: "吉田のうどん・富士山麓" },
-        { pref: "長野県", city: "軽井沢", team: "ジャムズ", feat: "高原リゾート・フルーツジャム" },
-        { pref: "長野県", city: "上田", team: "サナダレッド", feat: "上田城・真田赤備え" },
-        { pref: "岐阜県", city: "高山", team: "ヒダクラフト", feat: "飛騨高山古い町並み・飛騨牛" },
-        { pref: "岐阜県", city: "関", team: "ブレイズ", feat: "関の刃物・日本刀鍛錬" },
-        { pref: "静岡県", city: "熱海", team: "オンセンズ", feat: "熱海温泉・花火大会" },
-        { pref: "静岡県", city: "浜松", team: "ウナギパイ", feat: "浜名湖うなぎ・楽器の街" },
-        { pref: "愛知県", city: "常滑", team: "マネキネコ", feat: "常滑焼・招き猫の街" },
-        { pref: "愛知県", city: "西尾", team: "マッチャーズ", feat: "西尾の抹茶・三河一色うなぎ" },
-        { pref: "三重県", city: "伊勢", team: "イセエビズ", feat: "伊勢神宮・伊勢えび・赤福" },
-        { pref: "三重県", city: "伊賀", team: "ニンジャズ", feat: "伊賀流忍者・伊賀焼" },
-        { pref: "滋賀県", city: "近江八幡", team: "オウミビーフ", feat: "近江牛・八幡堀" },
-        { pref: "滋賀県", city: "甲賀", team: "シノビーズ", feat: "甲賀流忍者・信楽たぬき" },
-        { pref: "京都府", city: "宇治", team: "グリーンティ", feat: "宇治茶・平等院鳳凰堂" },
-        { pref: "京都府", city: "舞鶴", team: "レンガパーク", feat: "舞鶴赤れんが・肉じゃが発祥" },
-        { pref: "大阪府", city: "岸和田", team: "ダンジリーズ", feat: "岸和田だんじり祭" },
-        { pref: "大阪府", city: "堺", team: "ハモノズ", feat: "堺打刃物・仁徳天皇陵古墳" },
-        { pref: "兵庫県", city: "姫路", team: "シラサギ", feat: "世界遺産姫路城・姫路おでん" },
-        { pref: "兵庫県", city: "豊岡", team: "コウノトリ", feat: "コウノトリ・豊岡鞄・城崎温泉" },
-        { pref: "奈良県", city: "吉野", team: "サクラブロッサム", feat: "吉野千本桜・吉野杉" },
-        { pref: "和歌山県", city: "白浜", team: "パンダズ", feat: "南紀白浜・白良浜ビーチ" },
-        { pref: "和歌山県", city: "有田", team: "ミカンズ", feat: "有田みかん" },
-        { pref: "鳥取県", city: "境港", team: "ヨウカイズ", feat: "水木しげるロード・松葉がに" },
-        { pref: "島根県", city: "出雲", team: "エンムスビ", feat: "出雲大社・出雲そば" },
-        { pref: "岡山県", city: "倉敷", team: "デニムズ", feat: "倉敷美観地区・国産ジーンズ" },
-        { pref: "広島県", city: "尾道", team: "スロープス", feat: "坂の街・しまなみ海道・尾道ラーメン" },
-        { pref: "広島県", city: "呉", team: "ドックヤーズ", feat: "造船の街・大和ミュージアム" },
-        { pref: "山口県", city: "下関", team: "フグズ", feat: "関門海峡・とらふぐ・瓦そば" },
-        { pref: "徳島県", city: "鳴門", team: "ウズシオス", feat: "鳴門の渦潮・鳴門金時" },
-        { pref: "香川県", city: "琴平", team: "コンピラ", feat: "こんぴらさん・讃岐うどん" },
-        { pref: "愛媛県", city: "宇和島", team: "パールズ", feat: "真珠養殖・宇和島鯛めし" },
-        { pref: "高知県", city: "四万十", team: "リバーズ", feat: "四万十川・清流うなぎ" },
-        { pref: "福岡県", city: "柳川", team: "カワグダリ", feat: "水郷柳川どんこ舟・うなぎせいろ" },
-        { pref: "福岡県", city: "太宰府", team: "ウメガエ", feat: "太宰府天満宮・梅ヶ枝餅" },
-        { pref: "佐賀県", city: "有田", team: "ポーセリン", feat: "有田焼・磁器の里" },
-        { pref: "佐賀県", city: "唐津", team: "クンチズ", feat: "唐津くんち・呼子イカ" },
-        { pref: "長崎県", city: "佐世保", team: "バーガーズ", feat: "佐世保バーガー・九十九島" },
-        { pref: "熊本県", city: "天草", team: "イルカズ", feat: "天草イルカウォッチング・五橋" },
-        { pref: "熊本県", city: "阿蘇", team: "カルデラ", feat: "阿蘇山カルデラ・あか牛" },
-        { pref: "大分県", city: "別府", team: "ジゴクユ", feat: "別府地獄めぐり・温泉湧出量日本一" },
-        { pref: "大分県", city: "日田", team: "ゲタズ", feat: "日田下駄・豆田町" },
-        { pref: "宮崎県", city: "高千穂", team: "カグラズ", feat: "高千穂峡・夜神楽・天岩戸" },
-        { pref: "宮崎県", city: "日南", team: "モアイズ", feat: "日南海岸・飫肥杉" },
-        { pref: "鹿児島県", city: "指宿", team: "スナムシ", feat: "天然砂むし温泉・開聞岳" },
-        { pref: "鹿児島県", city: "屋久島", team: "ジョウモンスギ", feat: "世界自然遺産・縄文杉" },
-        { pref: "沖縄県", city: "石垣", team: "マンタズ", feat: "川平湾・石垣牛・マンタ" },
-        { pref: "沖縄県", city: "宮古", team: "コーラルブルー", feat: "宮古ブルーの海・マンゴー" }
+        { pref: "北海道", city: "小樽", cores: ["シーハーツ", "ハーバーズ", "クリスタルズ"], feat: "ガラス工芸・運河・小樽寿司" },
+        { pref: "北海道", city: "帯広", cores: ["フロンティア", "メドウズ", "トカチノヴァ"], feat: "ばんえい競馬・豚丼・十勝スイーツ" },
+        { pref: "北海道", city: "釧路", cores: ["ウェットランズ", "ノースウイング", "ミストブレイズ"], feat: "釧路湿原・丹頂鶴・炉端焼き" },
+        { pref: "青森県", city: "弘前", cores: ["ルージュ", "ヒルズ", "クロニクル"], feat: "弘前りんご・弘前城・ねぷた" },
+        { pref: "岩手県", city: "花巻", cores: ["スターライト", "ヴァレーズ", "フォレスト"], feat: "宮沢賢治の童話郷・わんこそば" },
+        { pref: "宮城県", city: "気仙沼", cores: ["マリナーズ", "ベイストライカーズ", "タイド"], feat: "フカヒレ・カツオ漁・三陸の海" },
+        { pref: "秋田県", city: "横手", cores: ["スノーピークス", "ウィンターズ", "アイスブレイカーズ"], feat: "かまくら祭り・横手やきそば" },
+        { pref: "山形県", city: "米沢", cores: ["クリムゾン", "ヴァルキリーズ", "ハイランダーズ"], feat: "米沢牛・上杉城下町" },
+        { pref: "福島県", city: "会津若松", cores: ["ホワイトタイガーズ", "レガシー", "サムライズ"], feat: "鶴ヶ城・赤べこ・喜多方圏" },
+        { pref: "茨城県", city: "大洗", cores: ["オーシャンズ", "ウェーブス", "マリンズ"], feat: "あんこう鍋・マリンタワー" },
+        { pref: "栃木県", city: "日光", cores: ["ゴールデンフォールズ", "サンクチュアリ", "マジェスティ"], feat: "東照宮・華厳の滝・湯葉" },
+        { pref: "群馬県", city: "草津", cores: ["サーマルズ", "スパークス", "ハイツ"], feat: "草津温泉・湯畑・湯もみ" },
+        { pref: "埼玉県", city: "秩父", cores: ["リッジ", "フェスティバル", "マウンテンズ"], feat: "秩父夜祭・わらじかつ・長瀞" },
+        { pref: "埼玉県", city: "川越", cores: ["ヘリテージ", "コエドノヴァ", "クラシック"], feat: "小江戸蔵造り・さつまいも菓子" },
+        { pref: "千葉県", city: "銚子", cores: ["ケープ", "シーウルフス", "ブリーズ"], feat: "醤油醸造・犬吠埼・水揚げ日本一" },
+        { pref: "千葉県", city: "勝浦", cores: ["サンライズ", "コースト", "レッドペッパーズ"], feat: "勝浦タンタンメン・朝市" },
+        { pref: "東京都", city: "八王子", cores: ["トレイルズ", "ピークス", "リンクス"], feat: "高尾山・八王子ラーメン" },
+        { pref: "東京都", city: "奥多摩", cores: ["ストリーム", "エメラルド", "キャニオン"], feat: "清流わさび・鍾乳洞" },
+        { pref: "神奈川県", city: "小田原", cores: ["キャッスルズ", "ベイサイド", "カーム"], feat: "小田原かまぼこ・小田原城" },
+        { pref: "神奈川県", city: "横須賀", cores: ["アドミラルズ", "ポートサイド", "ネイビー"], feat: "よこすか海軍カレー・軍港" },
+        { pref: "新潟県", city: "佐渡", cores: ["アイランダーズ", "シルバースカイ", "ゴールドヴァイン"], feat: "特別天然記念物トキ・佐渡金山" },
+        { pref: "新潟県", city: "魚沼", cores: ["ホワイトグレイン", "スノーフォール", "ピュア"], feat: "魚沼産コシヒカリ・豪雪地帯" },
+        { pref: "富山県", city: "高岡", cores: ["ブロンザーズ", "アイアンズ", "クラフト"], feat: "高岡銅器・瑞龍寺" },
+        { pref: "石川県", city: "輪島", cores: ["ウルシ", "テラス", "オーシャン"], feat: "輪島塗・白米千枚田" },
+        { pref: "石川県", city: "加賀", cores: ["アズール", "スパリンクス", "ロイヤル"], feat: "九谷焼・加賀温泉郷" },
+        { pref: "福井県", city: "鯖江", cores: ["オプティクス", "フレームズ", "ヴィジョン"], feat: "国産メガネフレーム聖地" },
+        { pref: "福井県", city: "越前", cores: ["ブレード", "カレント", "フォージ"], feat: "越前がに・越前和紙・打刃物" },
+        { pref: "山梨県", city: "富士吉田", cores: ["サミット", "アルパイン", "ライジング"], feat: "吉田のうどん・富士山麓" },
+        { pref: "長野県", city: "軽井沢", cores: ["プラトー", "グレース", "フォレスト"], feat: "高原リゾート・フルーツジャム" },
+        { pref: "長野県", city: "上田", cores: ["スカーレット", "シタデル", "スピリッツ"], feat: "上田城・真田赤備え" },
+        { pref: "岐阜県", city: "高山", cores: ["アルプス", "ティンバー", "ヘリテージ"], feat: "飛騨高山古い町並み・飛騨牛" },
+        { pref: "岐阜県", city: "関", cores: ["エッジ", "ブレイドズ", "スチール"], feat: "関の刃物・日本刀鍛錬" },
+        { pref: "静岡県", city: "熱海", cores: ["リビエラ", "スパーク", "サンセット"], feat: "熱海温泉・花火大会" },
+        { pref: "静岡県", city: "浜松", cores: ["ハーモニー", "ラグーン", "ソニック"], feat: "浜名湖うなぎ・楽器の街" },
+        { pref: "愛知県", city: "常滑", cores: ["フォーチュン", "クレイズ", "ベイ"], feat: "常滑焼・招き猫の街" },
+        { pref: "愛知県", city: "西尾", cores: ["グリーンリーフ", "リバーサイド", "エメラルド"], feat: "西尾の抹茶・三河一色うなぎ" },
+        { pref: "三重県", city: "伊勢", cores: ["グランデ", "サンライト", "ベイ"], feat: "伊勢神宮・伊勢えび・赤福" },
+        { pref: "三重県", city: "伊賀", cores: ["シャドウズ", "ファントム", "ステルス"], feat: "伊賀流忍者・伊賀焼" },
+        { pref: "滋賀県", city: "近江八幡", cores: ["レイクサイド", "マーチャンツ", "ゴールド"], feat: "近江牛・八幡堀" },
+        { pref: "滋賀県", city: "甲賀", cores: ["ナイト", "フォレスト", "ミスト"], feat: "甲賀流忍者・信楽たぬき" },
+        { pref: "京都府", city: "宇治", cores: ["グリーンティーズ", "リバーズ", "クラシック"], feat: "宇治茶・平等院鳳凰堂" },
+        { pref: "京都府", city: "舞鶴", cores: ["ブリックス", "ハーバー", "マリン"], feat: "舞鶴赤れんが・肉じゃが発祥" },
+        { pref: "大阪府", city: "岸和田", cores: ["フェスティバル", "ランナーズ", "パッション"], feat: "岸和田だんじり祭" },
+        { pref: "大阪府", city: "堺", cores: ["ブレード", "エンシェント", "ソルジャー"], feat: "堺打刃物・仁徳天皇陵古墳" },
+        { pref: "兵庫県", city: "姫路", cores: ["ホワイトキャッスル", "イーグルス", "ロイヤル"], feat: "世界遺産姫路城・姫路おでん" },
+        { pref: "兵庫県", city: "豊岡", cores: ["ウイングス", "ヴァレー", "リバーズ"], feat: "コウノトリ・豊岡鞄・城崎温泉" },
+        { pref: "奈良県", city: "吉野", cores: ["ブロッサムズ", "ティンバー", "スプリング"], feat: "吉野千本桜・吉野杉" },
+        { pref: "和歌山県", city: "白浜", cores: ["コースト", "サンシャイン", "ドルフィンズ"], feat: "南紀白浜・白良浜ビーチ" },
+        { pref: "和歌山県", city: "有田", cores: ["シトラス", "サンライズ", "ヒルズ"], feat: "有田みかん" },
+        { pref: "鳥取県", city: "境港", cores: ["シーフェアラーズ", "ポート", "ミスト"], feat: "水木しげるロード・松葉がに" },
+        { pref: "島根県", city: "出雲", cores: ["ユニティ", "サンライズ", "リバーズ"], feat: "出雲大社・出雲そば" },
+        { pref: "岡山県", city: "倉敷", cores: ["インディゴ", "デニムス", "カナル"], feat: "倉敷美観地区・国産ジーンズ" },
+        { pref: "広島県", city: "尾道", cores: ["スロープス", "ストレーツ", "ブリッジ"], feat: "坂の街・しまなみ海道・尾道ラーメン" },
+        { pref: "広島県", city: "呉", cores: ["ドックヤーズ", "マリン", "ベイ"], feat: "造船の街・大和ミュージアム" },
+        { pref: "山口県", city: "下関", cores: ["ストレーツ", "オーシャン", "シーホークス"], feat: "関門海峡・とらふぐ・瓦そば" },
+        { pref: "徳島県", city: "鳴門", cores: ["ヴォルテックス", "カレント", "タイド"], feat: "鳴門の渦潮・鳴門金時" },
+        { pref: "香川県", city: "琴平", cores: ["ヒルズ", "スピリッツ", "サンクチュアリ"], feat: "こんぴらさん・讃岐うどん" },
+        { pref: "愛媛県", city: "宇和島", cores: ["パールズ", "ベイ", "フィヨルド"], feat: "真珠養殖・宇和島鯛めし" },
+        { pref: "高知県", city: "四万十", cores: ["リバーズ", "クリアウォーター", "ネイチャー"], feat: "四万十川・清流うなぎ" },
+        { pref: "福岡県", city: "柳川", cores: ["カナルズ", "リバーサイド", "ウィロー"], feat: "水郷柳川どんこ舟・うなぎせいろ" },
+        { pref: "福岡県", city: "太宰府", cores: ["ヘリテージ", "ブロッサム", "アカデミア"], feat: "太宰府天満宮・梅ヶ枝餅" },
+        { pref: "佐賀県", city: "有田", cores: ["ポーセリン", "ホワイト", "クラシックス"], feat: "有田焼・磁器の里" },
+        { pref: "佐賀県", city: "唐津", cores: ["ベイサイド", "レガシー", "カレント"], feat: "唐津くんち・呼子イカ" },
+        { pref: "長崎県", city: "佐世保", cores: ["ハーバーズ", "アイランダーズ", "シーサイド"], feat: "佐世保バーガー・九十九島" },
+        { pref: "熊本県", city: "天草", cores: ["ドルフィンズ", "アイランズ", "オーシャン"], feat: "天草イルカウォッチング・五橋" },
+        { pref: "熊本県", city: "阿蘇", cores: ["カルデラ", "ハイランダーズ", "ボルケーノ"], feat: "阿蘇山カルデラ・あか牛" },
+        { pref: "大分県", city: "別府", cores: ["スチームズ", "ベイ", "ホットスプリング"], feat: "別府地獄めぐり・温泉湧出量日本一" },
+        { pref: "大分県", city: "日田", cores: ["リバーズ", "ティンバー", "フォレスト"], feat: "日田下駄・豆田町" },
+        { pref: "宮崎県", city: "高千穂", cores: ["キャニオン", "ミスト", "サンライズ"], feat: "高千穂峡・夜神楽・天岩戸" },
+        { pref: "宮崎県", city: "日南", cores: ["サンシャイン", "コースト", "トロピカル"], feat: "日南海岸・飫肥杉" },
+        { pref: "鹿児島県", city: "指宿", cores: ["サンド", "スパーク", "サザン"], feat: "天然砂むし温泉・開聞岳" },
+        { pref: "鹿児島県", city: "屋久島", cores: ["フォレスト", "エンシェント", "グリーン"], feat: "世界自然遺産・縄文杉" },
+        { pref: "沖縄県", city: "石垣", cores: ["マンタズ", "コーラル", "アイランダーズ"], feat: "川平湾・石垣牛・マンタ" },
+        { pref: "沖縄県", city: "宮古", cores: ["ブルーラグーン", "コースト", "サニー"], feat: "宮古ブルーの海・マンゴー" }
       ];
 
       // 実在Jクラブと一切類似しない完全架空の59クラブ（J1:20, J2:20, J3:19）
       const RIVAL_NAMES = {
         J1: [
-          "千代田インペリアル", "武蔵野フロンティア", "阿倍野スカイスクレイパー", "三河メカニクス",
-          "駿河ベイサイド", "播磨キャッスルズ", "安芸マリンズ", "筑紫フェニックス",
-          "陸奥グランデ", "越後スノーピークス", "相模オーシャンズ", "摂津ブルワーズ",
-          "肥後サンライズ", "伊予シトラス", "信濃アルプス", "常陸コスモス",
-          "紀伊フォレスト", "豊後ホットスプリング", "薩摩ボルケーノ", "琉球ハイビスカス"
+          "千代田インペリアル FC", "武蔵野フロンティア SC", "阿倍野スカイスクレイパー FC", "三河メカニクス SC",
+          "駿河ベイサイド FC", "播磨キャッスルズ SC", "安芸マリンズ FC", "筑紫フェニックス SC",
+          "陸奥グランデ FC", "越後スノーピークス SC", "相模オーシャンズ FC", "摂津ブルワーズ SC",
+          "肥後サンライズ FC", "伊予シトラス SC", "信濃アルプス FC", "常陸コスモス SC",
+          "紀伊フォレスト FC", "豊後ホットスプリング SC", "薩摩ボルケーノ FC", "琉球ハイビスカス FC"
         ],
         J2: [
-          "下総エアポート", "上総サーファーズ", "多摩ヒルズ", "両毛ウィーバーズ",
-          "甲斐ヴィンヤード", "加賀ゴールドリーフ", "越前ダイナソーズ", "美濃セラミックス",
-          "遠州メロディ", "伊勢パールベイ", "近江レイカーズ", "丹波チェスナッツ",
-          "但馬ストークス", "吉備ピーチズ", "周防ブリッジ", "阿波インディゴ",
-          "讃岐ヌードルズ", "土佐カツオズ", "肥前セラミック", "日向フェニックス"
+          "下総エアポート FC", "上総サーファーズ SC", "多摩ヒルズ FC", "両毛ウィーバーズ SC",
+          "甲斐ヴィンヤード FC", "加賀ゴールドリーフ SC", "越前ダイナソーズ FC", "美濃セラミックス SC",
+          "遠州メロディ FC", "伊勢パールベイ SC", "近江レイカーズ FC", "丹波チェスナッツ SC",
+          "但馬ストークス FC", "吉備ピーチズ SC", "周防ブリッジ FC", "阿波インディゴ SC",
+          "讃岐ヌードルズ FC", "土佐カツオズ SC", "肥前セラミック FC", "日向フェニックス SC"
         ],
         J3: [
-          "道東オホーツク", "津軽ねぶたファイターズ", "南部アイアンワークス", "羽後ライスフィールズ",
-          "庄内チェリーズ", "磐城スパリゾート", "那須ハイランド", "上州ダルマズ",
-          "秩父ジオパーク", "房総マリンパーク", "湘南サンセット", "頸城ホワイトアウト",
-          "能登キリコズ", "若狭フィッシャーマン", "飛騨タカヤマクラフト", "志摩リアス",
-          "山陰サンドデューンズ", "石見シルバーマイン", "大隅ロケット"
+          "道東オホーツク FC", "津軽ねぶた SC", "南部アイアンワークス FC", "羽後ライスフィールズ SC",
+          "庄内チェリーズ FC", "磐城スパリゾート SC", "那須ハイランド FC", "上州ダルマズ SC",
+          "秩父ジオパーク FC", "房総マリンパーク SC", "湘南サンセット FC", "頸城ホワイトアウト SC",
+          "能登キリコズ FC", "若狭フィッシャーマン SC", "飛騨タカヤマクラフト FC", "志摩リアス SC",
+          "山陰サンドデューンズ FC", "石見シルバーマイン SC", "大隅ロケット FC"
         ]
       };
 
@@ -1097,7 +1133,10 @@
 
       // Draft state for setup modal
       let draftCity = CITIES_47[0];
+      let draftCore = CITIES_47[0].cores[0];
       let draftOrder = "cityFirst"; // cityFirst | teamFirst
+      let draftAffix = "FC"; // FC | SC | ユナイテッド | シティ | アスレチック | アルビオン | NONE
+      let draftAffixPos = "suffix"; // suffix | prefix | none
 
       // Main Game State
       let state = null;
@@ -1125,7 +1164,6 @@
         goalFlashTimer: 0
       };
 
-      // DOM Helpers
       const $ = (id) => document.getElementById(id);
 
       function loadRecord() {
@@ -1169,7 +1207,6 @@
         } catch (e) {}
       }
 
-      // Populate Prefecture Filter
       function initPrefSelect() {
         const sel = $("prefSelect");
         const prefs = [];
@@ -1184,10 +1221,17 @@
         });
       }
 
-      function formatClubName(cityObj, order) {
-        return order === "cityFirst"
-          ? `${cityObj.city}${cityObj.team}`
-          : `${cityObj.team}${cityObj.city}`;
+      function buildClubName(cityObj, coreName, order, affix, affixPos) {
+        const base = order === "cityFirst"
+          ? `${cityObj.city}${coreName}`
+          : `${coreName}${cityObj.city}`;
+
+        if (!affix || affix === "NONE" || affixPos === "none") {
+          return base;
+        }
+        return affixPos === "prefix"
+          ? `${affix} ${base}`
+          : `${base} ${affix}`;
       }
 
       function rerollDraftClub() {
@@ -1196,31 +1240,37 @@
           ? CITIES_47
           : CITIES_47.filter((c) => c.pref === pref);
         if (pool.length === 0) return;
+
         let pick = pool[Math.floor(Math.random() * pool.length)];
         if (pool.length > 1 && pick === draftCity) {
           pick = pool[(pool.indexOf(pick) + 1) % pool.length];
         }
         draftCity = pick;
+        draftCore = pick.cores[Math.floor(Math.random() * pick.cores.length)];
         renderDraftPreview();
       }
 
       function renderDraftPreview() {
         $("prevPref").textContent = `${draftCity.pref} ${draftCity.city}市`;
-        $("prevClubName").textContent = formatClubName(draftCity, draftOrder);
+        $("prevClubName").textContent = buildClubName(draftCity, draftCore, draftOrder, draftAffix, draftAffixPos);
         $("prevSpecialty").textContent = `特産・特徴：${draftCity.feat}`;
+
         $("btnOrderCityFirst").classList.toggle("selected", draftOrder === "cityFirst");
         $("btnOrderTeamFirst").classList.toggle("selected", draftOrder === "teamFirst");
+        $("affixSelect").value = draftAffix;
+
+        document.querySelectorAll(".grid-3 .choice-btn[data-pos]").forEach((btn) => {
+          btn.classList.toggle("selected", btn.dataset.pos === draftAffixPos);
+        });
       }
 
-      // Round-Robin 38-match schedule generator for 20 teams
       function generateSchedule(teamIds) {
         const teams = teamIds.slice();
-        const n = teams.length; // 20
+        const n = teams.length;
         const rounds = [];
         const fixed = teams[0];
         let rotating = teams.slice(1);
 
-        // First half (19 rounds)
         for (let r = 0; r < n - 1; r++) {
           const pairs = [];
           const p0Home = r % 2 === 0;
@@ -1235,7 +1285,6 @@
           rotating.unshift(rotating.pop());
         }
 
-        // Second half (reverse home/away)
         const secondHalf = rounds.map((pairs) => pairs.map(([h, a]) => [a, h]));
         return rounds.concat(secondHalf);
       }
@@ -1269,7 +1318,7 @@
       }
 
       function startNewCampaign() {
-        const clubName = formatClubName(draftCity, draftOrder);
+        const clubName = buildClubName(draftCity, draftCore, draftOrder, draftAffix, draftAffixPos);
         state = {
           clubName,
           city: draftCity.city,
@@ -1277,7 +1326,7 @@
           stadiumName: `${draftCity.city}スタジアム`,
           division: "J3",
           year: 1,
-          week: 1, // 1..38
+          week: 1,
           fans: 1200,
           points: 350,
           formation: "4-4-2",
@@ -1312,7 +1361,7 @@
 
       function getPointMultiplier() {
         if (!state) return 1;
-        const fanBonus = Math.log10(Math.max(1000, state.fans)) - 3; // 0 at 1k, 1 at 10k, 2 at 100k
+        const fanBonus = Math.log10(Math.max(1000, state.fans)) - 3;
         const prBonus = (state.levels.pr - 1) * 0.18;
         return Number((1 + Math.max(0, fanBonus * 0.65) + prBonus).toFixed(2));
       }
@@ -1349,9 +1398,9 @@
         return null;
       }
 
-      // Pitch & Formation Coordinates
       function initPitchEntities(isUserHome) {
-        const formCoords = FORMATIONS[state.formation] || FORMATIONS["4-4-2"];
+        const formKey = state && state.formation && FORMATIONS[state.formation] ? state.formation : "4-4-2";
+        const formCoords = FORMATIONS[formKey];
         const oppCoords = FORMATIONS["4-4-2"];
 
         const userPlayers = formCoords.map(([fx, fy], idx) => {
@@ -1378,20 +1427,17 @@
         const w = canvas.width;
         const h = canvas.height;
 
-        // Grass stripes
         const stripes = 10;
         for (let i = 0; i < stripes; i++) {
           ctx.fillStyle = i % 2 === 0 ? "#15803d" : "#166534";
           ctx.fillRect((w / stripes) * i, 0, w / stripes + 1, h);
         }
 
-        // Pitch lines
         ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
         ctx.lineWidth = 2;
         const pad = 16;
         ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-        // Center line & circle
         ctx.beginPath();
         ctx.moveTo(w / 2, pad);
         ctx.lineTo(w / 2, h - pad);
@@ -1401,18 +1447,15 @@
         ctx.arc(w / 2, h / 2, 34, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Penalty boxes
         const boxW = 54;
         const boxH = 136;
         ctx.strokeRect(pad, (h - boxH) / 2, boxW, boxH);
         ctx.strokeRect(w - pad - boxW, (h - boxH) / 2, boxW, boxH);
 
-        // Goals
         ctx.fillStyle = "rgba(255,255,255,0.85)";
         ctx.fillRect(pad - 6, h / 2 - 22, 6, 44);
         ctx.fillRect(w - pad, h / 2 - 22, 6, 44);
 
-        // Draw Players
         const drawTeam = (players, fill, stroke) => {
           players.forEach((p) => {
             const px = pad + p.x * (w - pad * 2);
@@ -1430,7 +1473,6 @@
         drawTeam(matchSim.homePlayers, "#10b981", "#ffffff");
         drawTeam(matchSim.awayPlayers, "#38bdf8", "#0f172a");
 
-        // Draw Ball
         const bx = pad + matchSim.ball.x * (w - pad * 2);
         const by = pad + matchSim.ball.y * (h - pad * 2);
         ctx.beginPath();
@@ -1455,7 +1497,7 @@
         $("matchAwayOvr").textContent = `OVR ${awayOvr}`;
         $("matchScore").textContent = "0 - 0";
         $("matchClock").textContent = `第${state.week}節 KICK OFF`;
-        $("matchCommentary").textContent = `次戦: vs ${fix.isUserHome ? fix.away.name : fix.home.name}（10秒高速試合）`;
+        $("matchCommentary").textContent = `次戦: vs ${fix.isUserHome ? fix.away.name : fix.home.name}`;
         $("btnPlayMatch").disabled = false;
         $("btnSkipMatch").disabled = false;
 
@@ -1463,7 +1505,6 @@
         drawPitch();
       }
 
-      // Pre-calculate realistic match outcome & timeline events
       function generateMatchScript(homeOvr, awayOvr, isUserHome) {
         const tacMod = state.tactic === "attacking" ? { att: 1.16, def: 0.86 }
           : state.tactic === "defensive" ? { att: 0.85, def: 1.18 }
@@ -1512,7 +1553,6 @@
           });
         }
 
-        // Flavor commentary events
         const flavors = [
           "中盤で激しいボールの奪い合いが続いています。",
           "サイドバックのオーバーラップからクロスを供給！",
@@ -1550,7 +1590,7 @@
         matchSim.homeScore = 0;
         matchSim.awayScore = 0;
         matchSim.elapsedSec = 0;
-        matchSim.durationSec = 10; // 1x speed = 10 seconds
+        matchSim.durationSec = 10;
         matchSim.goalFlashTimer = 0;
 
         initPitchEntities(fix.isUserHome);
@@ -1584,7 +1624,6 @@
 
         $("matchClock").textContent = `${currentMin}' / 90'`;
 
-        // Process timeline events
         while (
           matchSim.nextEventIdx < matchSim.events.length &&
           matchSim.events[matchSim.nextEventIdx].min <= currentMin
@@ -1617,7 +1656,6 @@
           }
         }
 
-        // Autonomous ball passing movement
         const dx = matchSim.ball.targetX - matchSim.ball.x;
         const dy = matchSim.ball.targetY - matchSim.ball.y;
         if (Math.hypot(dx, dy) < 0.03) {
@@ -1628,7 +1666,6 @@
           matchSim.ball.y += dy * Math.min(1, dt * 5.5 * matchSim.speed);
         }
 
-        // Players move dynamically around their formation anchor toward ball
         const shiftX = (matchSim.ball.x - 0.5) * 0.34;
         const shiftY = (matchSim.ball.y - 0.5) * 0.22;
 
@@ -1719,7 +1756,6 @@
           }
         });
 
-        // Simulate other divisions silently to keep world alive
         ["J1", "J2", "J3"].forEach((dName) => {
           if (dName === state.division) return;
           const otherDiv = state.divisions[dName];
@@ -1732,7 +1768,6 @@
           });
         });
 
-        // Calculate Fans & Points reward
         const mult = getPointMultiplier();
         const stadMult = 1 + (state.levels.stadium - 1) * 0.25;
         let basePts = 40;
@@ -1795,7 +1830,6 @@
         const evOverlay = $("eventOverlay");
         const evBtn = $("evActionBtn");
 
-        // 1. J1 Champion!
         if (div === "J1" && rank === 1) {
           const prevBest = loadRecord();
           const isNewRecord = !prevBest || state.year < prevBest.years;
@@ -1818,7 +1852,6 @@
           return;
         }
 
-        // 2. Relegation (20th place)
         if (rank === 20) {
           if (div === "J3") {
             $("evIcon").textContent = "💔";
@@ -1849,7 +1882,6 @@
           }
         }
 
-        // 3. Promotion (Top 2 in J3 or J2)
         if ((div === "J3" || div === "J2") && rank <= 2) {
           const nextDiv = div === "J3" ? "J2" : "J1";
           $("evIcon").textContent = "🎉";
@@ -1865,7 +1897,6 @@
           return;
         }
 
-        // 4. Stay in current division
         $("evIcon").textContent = "📅";
         $("evTitle").textContent = `${state.year}年目 シーズン終了`;
         $("evDesc").textContent = `${div}リーグ ${rank}位でフィニッシュしました。オフにクラブを強化して来季こそ頂点へ！`;
@@ -1884,26 +1915,23 @@
         state.division = targetDiv;
         state.recentMatches = [];
 
-        // Rebuild fresh tables for all 3 divisions with user in targetDiv
         state.divisions = {
           J1: createDivisionData("J1", state.clubName),
           J2: createDivisionData("J2", state.clubName),
           J3: createDivisionData("J3", state.clubName)
         };
-        // Remove USER from J3 if targetDiv is not J3, and inject USER into targetDiv
+
         if (targetDiv !== "J3") {
           state.divisions.J3.clubs = state.divisions.J3.clubs.filter((c) => !c.isUser);
-          // Add 1 replacement rival to J3 so J3 stays 20 clubs
           state.divisions.J3.clubs.push({
             id: "J3_EXTRA",
-            name: "北陸サンダーズ",
+            name: "北陸サンダーズ FC",
             isUser: false,
             baseOvr: 52,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
           });
           state.divisions.J3.schedule = generateSchedule(state.divisions.J3.clubs.map((c) => c.id));
 
-          // Replace last rival in targetDiv with USER
           state.divisions[targetDiv].clubs.pop();
           state.divisions[targetDiv].clubs.unshift({
             id: "USER",
@@ -1920,7 +1948,6 @@
         renderAll();
       }
 
-      // Render Functions
       function renderAll() {
         if (!state) return;
         const rank = getUserRank();
@@ -2069,9 +2096,7 @@
         $("setupOverlay").classList.add("show");
       }
 
-      // Wire Event Listeners
       function bindEvents() {
-        // Navigation Tabs
         document.querySelectorAll(".nav-item").forEach((btn) => {
           btn.addEventListener("click", () => {
             const tab = btn.dataset.tab;
@@ -2082,7 +2107,6 @@
           });
         });
 
-        // Setup Modal Controls
         $("prefSelect").addEventListener("change", rerollDraftClub);
         $("btnRerollClub").addEventListener("click", rerollDraftClub);
         $("btnOrderCityFirst").addEventListener("click", () => {
@@ -2093,6 +2117,23 @@
           draftOrder = "teamFirst";
           renderDraftPreview();
         });
+        $("affixSelect").addEventListener("change", (e) => {
+          draftAffix = e.target.value;
+          if (draftAffix === "NONE") draftAffixPos = "none";
+          else if (draftAffixPos === "none") draftAffixPos = "suffix";
+          renderDraftPreview();
+        });
+
+        document.querySelectorAll(".grid-3 .choice-btn[data-pos]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            draftAffixPos = btn.dataset.pos;
+            if (draftAffixPos !== "none" && draftAffix === "NONE") {
+              draftAffix = "FC";
+            }
+            renderDraftPreview();
+          });
+        });
+
         $("btnStartNewGame").addEventListener("click", startNewCampaign);
         $("btnResumeSave").addEventListener("click", () => {
           const saved = loadSavedGame();
@@ -2109,7 +2150,6 @@
           openSetupModal();
         });
 
-        // Match Controls
         $("btnPlayMatch").addEventListener("click", () => startMatch(false));
         $("btnSkipMatch").addEventListener("click", () => startMatch(true));
         $("btnToggleSpeed").addEventListener("click", () => {
@@ -2120,7 +2160,6 @@
           $("btnPlayMatch").textContent = matchSim.speed === 2 ? "▶ 試合開始 (5秒)" : "▶ 試合開始 (10秒)";
         });
 
-        // Tactics & Formation
         $("formationGroup").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-form]");
           if (!btn || !state || matchSim.running) return;
@@ -2139,7 +2178,6 @@
           renderUpgradesAndTactics();
         });
 
-        // Upgrades
         $("upgradeList").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-upg]");
           if (!btn || !state) return;
@@ -2161,7 +2199,6 @@
         });
       }
 
-      // Initialize App
       window.addEventListener("DOMContentLoaded", () => {
         initPrefSelect();
         bindEvents();
