@@ -285,9 +285,17 @@
     }
 
     .team-ovr {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--sky);
       font-weight: 700;
+    }
+
+    .team-tactic-sub {
+      font-size: 9px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .scoreboard {
@@ -337,12 +345,14 @@
       color: var(--text-sub);
       margin-bottom: 7px;
       padding: 0 2px;
+      gap: 4px;
     }
 
     .legend-dots {
       display: flex;
       gap: 7px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     .goal-banner {
@@ -695,11 +705,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 7px;
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 9px;
+      padding: 7px 8px;
       margin-bottom: 6px;
     }
     .player-row.injured-row {
@@ -707,12 +717,24 @@
       background: rgba(239, 68, 68, 0.09);
     }
 
+    .player-portrait-box {
+      width: 44px;
+      height: 52px;
+      border-radius: 8px;
+      background: rgba(6, 11, 20, 0.75);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
     .stat-mini-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 5px;
-      padding-left: 30px;
+      margin-top: 4px;
       font-size: 10px;
       color: #cbd5e1;
       font-variant-numeric: tabular-nums;
@@ -1096,6 +1118,7 @@
               <div class="team-tag">HOME</div>
               <div class="team-title" id="matchHomeName">-</div>
               <div class="team-ovr" id="matchHomeOvr">OVR 50</div>
+              <div class="team-tactic-sub" id="matchHomeTactic">4-4-2 / バランス</div>
             </div>
             <div class="scoreboard">
               <div class="score-nums" id="matchScore">0 - 0</div>
@@ -1105,6 +1128,7 @@
               <div class="team-tag">AWAY</div>
               <div class="team-title" id="matchAwayName">-</div>
               <div class="team-ovr" id="matchAwayOvr">OVR 50</div>
+              <div class="team-tactic-sub" id="matchAwayTactic">4-4-2 / バランス</div>
             </div>
           </div>
 
@@ -1114,7 +1138,7 @@
           </div>
 
           <div class="pitch-legend">
-            <span id="pitchFormationLabel">布陣: 4-4-2</span>
+            <span id="pitchFormationLabel" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">布陣: 4-4-2</span>
             <div class="legend-dots">
               <span style="color:#fca5a5;">● FW</span>
               <span style="color:#6ee7b7;">● MF</span>
@@ -1177,7 +1201,7 @@
             <button class="choice-btn" data-form="4-1-4-1">4-1-4-1</button>
           </div>
 
-          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:4px;">戦術方針（布陣連動）</div>
+          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:4px;">戦術方針（布陣連動・適性外スタメン自動入替）</div>
           <div class="tac-grid" id="tacticGroup">
             <button class="choice-btn" data-tac="attacking">攻撃的</button>
             <button class="choice-btn" data-tac="defensive">守備的</button>
@@ -1414,10 +1438,11 @@
         <div class="modal-title">⏸️ ハーフタイム</div>
         <div class="modal-sub" id="htScoreSummary">0 - 0</div>
 
-        <div id="htForcedSubBanner" style="display:none; background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.55); color:#fca5a5; border-radius:8px; padding:7px 9px; font-size:10.5px; font-weight:800; margin-bottom:8px;"></div>
+        <div id="htForcedSubBanner" style="display:none; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.45); color:#a7f3d0; border-radius:8px; padding:7px 9px; font-size:10.5px; font-weight:800; margin-bottom:8px;"></div>
 
         <label class="field-label">後半の戦術</label>
         <div class="tac-grid" id="htTacticGroup">
+          <button class="choice-btn" data-ht-tac="auto">おまかせ</button>
           <button class="choice-btn" data-ht-tac="attacking">攻撃的</button>
           <button class="choice-btn" data-ht-tac="defensive">守備的</button>
           <button class="choice-btn" data-ht-tac="balanced">バランス</button>
@@ -1457,7 +1482,7 @@
     (function() {
       "use strict";
 
-      const SAVE_KEY = "j_road_sim_save_v11";
+      const SAVE_KEY = "j_road_sim_save_v12";
       const RECORD_KEY = "j_road_sim_record_v1";
       const ARCHIVE_KEY = "j_road_sim_past_clubs_v1";
       const MAX_SQUAD = 22;
@@ -1503,7 +1528,7 @@
         "山口県": ["島根県", "広島県", "福岡県", "大分県"],
         "徳島県": ["香川県", "愛媛県", "高知県", "兵庫県", "和歌山県"],
         "香川県": ["徳島県", "愛媛県", "岡山県", "兵庫県"],
-        "愛媛県": ["香川県", "徳島県", "高知県", "広島県", "大分県"],
+        "愛媛県": ["徳島県", "高知県", "広島県", "大分県"],
         "高知県": ["徳島県", "愛媛県"],
         "福岡県": ["山口県", "佐賀県", "熊本県", "大分県"],
         "佐賀県": ["福岡県", "長崎県"],
@@ -1935,7 +1960,6 @@
         "パク・ジフン", "キム・ミンジェ", "サミュエル・メンサー", "ケビン・ディアス"
       ];
 
-      // 拡張フォーメーション（7パターン）
       const FORMATIONS = {
         "4-4-2": {
           slots: ["GK", "DF", "DF", "DF", "DF", "MF", "MF", "MF", "MF", "FW", "FW"],
@@ -1997,7 +2021,16 @@
         }
       };
 
-      // 戦術方針に紐づく推奨フォーメーション
+      const FORMATION_KEYS = Object.keys(FORMATIONS);
+      const TACTIC_KEYS = ["attacking", "defensive", "balanced", "youth", "conservation"];
+      const TACTIC_LABELS = {
+        attacking: "攻撃的",
+        defensive: "守備的",
+        balanced: "バランス",
+        youth: "若手育成",
+        conservation: "主力温存"
+      };
+
       const TACTIC_DEFAULT_FORMATION = {
         attacking: "4-3-3",
         defensive: "5-3-2",
@@ -2047,6 +2080,10 @@
         awayName: "",
         homeOvr: 50,
         awayOvr: 50,
+        homeFormation: "4-4-2",
+        awayFormation: "4-4-2",
+        homeTactic: "balanced",
+        awayTactic: "balanced",
         isUserHome: true,
         derbyInfo: { isDerby: false, label: "" },
         events: [],
@@ -2060,6 +2097,84 @@
       };
 
       const $ = (id) => document.getElementById(id);
+
+      // 特産品・地域特徴に応じたユニフォーム配色を取得
+      function getSpecialtyKitPalette(featStr, clubNameStr) {
+        const src = `${featStr || ""} ${clubNameStr || ""}`;
+        const rules = [
+          { re: /抹茶|茶|緑|森|原|杉|竹|草原|高原|山菜|ホップ/, main: "#15803d", sub: "#bbf7d0", accent: "#fde047" },
+          { re: /りんご|いちご|桜|紅花|赤瓦|赤|カープ|トマト|梅|ローズ/, main: "#dc2626", sub: "#fecaca", accent: "#fef08a" },
+          { re: /みかん|柑橘|マンゴー|黄金|金|太陽|日光|ひまわり|カレー|栗/, main: "#ea580c", sub: "#fed7aa", accent: "#fef08a" },
+          { re: /海|運河|港|湾|マリン|ブルー|青|深海|渦潮|波|鯨|イルカ|マンタ|ブリ|蟹|イカ|牡蠣/, main: "#0284c7", sub: "#bae6fd", accent: "#ffffff" },
+          { re: /雪|白|白壁|真珠|磁器|漆|雲|塩/, main: "#e2e8f0", sub: "#1e293b", accent: "#38bdf8" },
+          { re: /ぶどう|ワイン|藍|インディゴ|夜|星|忍者|影|黒/, main: "#4338ca", sub: "#c7d2fe", accent: "#fbbf24" },
+          { re: /温泉|火山|炎|花火|夕陽|牛|馬|虎|龍/, main: "#b91c1c", sub: "#f59e0b", accent: "#ffffff" }
+        ];
+        for (const r of rules) {
+          if (r.re.test(src)) return { main: r.main, sub: r.sub, accent: r.accent };
+        }
+        return { main: "#059669", sub: "#a7f3d0", accent: "#ffffff" };
+      }
+
+      // 選手ごとの決定論的見た目パラメータと胸上SVGイラスト生成
+      function renderPlayerPortraitSVG(player, palette) {
+        let hash = 0;
+        const seedStr = `${player.id || player.name}_${player.age}_${player.pos}`;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+          hash |= 0;
+        }
+        const h = Math.abs(hash);
+
+        const skinTones = player.isForeign
+          ? ["#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#ffdbac"]
+          : ["#ffdbac", "#f5cba7", "#f1c27d", "#e5b887", "#f7d7b5"];
+        const hairTones = ["#1e293b", "#334155", "#451a03", "#78350f", "#0f172a", "#94a3b8"];
+        const skin = skinTones[h % skinTones.length];
+        const hair = player.age >= 34 && (h % 3 === 0) ? "#cbd5e1" : hairTones[(h >> 3) % hairTones.length];
+        const kitMain = palette ? palette.main : "#059669";
+        const kitSub = palette ? palette.sub : "#a7f3d0";
+        const kitAccent = palette ? palette.accent : "#ffffff";
+        const hairStyle = (h >> 6) % 4;
+        const hasFacialHair = player.age >= 27 && ((h >> 9) % 3 === 0);
+
+        let hairSvg = "";
+        if (hairStyle === 0) {
+          hairSvg = `<path d="M12,18 C12,7 32,7 32,18 C32,14 28,12 22,12 C16,12 12,14 12,18 Z" fill="${hair}" />`;
+        } else if (hairStyle === 1) {
+          hairSvg = `<path d="M11,19 C11,6 33,6 33,19 L31,15 C28,10 16,10 13,15 Z" fill="${hair}" />`;
+        } else if (hairStyle === 2) {
+          hairSvg = `<path d="M12,17 C13,6 31,6 32,17 L30,13 L26,15 L22,11 L18,15 L14,13 Z" fill="${hair}" />`;
+        } else {
+          hairSvg = `<path d="M12,17 C13,8 31,8 32,17 C29,12 15,12 12,17 Z" fill="${hair}" />`;
+        }
+
+        const beardSvg = hasFacialHair
+          ? `<path d="M16,25 C17,29 27,29 28,25 C26,27 18,27 16,25 Z" fill="${hair}" opacity="0.65" />`
+          : "";
+
+        return `
+          <svg width="44" height="52" viewBox="0 0 44 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="44" height="52" fill="#0b1324" />
+            <circle cx="22" cy="18" r="14" fill="${kitSub}" opacity="0.16" />
+            <!-- 胸上ユニフォーム -->
+            <path d="M6,52 L8,35 C9,32 14,30 18,30 L26,30 C30,30 35,32 36,35 L38,52 Z" fill="${kitMain}" />
+            <path d="M16,30 L16,52 M28,30 L28,52" stroke="${kitSub}" stroke-width="2.2" opacity="0.85" />
+            <path d="M18,30 L22,34 L26,30" fill="none" stroke="${kitAccent}" stroke-width="2" />
+            <!-- 首 -->
+            <rect x="19" y="25" width="6" height="6" rx="2" fill="${skin}" />
+            <!-- 顔 -->
+            <ellipse cx="22" cy="18" rx="9.5" ry="10.5" fill="${skin}" />
+            <!-- 目・眉・口 -->
+            <circle cx="18.5" cy="18" r="1.2" fill="#0f172a" />
+            <circle cx="25.5" cy="18" r="1.2" fill="#0f172a" />
+            <path d="M16.5,15.5 L20.2,16.2 M23.8,16.2 L27.5,15.5" stroke="${hair}" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M19.5,23 Q22,24.6 24.5,23" fill="none" stroke="#9f1239" stroke-width="1.3" stroke-linecap="round" />
+            ${beardSvg}
+            ${hairSvg}
+          </svg>
+        `;
+      }
 
       function getCategoryMultipliers(div) {
         if (div === "J1") return { pts: 1.45, fans: 1.55, growth: 1.30, ovrCap: 99 };
@@ -2088,7 +2203,6 @@
           .trim();
       }
 
-      // 現在の先発ポジション構成に適応するフォーメーションを返す
       function resolveAdaptedFormation(starterIds) {
         const counts = { GK: 0, DF: 0, MF: 0, FW: 0 };
         starterIds.forEach((id) => {
@@ -2134,15 +2248,18 @@
             clubName: state.clubName,
             pref: state.pref,
             city: state.city,
+            feat: state.feat,
             finalDivision: state.division,
             years: state.year,
             fans: state.fans,
             outcome: outcomeLabel,
             roster: state.squad.map((p) => ({
+              id: p.id,
               name: p.name,
               pos: p.pos,
               age: p.age,
               ovr: p.ovr,
+              isForeign: !!p.isForeign,
               rank: getRankFromOvr(p.ovr),
               isMrClub: !!p.isMrClub,
               apps: p.stats.apps,
@@ -2303,7 +2420,19 @@
           }
           if (used.has(name)) name = `${name} II`;
           used.add(name);
-          out.push({ name, pref: cityObj.pref, area: cityObj.area });
+
+          // クラブごとに異なるフォーメーションと戦術方針を設定
+          const rivalForm = FORMATION_KEYS[(i * 3 + Math.floor(Math.random() * FORMATION_KEYS.length)) % FORMATION_KEYS.length];
+          const rivalTac = TACTIC_KEYS[(i * 2 + Math.floor(Math.random() * TACTIC_KEYS.length)) % TACTIC_KEYS.length];
+
+          out.push({
+            name,
+            pref: cityObj.pref,
+            area: cityObj.area,
+            feat: cityObj.feat,
+            formation: rivalForm,
+            tactic: rivalTac
+          });
         }
         return out;
       }
@@ -2457,7 +2586,59 @@
         }
       }
 
-      // 途中出場候補の選出：同じポジションの控えを最優先。不在の場合は他ポジションを選出し適応フォーメーションを返す
+      // スタメンに適性外選手がいる場合、ポジション適性のある選手と入れ替える
+      function replaceOutOfPositionStartersOnTacticChange(tac) {
+        if (!state) return 0;
+        const formSlots = FORMATIONS[state.formation].slots;
+        const isEligible = (pl) => pl && pl.injuryWeeks <= 0 && !pl.isLoanedOut;
+        let replacedCount = 0;
+
+        for (let i = 0; i < state.starters.length; i++) {
+          const slotPos = formSlots[i];
+          const curId = state.starters[i];
+          const curPl = state.squad.find((p) => p.id === curId);
+
+          if (!curPl || curPl.pos !== slotPos) {
+            const fitCands = state.squad.filter(
+              (p) => !state.starters.includes(p.id) && isEligible(p) && p.pos === slotPos
+            );
+            if (fitCands.length > 0) {
+              fitCands.sort((a, b) => {
+                let sa = b.ovr + (b.stamina || 0) * 0.12;
+                let sb = a.ovr + (a.stamina || 0) * 0.12;
+                if (tac === "youth") {
+                  sa += (b.age <= 23 ? 14 : 0) - b.age * 0.3;
+                  sb += (a.age <= 23 ? 14 : 0) - a.age * 0.3;
+                } else if (tac === "conservation") {
+                  sa += (b.stamina || 0) * 0.45;
+                  sb += (a.stamina || 0) * 0.45;
+                }
+                return sa - sb;
+              });
+
+              const bestFit = fitCands[0];
+              const bIdx = state.bench.indexOf(bestFit.id);
+              const rIdx = state.reserves.indexOf(bestFit.id);
+
+              if (bIdx >= 0) {
+                if (curPl) state.bench[bIdx] = curPl.id;
+                else state.bench.splice(bIdx, 1);
+              } else if (rIdx >= 0) {
+                if (curPl) state.reserves[rIdx] = curPl.id;
+                else state.reserves.splice(rIdx, 1);
+              } else if (curPl) {
+                if (!state.reserves.includes(curPl.id)) state.reserves.unshift(curPl.id);
+              }
+
+              state.starters[i] = bestFit.id;
+              bestFit.subbedInForId = null;
+              replacedCount++;
+            }
+          }
+        }
+        return replacedCount;
+      }
+
       function selectReplacementForSlot(outPlayer, preferredBenchIds, usedIds, preferYoung, preferAtt, preferDef) {
         const targetPos = outPlayer ? outPlayer.pos : "MF";
         const eligibleBench = preferredBenchIds
@@ -2478,7 +2659,6 @@
           return { player: samePosCands[0], isSamePos: true };
         }
 
-        // 同ポジション不在の場合は他ポジションを選出
         const otherPosCands = eligibleBench.filter((p) => p.pos !== targetPos && p.pos !== "GK");
         otherPosCands.sort((a, b) => scorePlayer(b) - scorePlayer(a));
         if (otherPosCands.length > 0) {
@@ -2514,7 +2694,6 @@
             else if (p.age <= 25) base += 5;
           }
           if (tac === "conservation") {
-            // 主力温存：スタミナが少ない選手をスタメンから外す
             const stam = p.stamina || 100;
             if (stam < 75) base -= (75 - stam) * 1.4;
             else base += stam * 0.12;
@@ -2555,7 +2734,6 @@
         syncDefaultSubPlans();
       }
 
-      // 戦術方針に準じた交代時間・交代選手配置（同ポジション優先、不在時は他ポジション）
       function applyAutoSubPlanByTactic() {
         if (!state) return;
         const formSlots = FORMATIONS[state.formation].slots;
@@ -2582,7 +2760,7 @@
         } else if (tac === "youth") {
           mins = [52, 62, 72];
           pYoung = true;
-          sortOutFn = (a, b) => ((a.pl.stamina || 100) - (a.pl.age >= 30 ? 35 : 0)) - ((b.pl.stamina || 100) - (b.pl.age >= 30 ? 35 : 0));
+          sortOutFn = (a, b) => ((a.pl.stamina || 100) - (a.age >= 30 ? 35 : 0)) - ((b.pl.stamina || 100) - (b.age >= 30 ? 35 : 0));
         } else if (tac === "conservation") {
           mins = [50, 60, 70];
           sortOutFn = (a, b) => (a.pl.stamina || 100) - (b.pl.stamina || 100);
@@ -2635,7 +2813,6 @@
         });
       }
 
-      // 交代適用時：異ポジション起用なら適応フォーメーションへ切り替える
       function applySubstitutionToLineup(outIdx, inId, isMidMatch = false) {
         const outId = state.starters[outIdx];
         const bIdx = state.bench.indexOf(inId);
@@ -2671,6 +2848,72 @@
         }
 
         return { outPl, inPl, wasSamePos, adaptedForm };
+      }
+
+      // ハーフタイム「おまかせ」：戦況・スタミナに応じて戦術と選手交代を自動反映
+      function applyHalftimeAutoManage() {
+        const fix = getNextUserFixture();
+        const myScore = matchSim.isUserHome ? matchSim.homeScore : matchSim.awayScore;
+        const oppScore = matchSim.isUserHome ? matchSim.awayScore : matchSim.homeScore;
+        const diff = myScore - oppScore;
+
+        const avgStam = state.starters.reduce((acc, id) => {
+          const p = state.squad.find((pl) => pl.id === id);
+          return acc + (p ? (p.stamina || 100) : 80);
+        }, 0) / Math.max(1, state.starters.length);
+
+        let chosenTac = "balanced";
+        if (avgStam < 58) chosenTac = "conservation";
+        else if (diff < 0) chosenTac = "attacking";
+        else if (diff >= 2) chosenTac = "youth";
+        else if (diff === 1) chosenTac = "defensive";
+        else chosenTac = fix && fix.derbyInfo && fix.derbyInfo.isDerby ? "attacking" : "balanced";
+
+        state.tactic = chosenTac;
+        replaceOutOfPositionStartersOnTacticChange(chosenTac);
+        if (TACTIC_DEFAULT_FORMATION[chosenTac] && FORMATIONS[TACTIC_DEFAULT_FORMATION[chosenTac]]) {
+          const nextForm = TACTIC_DEFAULT_FORMATION[chosenTac];
+          if (resolveAdaptedFormation(state.starters) === nextForm) {
+            state.formation = nextForm;
+          }
+        }
+
+        const formSlots = FORMATIONS[state.formation].slots;
+        const candidates = state.starters
+          .map((id, idx) => ({ idx, slotPos: formSlots[idx], pl: state.squad.find((p) => p.id === id) }))
+          .filter((x) => x.pl && x.slotPos !== "GK")
+          .sort((a, b) => (a.pl.stamina || 100) - (b.pl.stamina || 100));
+
+        const usedBench = new Set();
+        const autoSubLogs = [];
+        const subCount = Math.min(2, candidates.length);
+
+        for (let i = 0; i < subCount; i++) {
+          const outEntry = candidates[i];
+          const sel = selectReplacementForSlot(
+            outEntry.pl,
+            state.bench,
+            usedBench,
+            chosenTac === "youth",
+            chosenTac === "attacking",
+            chosenTac === "defensive"
+          );
+          if (sel && sel.player) {
+            usedBench.add(sel.player.id);
+            const res = applySubstitutionToLineup(outEntry.idx, sel.player.id, true);
+            if (res) {
+              let msg = `${res.outPl.name} ➡ ${res.inPl.name}`;
+              if (res.adaptedForm) msg += `[${res.adaptedForm}]`;
+              autoSubLogs.push(msg);
+            }
+          }
+        }
+
+        syncDefaultSubPlans();
+        initPitchEntities(matchSim.isUserHome);
+        drawPitch();
+
+        return `おまかせ反映: 戦術「${TACTIC_LABELS[chosenTac]}」${autoSubLogs.length > 0 ? " / 交代: " + autoSubLogs.join(", ") : ""}`;
       }
 
       function executePositionConvert() {
@@ -2726,7 +2969,7 @@
         return rounds.concat(rounds.map((pairs) => pairs.map(([h, a]) => [a, h])));
       }
 
-      function createDivisionData(divName, userClubName, rivalSlice, userPref, userArea) {
+      function createDivisionData(divName, userClubName, rivalSlice, userPref, userArea, userFeat) {
         const clubs = [];
         if (divName === "J3") {
           clubs.push({
@@ -2734,6 +2977,9 @@
             name: userClubName,
             pref: userPref,
             area: userArea,
+            feat: userFeat,
+            formation: "4-4-2",
+            tactic: "balanced",
             isUser: true,
             baseOvr: 50,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
@@ -2747,6 +2993,9 @@
             name: rObj.name,
             pref: rObj.pref,
             area: rObj.area,
+            feat: rObj.feat || "地域物産",
+            formation: rObj.formation || FORMATION_KEYS[idx % FORMATION_KEYS.length],
+            tactic: rObj.tactic || TACTIC_KEYS[idx % TACTIC_KEYS.length],
             isUser: false,
             baseOvr: ovr,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
@@ -2797,9 +3046,9 @@
           subPlans: null,
           rivalPool,
           divisions: {
-            J1: createDivisionData("J1", clubName, rivalPool.slice(0, 20), draftCity.pref, draftCity.area),
-            J2: createDivisionData("J2", clubName, rivalPool.slice(20, 40), draftCity.pref, draftCity.area),
-            J3: createDivisionData("J3", clubName, rivalPool.slice(40, 59), draftCity.pref, draftCity.area)
+            J1: createDivisionData("J1", clubName, rivalPool.slice(0, 20), draftCity.pref, draftCity.area, draftCity.feat),
+            J2: createDivisionData("J2", clubName, rivalPool.slice(20, 40), draftCity.pref, draftCity.area, draftCity.feat),
+            J3: createDivisionData("J3", clubName, rivalPool.slice(40, 59), draftCity.pref, draftCity.area, draftCity.feat)
           },
           seasonHistory: [],
           recentMatches: []
@@ -2956,6 +3205,18 @@
         return Math.min(99, Math.round(avg + facBonus));
       }
 
+      function getRivalEffectiveOvr(clubObj) {
+        const tac = clubObj.tactic || "balanced";
+        const form = clubObj.formation || "4-4-2";
+        let mod = 0;
+        if (tac === "attacking") mod += 1.5;
+        else if (tac === "defensive") mod += 1.0;
+        else if (tac === "youth") mod -= 1.0;
+        else if (tac === "conservation") mod -= 2.0;
+        if (form === "4-2-3-1" || form === "4-3-3") mod += 0.8;
+        return Math.max(40, Math.min(98, Math.round(clubObj.baseOvr + mod)));
+      }
+
       function getUpgradeCost(def) {
         const lv = state.levels[def.id];
         return Math.round(def.baseCost * Math.pow(def.scale, lv - 1));
@@ -3006,20 +3267,21 @@
             const away = div.clubs.find((c) => c.id === aId);
             const opp = hId === "USER" ? away : home;
             const derbyInfo = evaluateDerby(opp);
-            return { home, away, isUserHome: hId === "USER", derbyInfo };
+            return { home, away, opp, isUserHome: hId === "USER", derbyInfo };
           }
         }
         return null;
       }
 
       function initPitchEntities(isUserHome) {
-        const formKey = state && state.formation && FORMATIONS[state.formation] ? state.formation : "4-4-2";
-        const formDef = FORMATIONS[formKey];
-        const formCoords = formDef.coords;
-        const oppCoords = FORMATIONS["4-4-2"].coords;
+        const userFormKey = state && state.formation && FORMATIONS[state.formation] ? state.formation : "4-4-2";
+        const oppFormKey = matchSim.oppFormation && FORMATIONS[matchSim.oppFormation] ? matchSim.oppFormation : "4-4-2";
 
-        const userPlayers = formCoords.map(([fx, fy], idx) => {
-          const pos = formDef.slots[idx] || "MF";
+        const userFormDef = FORMATIONS[userFormKey];
+        const oppFormDef = FORMATIONS[oppFormKey];
+
+        const userPlayers = userFormDef.coords.map(([fx, fy], idx) => {
+          const pos = userFormDef.slots[idx] || "MF";
           const col = POS_COLORS[pos] || POS_COLORS.MF;
           return {
             baseX: isUserHome ? fx : 1 - fx,
@@ -3033,14 +3295,14 @@
           };
         });
 
-        const oppPlayers = oppCoords.map(([fx, fy], idx) => {
-          const pos = FORMATIONS["4-4-2"].slots[idx] || "MF";
+        const oppPlayers = oppFormDef.coords.map(([fx, fy], idx) => {
+          const pos = oppFormDef.slots[idx] || "MF";
           return {
             baseX: isUserHome ? 1 - fx : fx,
             baseY: isUserHome ? 1 - fy : fy,
             x: isUserHome ? 1 - fx : fx,
             y: isUserHome ? 1 - fy : fy,
-            role: idx === 0 ? "GK" : "FP",
+            role: pos === "GK" ? "GK" : "FP",
             pos,
             fill: "#38bdf8",
             stroke: "#0f172a"
@@ -3115,8 +3377,19 @@
         const fix = getNextUserFixture();
         if (!fix) return;
         const userOvr = getUserOvr();
-        const homeOvr = fix.isUserHome ? userOvr : fix.home.baseOvr;
-        const awayOvr = fix.isUserHome ? fix.away.baseOvr : userOvr;
+        const oppOvr = getRivalEffectiveOvr(fix.opp);
+        const oppForm = fix.opp.formation || "4-4-2";
+        const oppTac = fix.opp.tactic || "balanced";
+
+        matchSim.oppFormation = oppForm;
+        matchSim.oppTactic = oppTac;
+        matchSim.homeFormation = fix.isUserHome ? state.formation : oppForm;
+        matchSim.awayFormation = fix.isUserHome ? oppForm : state.formation;
+        matchSim.homeTactic = fix.isUserHome ? state.tactic : oppTac;
+        matchSim.awayTactic = fix.isUserHome ? oppTac : state.tactic;
+
+        const homeOvr = fix.isUserHome ? userOvr : oppOvr;
+        const awayOvr = fix.isUserHome ? oppOvr : userOvr;
 
         matchSim.phase = "IDLE";
         matchSim.running = false;
@@ -3135,9 +3408,11 @@
         $("matchAwayName").textContent = fix.away.name;
         $("matchHomeOvr").textContent = `OVR ${homeOvr}`;
         $("matchAwayOvr").textContent = `OVR ${awayOvr}`;
+        $("matchHomeTactic").textContent = `${matchSim.homeFormation} / ${TACTIC_LABELS[matchSim.homeTactic] || "バランス"}`;
+        $("matchAwayTactic").textContent = `${matchSim.awayFormation} / ${TACTIC_LABELS[matchSim.awayTactic] || "バランス"}`;
         $("matchScore").textContent = "0 - 0";
         $("matchClock").textContent = `第${state.week}節 前半`;
-        $("matchCommentary").textContent = `vs ${fix.isUserHome ? fix.away.name : fix.home.name}`;
+        $("matchCommentary").textContent = `vs ${fix.opp.name} (${oppForm}・${TACTIC_LABELS[oppTac] || "バランス"})`;
 
         $("btnPlayHalf").disabled = false;
         $("btnPlayHalf").textContent = matchSim.speed === 2 ? "▶ 前半開始 (1.25秒)" : "▶ 前半開始 (2.5秒)";
@@ -3146,11 +3421,18 @@
         drawPitch();
       }
 
-      function buildFullMatchPlan(homeOvr, awayOvr, isUserHome) {
+      function buildFullMatchPlan(homeOvr, awayOvr, isUserHome, oppClub) {
         const tacMod = state.tactic === "attacking" ? { att: 1.16, def: 0.86 }
           : state.tactic === "defensive" ? { att: 0.85, def: 1.18 }
           : state.tactic === "youth" ? { att: 1.04, def: 0.96 }
           : state.tactic === "conservation" ? { att: 0.92, def: 1.02 }
+          : { att: 1.0, def: 1.0 };
+
+        const oppTac = (oppClub && oppClub.tactic) || "balanced";
+        const oppTacMod = oppTac === "attacking" ? { att: 1.16, def: 0.86 }
+          : oppTac === "defensive" ? { att: 0.85, def: 1.18 }
+          : oppTac === "youth" ? { att: 1.04, def: 0.96 }
+          : oppTac === "conservation" ? { att: 0.92, def: 1.02 }
           : { att: 1.0, def: 1.0 };
 
         const lv = state.levels;
@@ -3196,9 +3478,9 @@
         let hExp, aExp;
         if (isUserHome) {
           hExp = Math.max(0.2, ((homeOvr + userAtt * 0.72) / Math.max(40, awayOvr)) * 1.42 * hAdv + subAttackBoost + veteranControlBonus);
-          aExp = Math.max(0.2, (awayOvr / Math.max(40, homeOvr + userDef * 0.72)) * 1.28);
+          aExp = Math.max(0.2, ((awayOvr * oppTacMod.att) / Math.max(40, (homeOvr + userDef * 0.72) * (2 - oppTacMod.def))) * 1.28);
         } else {
-          hExp = Math.max(0.2, (homeOvr / Math.max(40, awayOvr + userDef * 0.72)) * 1.35 * hAdv);
+          hExp = Math.max(0.2, ((homeOvr * oppTacMod.att) / Math.max(40, (awayOvr + userDef * 0.72) * (2 - oppTacMod.def))) * 1.35 * hAdv);
           aExp = Math.max(0.2, ((awayOvr + userAtt * 0.72) / Math.max(40, homeOvr)) * 1.32 + subAttackBoost + veteranControlBonus);
         }
 
@@ -3280,17 +3562,28 @@
 
         if (halfNum === 1) {
           const userOvr = getUserOvr();
+          const oppOvr = getRivalEffectiveOvr(fix.opp);
+          const oppForm = fix.opp.formation || "4-4-2";
+          const oppTac = fix.opp.tactic || "balanced";
+
+          matchSim.oppFormation = oppForm;
+          matchSim.oppTactic = oppTac;
+          matchSim.homeFormation = fix.isUserHome ? state.formation : oppForm;
+          matchSim.awayFormation = fix.isUserHome ? oppForm : state.formation;
+          matchSim.homeTactic = fix.isUserHome ? state.tactic : oppTac;
+          matchSim.awayTactic = fix.isUserHome ? oppTac : state.tactic;
+
           matchSim.isUserHome = fix.isUserHome;
           matchSim.homeName = fix.home.name;
           matchSim.awayName = fix.away.name;
-          matchSim.homeOvr = fix.isUserHome ? userOvr : fix.home.baseOvr;
-          matchSim.awayOvr = fix.isUserHome ? fix.away.baseOvr : userOvr;
+          matchSim.homeOvr = fix.isUserHome ? userOvr : oppOvr;
+          matchSim.awayOvr = fix.isUserHome ? oppOvr : userOvr;
           matchSim.derbyInfo = fix.derbyInfo;
           matchSim.homeScore = 0;
           matchSim.awayScore = 0;
           matchSim.nextEventIdx = 0;
 
-          const plan = buildFullMatchPlan(matchSim.homeOvr, matchSim.awayOvr, fix.isUserHome);
+          const plan = buildFullMatchPlan(matchSim.homeOvr, matchSim.awayOvr, fix.isUserHome, fix.opp);
           matchSim.events = plan.events;
           matchSim.activeSubs = plan.activeSubs;
           matchSim.goalRecords = plan.goalRecords;
@@ -3398,7 +3691,6 @@
         }
       }
 
-      // ハーフタイム：スタミナが極端に低い選手（30%未満）は強制交代（同ポジション優先、不在時は他ポジション＋適応布陣）
       function performForcedLowStaminaSubsAtHalftime() {
         const forcedMsgs = [];
         const usedBench = new Set();
@@ -3464,7 +3756,9 @@
       }
 
       function simulateCpuMatch(homeClub, awayClub) {
-        const diff = (homeClub.baseOvr * 1.04 - awayClub.baseOvr) / 14;
+        const hEff = getRivalEffectiveOvr(homeClub);
+        const aEff = getRivalEffectiveOvr(awayClub);
+        const diff = (hEff * 1.04 - aEff) / 14;
         const hLambda = Math.max(0.25, 1.35 + diff);
         const aLambda = Math.max(0.2, 1.15 - diff);
         let hg = 0, ag = 0;
@@ -3492,7 +3786,6 @@
         }
       }
 
-      // 試合後処理：出場選手は消耗分の半分のみ次節回復、非出場選手は次節全回復
       function processPostMatchSquadAndRivals(userResult) {
         const notices = [];
         const formSlots = FORMATIONS[state.formation].slots;
@@ -3538,7 +3831,6 @@
             const halfRecovery = Math.round(actualConsumed * 0.5);
             pl.stamina = Math.min(maxStam, postMatchStam + halfRecovery);
           } else {
-            // 試合に出なかった選手は次節に全回復
             pl.stamina = maxStam;
           }
         });
@@ -3854,7 +4146,7 @@
         }
 
         if (state.squad.length > MIN_SQUAD) {
-          const sorted = state.squad.slice().sort((a, b) => a.ovr - a.ovr);
+          const sorted = state.squad.slice().sort((a, b) => a.ovr - b.ovr);
           const leaving = sorted[0];
           if (leaving && !leaving.isMrClub) {
             state.squad = state.squad.filter((p) => p.id !== leaving.id);
@@ -4080,9 +4372,9 @@
 
         const pool = state.rivalPool || generateRivalClubNames(state.city);
         state.divisions = {
-          J1: createDivisionData("J1", state.clubName, pool.slice(0, 20), state.pref, state.area),
-          J2: createDivisionData("J2", state.clubName, pool.slice(20, 40), state.pref, state.area),
-          J3: createDivisionData("J3", state.clubName, pool.slice(40, 59), state.pref, state.area)
+          J1: createDivisionData("J1", state.clubName, pool.slice(0, 20), state.pref, state.area, state.feat),
+          J2: createDivisionData("J2", state.clubName, pool.slice(20, 40), state.pref, state.area, state.feat),
+          J3: createDivisionData("J3", state.clubName, pool.slice(40, 59), state.pref, state.area, state.feat)
         };
 
         if (targetDiv !== "J3") {
@@ -4092,6 +4384,9 @@
             name: pool[59] ? pool[59].name : "北陸サンダーズ FC",
             pref: pool[59] ? pool[59].pref : "石川県",
             area: pool[59] ? pool[59].area : "北陸",
+            feat: pool[59] ? pool[59].feat : "九谷焼・温泉",
+            formation: pool[59] ? pool[59].formation : "4-3-3",
+            tactic: pool[59] ? pool[59].tactic : "attacking",
             isUser: false,
             baseOvr: 52,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
@@ -4104,6 +4399,9 @@
             name: state.clubName,
             pref: state.pref,
             area: state.area,
+            feat: state.feat,
+            formation: state.formation,
+            tactic: state.tactic,
             isUser: true,
             baseOvr: getUserOvr(),
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
@@ -4286,7 +4584,7 @@
           : state.division === "J2"
           ? "1-2位:昇格 / 20位:降格"
           : "1-2位:昇格 / 20位:JFL";
-        $("pitchFormationLabel").textContent = `布陣: ${state.formation}`;
+        $("pitchFormationLabel").textContent = `布陣: ${state.formation} (${TACTIC_LABELS[state.tactic] || "バランス"})`;
 
         renderStandings();
         renderTacticsAndLineup();
@@ -4310,442 +4608,462 @@
 
           const dInfo = evaluateDerby(c);
           const derbyTag = dInfo.isDerby ? ` <span style="color:#fbbf24; font-size:9px;">★</span>` : "";
+          const displayClubName = c.name + derbyTag;
+
           const tr = document.createElement("tr");
           if (c.isUser) tr.className = "row-user";
           tr.innerHTML = `
             <td><span class="rank-pill ${zoneClass}">${rank}</span></td>
-            <td class="col-club">${c.name}${derbyTag}</td>
+            <td class="col-club" style="max-width:130px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayClubName}</td>
             <td>${c.p}</td>
             <td>${c.w}</td>
             <td>${c.d}</td>
             <td>${c.l}</td>
-            <td>${gd > 0 ? "+" + gd : gd}</td>
-            <td style="font-weight:800;">${c.pts}</td>
+            <td>${gd > 0 ? `+${gd}` : gd}</td>
+            <td><strong>${c.pts}</strong></td>
           `;
           tbody.appendChild(tr);
         });
       }
 
-      function formatPlayerBadges(pl, assignedPos = null) {
-        const isRevealed = pl.gamesPlayed >= 5;
-        const offPos = assignedPos ? isOutOfPosition(pl, assignedPos) : false;
-        const effOvr = assignedPos ? getEffectiveOvr(pl, assignedPos, true) : getEffectiveOvr(pl, pl.pos, true);
-        const rk = isRevealed ? getRankFromOvr(effOvr) : "UNK";
-        const ageTier = getAgeTier(pl.age);
-        const stam = typeof pl.stamina === "number" ? pl.stamina : getMaxStaminaForAge(pl.age);
-        const stamCls = stam >= 70 ? "stam-high" : stam >= 45 ? "stam-mid" : "stam-low";
+      function renderPlayerBadges(p, isStarterSlot = false, slotPos = null) {
+        const revealed = p.gamesPlayed >= 5;
+        const rankStr = revealed ? getRankFromOvr(p.ovr) : "？";
+        const rankCls = revealed ? `rk-${rankStr}` : "rk-UNK";
+        const stam = typeof p.stamina === "number" ? p.stamina : 100;
+        const stamCls = stam >= 75 ? "stam-high" : stam >= 50 ? "stam-mid" : "stam-low";
+        const tier = getAgeTier(p.age);
 
-        let html = `<span class="age-tier-tag ${ageTier.cls}">${ageTier.label}</span> `;
-        html += isRevealed
-          ? `<span class="rank-badge rk-${rk}">${rk} · OVR ${effOvr}</span>`
-          : `<span class="rank-badge rk-UNK">？？？ (残${5 - pl.gamesPlayed}戦)</span>`;
+        const outOfPos = isStarterSlot && slotPos && p.injuryWeeks <= 0 && !p.isLoanedOut && isOutOfPosition(p, slotPos);
+        const effOvr = isStarterSlot && slotPos ? getEffectiveOvr(p, slotPos, true) : p.ovr;
 
-        html += ` <span class="stamina-pill ${stamCls}">体${stam}%</span>`;
-
-        if (pl.isMrClub) {
-          html += ` <span class="mr-club-tag">👑ミスター${getShortClubTitle()}</span>`;
-        }
-        if (pl.isLoanedOut) {
-          html += ` <span class="foreign-tag">レンタル中</span>`;
-        }
-        if (offPos) {
-          html += ` <span class="fit-warn">[適性外:能力減・体減・成長なし]</span>`;
-        }
-        if (pl.injuryWeeks > 0) html += ` <span class="inj-tag">🤕 負傷${pl.injuryWeeks}節</span>`;
-        if (pl.isForeign) html += ` <span class="foreign-tag">外国籍</span>`;
-        return html;
+        return `
+          <span class="rank-badge ${rankCls}">${rankStr}</span>
+          <span class="age-tier-tag ${tier.cls}">${tier.label}</span>
+          ${p.isMrClub ? `<span class="mr-club-tag">MR</span>` : ""}
+          ${p.isForeign ? `<span class="foreign-tag">外</span>` : ""}
+          ${p.isLoanedOut ? `<span class="foreign-tag">貸出</span>` : ""}
+          ${p.injuryWeeks > 0 ? `<span class="inj-tag">負傷${p.injuryWeeks}w</span>` : ""}
+          <span class="stamina-pill ${stamCls}">体${stam}%</span>
+          <strong style="color:var(--sky);">${revealed ? `OVR ${effOvr}` : `判明${5 - p.gamesPlayed}戦`}</strong>
+          ${outOfPos ? `<span class="fit-warn">[適性外]</span>` : ""}
+        `;
       }
 
       function renderTacticsAndLineup() {
-        $("lineupModeBadge").textContent = state.manualLineup ? "手動" : "自動";
+        document.querySelectorAll("#formationGroup .choice-btn").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.form === state.formation);
+        });
+        document.querySelectorAll("#tacticGroup .choice-btn").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.tac === state.tactic);
+        });
+        $("lineupModeBadge").textContent = state.manualLineup ? "手動編成" : "自動編成";
         $("btnCancelSwap").style.display = selectedSwapPlayerId ? "inline-block" : "none";
 
-        document.querySelectorAll("#formationGroup .choice-btn").forEach((btn) => {
-          btn.classList.toggle("selected", btn.dataset.form === state.formation);
-        });
-        document.querySelectorAll("#tacticGroup .choice-btn").forEach((btn) => {
-          btn.classList.toggle("selected", btn.dataset.tac === state.tactic);
-        });
-
-        const subBox = $("subPlanContainer");
-        subBox.innerHTML = "";
+        syncDefaultSubPlans();
         const formSlots = FORMATIONS[state.formation].slots;
-
-        (state.subPlans || []).forEach((plan, pIdx) => {
-          const row = document.createElement("div");
-          row.className = "sub-plan-row";
-          const minOpts = [50, 55, 60, 65, 70, 75, 80, 85].map((m) =>
-            `<option value="${m}" ${Number(plan.min) === m ? "selected" : ""}>${m}'</option>`
-          ).join("");
+        const subPlanBox = $("subPlanContainer");
+        subPlanBox.innerHTML = (state.subPlans || []).map((plan, pIdx) => {
           const outOpts = state.starters.map((id, idx) => {
             const p = state.squad.find((pl) => pl.id === id);
-            return `<option value="${idx}" ${plan.outIdx === idx ? "selected" : ""}>OUT: [${formSlots[idx]}] ${p ? p.name : "-"}</option>`;
+            return `<option value="${idx}" ${Number(plan.outIdx) === idx ? "selected" : ""}>[${formSlots[idx]}] ${p ? p.name : "-"}</option>`;
           }).join("");
-          const inOpts = `<option value="">IN: なし</option>` + state.bench.map((id) => {
+
+          const inOpts = `<option value="">-- 交代なし --</option>` + state.bench.map((id) => {
             const p = state.squad.find((pl) => pl.id === id);
-            return `<option value="${id}" ${plan.inId === id ? "selected" : ""}>IN: [${p ? p.pos : ""}] ${p ? p.name : "-"}</option>`;
+            return `<option value="${id}" ${plan.inId === id ? "selected" : ""}>[${p ? p.pos : ""}] ${p ? p.name : "-"}</option>`;
           }).join("");
-          row.innerHTML = `
-            <select class="mini-select" data-sub-min="${pIdx}">${minOpts}</select>
-            <select class="mini-select" data-sub-out="${pIdx}">${outOpts}</select>
-            <select class="mini-select" data-sub-in="${pIdx}">${inOpts}</select>
-          `;
-          subBox.appendChild(row);
-        });
 
-        const container = $("lineupContainer");
-        const buildCard = (pl, label, cls, slotPos = null) => {
-          if (!pl) return "";
-          const sel = selectedSwapPlayerId === pl.id;
-          const inj = pl.injuryWeeks > 0;
-          const offPos = slotPos ? isOutOfPosition(pl, slotPos) : false;
           return `
-            <div class="slot-card ${sel ? "swap-selected" : ""} ${inj ? "injured-row" : ""} ${offPos ? "mismatch-row" : ""}" data-swap-id="${pl.id}">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:11.5px; font-weight:800; display:flex; align-items:center; gap:5px;">
-                  <span class="slot-pos-pill ${cls}">${label}</span>
-                  <span>${pl.name}</span>
-                  <span style="font-size:10px; color:var(--text-sub);">(${pl.pos}/${pl.age}歳)</span>
-                </div>
-                <div style="margin-top:3px; padding-left:38px;">${formatPlayerBadges(pl, slotPos)}</div>
-              </div>
-              <div style="font-size:10px; color:${inj ? "#fca5a5" : sel ? "#fbbf24" : "var(--text-dim)"}; font-weight:800;">${inj ? "出場不可" : pl.isLoanedOut ? "貸出" : sel ? "選択中" : "⇅"}</div>
-            </div>
-          `;
-        };
-
-        let html = `<div style="font-size:10.5px; font-weight:800; color:#34d399; margin-bottom:4px;">スタメン (11) — ${state.formation}</div>`;
-        state.starters.forEach((id, idx) => {
-          const pl = state.squad.find((p) => p.id === id);
-          const sp = formSlots[idx];
-          html += buildCard(pl, sp, `pos-${sp}`, sp);
-        });
-
-        html += `<div style="font-size:10.5px; font-weight:800; color:#c084fc; margin:8px 0 4px;">ベンチ (${state.bench.length}/7)</div>`;
-        state.bench.forEach((id, idx) => {
-          html += buildCard(state.squad.find((p) => p.id === id), `SUB${idx + 1}`, "pos-SUB", null);
-        });
-
-        if (state.reserves.length > 0) {
-          html += `<div style="font-size:10.5px; font-weight:800; color:var(--text-sub); margin:8px 0 4px;">ベンチ外・負傷・貸出 (${state.reserves.length})</div>`;
-          state.reserves.forEach((id) => {
-            html += buildCard(state.squad.find((p) => p.id === id), "OUT", "pos-OUT", null);
-          });
-        }
-        container.innerHTML = html;
-      }
-
-      function renderSquad() {
-        const squad = state.squad || [];
-        const foreignCount = squad.filter((p) => p.isForeign).length;
-        const injuredCount = squad.filter((p) => p.injuryWeeks > 0).length;
-
-        $("squadPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
-        $("rosterCapText").textContent = `${squad.length} / ${MAX_SQUAD}名`;
-        $("foreignCapText").textContent = `${foreignCount} / ${MAX_FOREIGN}名`;
-        $("injuredCountLabel").textContent = `負傷: ${injuredCount}名`;
-        $("rosterCapPill").classList.toggle("full", squad.length >= MAX_SQUAD);
-        $("foreignCapPill").classList.toggle("full", foreignCount >= MAX_FOREIGN);
-        $("squadDot").classList.toggle("show", squad.length < MAX_SQUAD && state.points >= 220);
-
-        const convSel = $("convertPlayerSelect");
-        if (convSel) {
-          const curVal = convSel.value;
-          convSel.innerHTML = squad
-            .filter((p) => !p.isLoanedOut)
-            .map((p) => `<option value="${p.id}">[${p.pos}] ${p.name} (OVR${p.ovr})</option>`)
-            .join("");
-          if (curVal && squad.some((p) => p.id === curVal && !p.isLoanedOut)) {
-            convSel.value = curVal;
-          }
-        }
-        const btnConv = $("btnDoConvert");
-        if (btnConv) {
-          btnConv.disabled = state.points < CONVERT_COST || matchSim.running;
-        }
-
-        const posOrder = { FW: 1, MF: 2, DF: 3, GK: 4 };
-        const sorted = squad.slice().sort((a, b) => {
-          if (posOrder[a.pos] !== posOrder[b.pos]) return posOrder[a.pos] - posOrder[b.pos];
-          return b.ovr - a.ovr;
-        });
-
-        const list = $("rosterList");
-        const canRelease = squad.length > MIN_SQUAD;
-        list.innerHTML = sorted.map((pl) => {
-          const st = pl.stats || { apps: 0, starts: 0, subApps: 0, goals: 0, assists: 0 };
-          const inj = pl.injuryWeeks > 0;
-          return `
-            <div class="player-row ${inj ? "injured-row" : ""}">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:11.5px; font-weight:800; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-                  <span class="pos-tag pos-${pl.pos}">${pl.pos}</span>
-                  <span>${pl.name}</span>
-                  <span style="font-size:10px; color:var(--text-sub);">(${pl.age}歳 · 歴${pl.tenureYears || 1}年)</span>
-                </div>
-                <div style="margin-top:3px; padding-left:30px;">${formatPlayerBadges(pl, null)}</div>
-                <div class="stat-mini-grid">
-                  <span>出<strong>${st.apps}</strong></span>
-                  <span>先<strong>${st.starts}</strong></span>
-                  <span>途<strong>${st.subApps}</strong></span>
-                  <span>G<strong>${st.goals}</strong></span>
-                  <span>A<strong>${st.assists}</strong></span>
-                </div>
-              </div>
-              <button class="release-btn" ${canRelease && !pl.isLoanedOut ? "" : "disabled"} data-rel="${pl.id}">退団</button>
+            <div class="sub-plan-row">
+              <select class="mini-select" data-sub-min="${pIdx}">
+                ${[50, 55, 60, 65, 70, 75, 80].map((m) => `<option value="${m}" ${Number(plan.min) === m ? "selected" : ""}>${m}分</option>`).join("")}
+              </select>
+              <select class="mini-select" data-sub-out="${pIdx}">${outOpts}</select>
+              <select class="mini-select" data-sub-in="${pIdx}">${inOpts}</select>
             </div>
           `;
         }).join("");
+
+        subPlanBox.querySelectorAll("[data-sub-min]").forEach((sel) => {
+          sel.onchange = () => {
+            state.subPlans[Number(sel.dataset.subMin)].min = Number(sel.value);
+            saveGame();
+          };
+        });
+        subPlanBox.querySelectorAll("[data-sub-out]").forEach((sel) => {
+          sel.onchange = () => {
+            state.subPlans[Number(sel.dataset.subOut)].outIdx = Number(sel.value);
+            saveGame();
+          };
+        });
+        subPlanBox.querySelectorAll("[data-sub-in]").forEach((sel) => {
+          sel.onchange = () => {
+            state.subPlans[Number(sel.dataset.subIn)].inId = sel.value;
+            saveGame();
+          };
+        });
+
+        const container = $("lineupContainer");
+        container.innerHTML = "";
+
+        const addSection = (title, ids, slotType) => {
+          const h = document.createElement("div");
+          h.style.cssText = "font-size:10.5px; font-weight:800; color:var(--text-sub); margin:7px 0 4px;";
+          h.textContent = title;
+          container.appendChild(h);
+
+          ids.forEach((id, idx) => {
+            const p = state.squad.find((pl) => pl.id === id);
+            if (!p) return;
+            const slotPos = slotType === "STARTER" ? formSlots[idx] : p.pos;
+            const isSel = selectedSwapPlayerId === p.id;
+            const isInj = p.injuryWeeks > 0 || p.isLoanedOut;
+            const outOfPos = slotType === "STARTER" && !isInj && isOutOfPosition(p, slotPos);
+
+            const div = document.createElement("div");
+            div.className = `slot-card ${isSel ? "swap-selected" : ""} ${isInj ? "injured-row" : ""} ${outOfPos ? "mismatch-row" : ""}`;
+            div.dataset.pid = p.id;
+            div.innerHTML = `
+              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                <span class="slot-pos-pill pos-${slotPos}">${slotPos}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:11.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                    ${p.name} <span style="font-size:9.5px; color:var(--text-sub);">(本職:${p.pos} / ${p.age}歳)</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:4px; flex-shrink:0; font-size:10px;">
+                ${renderPlayerBadges(p, slotType === "STARTER", slotPos)}
+              </div>
+            `;
+            div.onclick = () => handleLineupPlayerTap(p.id);
+            container.appendChild(div);
+          });
+        };
+
+        addSection(`スタメン (${state.formation})`, state.starters, "STARTER");
+        addSection("ベンチ (最大7名)", state.bench, "BENCH");
+        if (state.reserves.length > 0) {
+          addSection("控えメンバー", state.reserves, "RESERVE");
+        }
+      }
+
+      function renderSquad() {
+        const kitPalette = getSpecialtyKitPalette(state.feat, state.clubName);
+        const foreignCount = state.squad.filter((p) => p.isForeign).length;
+        const injuredCount = state.squad.filter((p) => p.injuryWeeks > 0).length;
+
+        $("squadPtsDisplay").textContent = `${state.points.toLocaleString()} PT`;
+        $("rosterCapText").textContent = `${state.squad.length} / ${MAX_SQUAD}名`;
+        $("foreignCapText").textContent = `${foreignCount} / ${MAX_FOREIGN}名`;
+        $("rosterCapPill").classList.toggle("full", state.squad.length >= MAX_SQUAD);
+        $("foreignCapPill").classList.toggle("full", foreignCount >= MAX_FOREIGN);
+        $("injuredCountLabel").textContent = `負傷: ${injuredCount}名`;
+
+        const convSel = $("convertPlayerSelect");
+        if (convSel) {
+          const prevVal = convSel.value;
+          convSel.innerHTML = state.squad.map((p) =>
+            `<option value="${p.id}" ${p.id === prevVal ? "selected" : ""}>[${p.pos}] ${p.name} (${p.age}歳)</option>`
+          ).join("");
+        }
+
+        const list = $("rosterList");
+        list.innerHTML = "";
+
+        state.squad.forEach((p) => {
+          const st = p.stats || { apps: 0, starts: 0, subApps: 0, goals: 0, assists: 0 };
+          const row = document.createElement("div");
+          row.className = `player-row ${p.injuryWeeks > 0 ? "injured-row" : ""}`;
+          row.innerHTML = `
+            <div class="player-portrait-box">${renderPlayerPortraitSVG(p, kitPalette)}</div>
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                <span class="pos-tag pos-${p.pos}">${p.pos}</span>
+                <strong style="font-size:12px;">${p.name}</strong>
+                <span style="font-size:10px; color:var(--text-sub);">(${p.age}歳)</span>
+              </div>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-top:3px; font-size:10px;">
+                ${renderPlayerBadges(p, false, null)}
+              </div>
+              <div class="stat-mini-grid">
+                <span>出<strong>${st.apps}</strong></span>
+                <span>先<strong>${st.starts}</strong></span>
+                <span>途<strong>${st.subApps}</strong></span>
+                <span>G<strong>${st.goals}</strong></span>
+                <span>A<strong>${st.assists}</strong></span>
+              </div>
+            </div>
+            <button class="release-btn" ${state.squad.length <= MIN_SQUAD || p.isLoanedOut ? "disabled" : ""} data-rel="${p.id}">退団</button>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll("[data-rel]").forEach((btn) => {
+          btn.onclick = () => releasePlayer(btn.dataset.rel);
+        });
       }
 
       function renderUpgradesAndSponsor() {
         const st = ensureStadiumState();
         const stadLv = state.levels.stadium;
-        $("upgPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
-        $("stadiumLvBadge").textContent = `施設 Lv.${stadLv}`;
+        const nrBonus = getNamingRightsAnnualBonus();
 
-        const nr = st.namingRights;
-        const annualBonus = getNamingRightsAnnualBonus();
+        $("upgPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
+        $("stadiumLvBadge").textContent = `Lv.${stadLv}`;
+
+        let nrText = "未締結（スタジアムLv.5で解放）";
+        if (st.namingRights) {
+          nrText = `${st.namingRights.name}（${st.namingRights.isMajor ? "大手企業" : "地元・一般企業"} / 年間 +${nrBonus} PT）`;
+        } else if (stadLv >= 5) {
+          nrText = "締結可能（200 PT）";
+        }
+
         $("stadiumStatusBox").innerHTML = `
-          <div style="font-size:12.5px; font-weight:900; margin-bottom:4px;">${st.displayName}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
-            <span class="stadium-badge">${st.isFootballSpecific ? "球技専用（観客増加）" : "陸上競技場"}</span>
-            ${nr ? `<span class="stadium-badge nr-active">命名権: ${nr.brand}${nr.isMajor ? " [大手]" : ""} (+${annualBonus}PT/年)</span>` : ""}
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <strong style="font-size:12.5px;">${st.displayName}</strong>
+            <span class="stadium-badge ${st.isFootballSpecific ? "nr-active" : ""}">
+              ${st.isFootballSpecific ? "⚽ 専用スタジアム" : "🏟️ 総合・市民"}
+            </span>
           </div>
           <div style="font-size:10px; color:var(--text-sub);">
-            ${!st.isFootballSpecific ? "Lv.3で球技専用建設解放 · " : ""}${!nr ? "Lv.5でネーミングライツ初回契約解放" : "ネーミングライツ再抽選はシーズン切替時に可能"}
+            専用化効果: ${st.isFootballSpecific ? "観客増加率 +25% 有効" : "スタジアムLv.3で専用化解放"}
+          </div>
+          <div style="font-size:10px; color:#e9d5ff; margin-top:3px;">
+            命名権: ${nrText}
           </div>
         `;
 
-        let stadBtns = "";
+        let actionHtml = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">`;
         if (!st.isFootballSpecific) {
           const canBuild = stadLv >= 3 && state.points >= 350;
-          stadBtns += `
-            <div class="log-row" style="margin-bottom:5px;">
-              <div>
-                <div style="font-weight:800;">球技専用スタジアム建設</div>
-                <div style="font-size:10px; color:var(--text-sub);">必要: 施設Lv.3以上 / 観客増加</div>
-              </div>
-              <button class="upg-btn" style="min-width:78px;" ${canBuild ? "" : "disabled"} id="btnBuildFootballStad">
-                ${stadLv < 3 ? "Lv.3解放" : "350 PT"}
-              </button>
-            </div>
-          `;
-        }
-
-        if (!nr) {
-          const canNr = stadLv >= 5 && state.points >= 200;
-          stadBtns += `
-            <div class="log-row">
-              <div>
-                <div style="font-weight:800;">ネーミングライツ契約（初回）</div>
-                <div style="font-size:10px; color:var(--text-sub);">必要: 施設Lv.5以上 / 年間PT収入（大手企業で増額）</div>
-              </div>
-              <button class="upg-btn" style="min-width:78px;" ${canNr ? "" : "disabled"} id="btnContractInitialNR">
-                ${stadLv < 5 ? "Lv.5解放" : "200 PT"}
-              </button>
-            </div>
+          actionHtml += `
+            <button class="btn btn-gold" style="padding:8px; font-size:10.5px;" ${canBuild ? "" : "disabled"} id="btnBuildDedicated">
+              ${stadLv >= 3 ? "⚽ 専用化 (350 PT)" : "⚽ 専用化 (Lv.3必要)"}
+            </button>
           `;
         } else {
-          stadBtns += `
-            <div class="log-row">
-              <div>
-                <div style="font-weight:800;">ネーミングライツ再抽選</div>
-                <div style="font-size:10px; color:var(--text-sub);">シーズン切り替わり時にのみ実行できます（150 PT）</div>
-              </div>
-              <button class="upg-btn" style="min-width:78px;" disabled>切替時限定</button>
-            </div>
+          actionHtml += `
+            <button class="btn btn-sub" style="padding:8px; font-size:10.5px;" disabled>⚽ 専用化済み</button>
           `;
         }
-        $("stadiumActionArea").innerHTML = stadBtns;
+
+        if (!st.namingRights) {
+          const canNr = stadLv >= 5 && state.points >= 200;
+          actionHtml += `
+            <button class="btn btn-purple" style="padding:8px; font-size:10.5px;" ${canNr ? "" : "disabled"} id="btnContractNR">
+              ${stadLv >= 5 ? "🏷️ 命名権 (200 PT)" : "🏷️ 命名権 (Lv.5必要)"}
+            </button>
+          `;
+        } else {
+          actionHtml += `
+            <button class="btn btn-sub" style="padding:8px; font-size:10.5px;" disabled>🏷️ 契約中（シーズン切替で更新）</button>
+          `;
+        }
+        actionHtml += `</div>`;
+        $("stadiumActionArea").innerHTML = actionHtml;
+
+        const bBuild = $("btnBuildDedicated");
+        if (bBuild) bBuild.onclick = buildFootballSpecificStadium;
+        const bNr = $("btnContractNR");
+        if (bNr) bNr.onclick = contractInitialNamingRights;
 
         const sp = state.sponsor;
-        $("sponsorTenureLabel").textContent = `継続 ${sp ? sp.tenureYears || 1 : 1}年目`;
-
-        if (sp) {
-          $("currentSponsorCard").innerHTML = `
-            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
-              <span>${sp.name}</span>
-              <span style="color:var(--gold);">${sp.tier}</span>
-            </div>
-            <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">${sp.desc}</div>
-          `;
-        }
+        $("sponsorTenureLabel").textContent = `継続 ${sp ? (sp.tenureYears || 1) : 1}年目`;
+        $("currentSponsorCard").innerHTML = sp
+          ? `<div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+               <span>${sp.name}</span>
+               <span style="color:var(--gold);">${sp.tier}</span>
+             </div>
+             <div style="font-size:10px; color:var(--text-sub); margin-top:2px;">${sp.desc}</div>`
+          : `<div>契約なし</div>`;
 
         const list = $("upgradeList");
-        let canAfford = false;
-        list.innerHTML = UPGRADE_DEFS.map((def) => {
+        list.innerHTML = "";
+        UPGRADE_DEFS.forEach((def) => {
           const lv = state.levels[def.id];
           const cost = getUpgradeCost(def);
-          const ok = state.points >= cost;
-          if (ok) canAfford = true;
-          return `
-            <div class="upgrade-item">
-              <div class="upg-info">
-                <div class="upg-name">${def.name} <span class="upg-lv">Lv.${lv}</span></div>
-                <div class="upg-desc">${def.desc}</div>
-              </div>
-              <button class="upg-btn" ${ok ? "" : "disabled"} data-upg="${def.id}">${cost.toLocaleString()} PT</button>
+          const item = document.createElement("div");
+          item.className = "upgrade-item";
+          item.innerHTML = `
+            <div>
+              <div class="upg-name">${def.name} <span class="upg-lv">Lv.${lv}</span></div>
+              <div class="upg-desc">${def.desc}</div>
             </div>
+            <button class="upg-btn" ${state.points < cost ? "disabled" : ""} data-upg="${def.id}">${cost} PT</button>
           `;
-        }).join("");
+          list.appendChild(item);
+        });
 
-        $("upgDot").classList.toggle("show", canAfford);
+        list.querySelectorAll("[data-upg]").forEach((btn) => {
+          btn.onclick = () => {
+            const def = UPGRADE_DEFS.find((d) => d.id === btn.dataset.upg);
+            const cost = getUpgradeCost(def);
+            if (state.points < cost) return;
+            state.points -= cost;
+            state.levels[def.id]++;
+            if (def.id === "stadium") {
+              state.fans += 120;
+            }
+            saveGame();
+            renderAll();
+          };
+        });
       }
 
       function renderHistory() {
         const rec = loadRecord();
         if (rec) {
-          $("bestRecordText").textContent = `${rec.years}年目優勝`;
+          $("bestRecordText").textContent = `${rec.years}年目`;
           $("bestRecordClub").textContent = rec.clubName;
         } else {
           $("bestRecordText").textContent = "未達成";
-          $("bestRecordClub").textContent = "-";
+          $("bestRecordClub").textContent = "J1優勝で記録";
         }
 
-        const past = loadPastClubs();
-        const pList = $("pastClubsList");
-        if (past.length === 0) {
-          pList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
-          $("archiveDetailBox").style.display = "none";
+        const pastClubs = loadPastClubs();
+        const pastList = $("pastClubsList");
+        const detailBox = $("archiveDetailBox");
+        detailBox.style.display = "none";
+
+        if (pastClubs.length === 0) {
+          pastList.innerHTML = `<div style="font-size:11px; color:var(--text-sub);">過去のクラブ記録なし</div>`;
         } else {
-          pList.innerHTML = past.map((item, idx) => `
-            <div class="log-row">
+          pastList.innerHTML = pastClubs.map((c, idx) => `
+            <div class="log-row" style="cursor:pointer;" data-arch-idx="${idx}">
               <div>
-                <div style="font-weight:800;">${item.clubName} <span class="div-badge div-${item.finalDivision}">${item.finalDivision}</span></div>
-                <div style="font-size:10px; color:var(--text-sub);">${item.pref} ${item.city} · ${item.outcome}</div>
+                <strong>${c.clubName}</strong>
+                <div style="font-size:10px; color:var(--text-sub);">${c.pref} ${c.city} · ${c.years}年間 · ${c.fans.toLocaleString()}人</div>
               </div>
-              <button class="icon-btn" data-view-past="${idx}">詳細</button>
+              <span class="res-badge res-D">${c.outcome}</span>
             </div>
           `).join("");
+
+          pastList.querySelectorAll("[data-arch-idx]").forEach((row) => {
+            row.onclick = () => {
+              const item = pastClubs[Number(row.dataset.archIdx)];
+              if (!item) return;
+              const rosterHtml = (item.roster || []).map((r) => `
+                <div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid rgba(148,163,184,0.1); font-size:10px;">
+                  <span>[${r.pos}] <strong>${r.name}</strong> (${r.age}歳 / ${r.rank} / OVR ${r.ovr})</span>
+                  <span>出${r.apps} 先${r.starts} 途${r.subApps} G${r.goals} A${r.assists}</span>
+                </div>
+              `).join("");
+              detailBox.innerHTML = `
+                <div style="font-weight:800; color:var(--gold); margin-bottom:4px;">${item.clubName} 在籍選手成績</div>
+                ${rosterHtml || "<div>選手データなし</div>"}
+              `;
+              detailBox.style.display = "block";
+            };
+          });
         }
 
         const sList = $("seasonHistoryList");
-        if (state.seasonHistory.length === 0) {
-          sList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
+        if (!state.seasonHistory || state.seasonHistory.length === 0) {
+          sList.innerHTML = `<div style="font-size:11px; color:var(--text-sub);">シーズン記録なし</div>`;
         } else {
           sList.innerHTML = state.seasonHistory.map((h) => `
             <div class="log-row">
-              <div><strong>${h.year}年目</strong> <span class="div-badge div-${h.division}">${h.division}</span></div>
-              <div><strong>${h.rank}位</strong>（${h.w}勝${h.d}分${h.l}敗 / ${h.pts}P）</div>
+              <span><strong>${h.year}年目 (${h.division})</strong> · ${h.rank}位</span>
+              <span>${h.w}勝${h.d}分${h.l}敗 / <strong>${h.pts}点</strong></span>
             </div>
           `).join("");
         }
 
         const mList = $("recentMatchList");
-        if (state.recentMatches.length === 0) {
-          mList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
+        if (!state.recentMatches || state.recentMatches.length === 0) {
+          mList.innerHTML = `<div style="font-size:11px; color:var(--text-sub);">試合結果なし</div>`;
         } else {
           mList.innerHTML = state.recentMatches.map((m) => `
             <div class="log-row">
-              <div><span class="res-badge res-${m.res}">${m.res === "W" ? "勝" : m.res === "D" ? "分" : "敗"}</span> 第${m.week}節 vs ${m.opp}</div>
-              <div><strong>${m.score}</strong> <span style="color:var(--gold); font-size:10px;">+${m.pts}P</span></div>
+              <span>第${m.week}節 vs ${m.opp}${m.derby ? " ★" : ""}</span>
+              <span>
+                <span class="res-badge res-${m.res}">${m.res === "W" ? "勝" : m.res === "D" ? "分" : "負"}</span>
+                <strong>${m.score}</strong> (+${m.pts}PT)
+              </span>
             </div>
           `).join("");
         }
       }
 
-      function showPastClubDetail(idx) {
-        const past = loadPastClubs();
-        const item = past[idx];
-        const box = $("archiveDetailBox");
-        if (!item) return;
-
-        let rowsHtml = (item.roster || []).map((r) => `
-          <div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid rgba(148,163,184,0.08);">
-            <span><span class="pos-tag pos-${r.pos}">${r.pos}</span>${r.name} (${r.age}歳) ${r.isMrClub ? "👑" : ""}</span>
-            <span style="font-variant-numeric:tabular-nums;">出${r.apps} G${r.goals} A${r.assists}</span>
-          </div>
-        `).join("");
-
-        box.style.display = "block";
-        box.innerHTML = `
-          <div style="font-weight:900; color:var(--sky); margin-bottom:4px;">${item.clubName} — ${item.outcome}</div>
-          <div style="color:var(--text-sub); margin-bottom:6px;">${item.pref} ${item.city} / 観客 ${Number(item.fans || 0).toLocaleString()}人</div>
-          <div style="max-height:180px; overflow-y:auto;">${rowsHtml}</div>
-        `;
-      }
-
       function openSetupModal() {
         const saved = loadSavedGame();
-        const resumeBox = $("resumeBox");
+        const rBox = $("resumeBox");
         if (saved && saved.clubName) {
-          resumeBox.style.display = "block";
-          $("resumeClubInfo").textContent = `${saved.clubName}（${saved.division} · ${saved.year}年目 第${saved.week}節）`;
-          $("resumeSubInfo").textContent = `観客 ${Number(saved.fans || 0).toLocaleString()}人 / ${Number(saved.points || 0).toLocaleString()} PT`;
+          rBox.style.display = "block";
+          $("resumeClubInfo").textContent = `${saved.clubName}（${saved.division}・${saved.year}年目 第${saved.week}節）`;
+          $("resumeSubInfo").textContent = `${saved.pref} ${saved.city} / 観客 ${Number(saved.fans || 0).toLocaleString()}人 / ${Number(saved.points || 0).toLocaleString()} PT`;
         } else {
-          resumeBox.style.display = "none";
+          rBox.style.display = "none";
         }
         renderDraftPreview();
         $("setupOverlay").classList.add("show");
       }
 
+      function switchTab(tabName) {
+        document.querySelectorAll(".nav-item").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".tab-pane").forEach((pane) => {
+          pane.classList.toggle("active", pane.id === `pane-${tabName}`);
+        });
+      }
+
       function bindEvents() {
         document.querySelectorAll(".nav-item").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const tab = btn.dataset.tab;
-            document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-            $(`pane-${tab}`).classList.add("active");
-            if (tab === "match") drawPitch();
-          });
+          btn.onclick = () => switchTab(btn.dataset.tab);
         });
 
-        $("btnOpenSetup").addEventListener("click", () => {
+        $("btnOpenSetup").onclick = () => {
           if (matchSim.running) return;
           openSetupModal();
-        });
+        };
 
-        $("btnDeleteSave").addEventListener("click", () => {
+        $("btnDeleteSave").onclick = () => {
           if (matchSim.running) return;
-          if (!confirm("保存データを消去し、クラブ設立画面に戻りますか？")) return;
+          if (!confirm("保存データを消去してクラブ設立画面に戻りますか？")) return;
           clearSavedGame();
           state = null;
           openSetupModal();
-        });
+        };
 
-        $("btnResumeSave").addEventListener("click", () => {
+        $("btnResumeSave").onclick = () => {
           const saved = loadSavedGame();
           if (!saved) return;
           state = saved;
           normalizeSquadFields();
-          sanitizeLineupEligibility();
-          syncDefaultSubPlans();
+          autoArrangeLineup(false);
           $("setupOverlay").classList.remove("show");
           prepareNextMatchUI();
           renderAll();
-        });
+        };
 
-        $("prefSelect").addEventListener("change", () => rerollDraftClub());
-        $("btnRerollClub").addEventListener("click", () => rerollDraftClub());
+        $("prefSelect").onchange = () => rerollDraftClub();
+        $("btnRerollClub").onclick = () => rerollDraftClub();
 
-        $("btnModeWithCore").addEventListener("click", () => {
+        $("btnModeWithCore").onclick = () => {
           draftNameMode = "withCore";
           refreshAffixOptions();
           renderDraftPreview();
-        });
-
-        $("btnModeCityOnly").addEventListener("click", () => {
+        };
+        $("btnModeCityOnly").onclick = () => {
           draftNameMode = "cityOnly";
           refreshAffixOptions();
           renderDraftPreview();
-        });
-
-        $("btnOrderCityFirst").addEventListener("click", () => {
+        };
+        $("btnOrderCityFirst").onclick = () => {
           draftNameOrder = "cityFirst";
           renderDraftPreview();
-        });
-
-        $("btnOrderTeamFirst").addEventListener("click", () => {
+        };
+        $("btnOrderTeamFirst").onclick = () => {
           draftNameOrder = "teamFirst";
           renderDraftPreview();
-        });
-
-        $("affixSelect").addEventListener("change", (e) => {
+        };
+        $("affixSelect").onchange = (e) => {
           draftAffix = e.target.value;
           renderDraftPreview();
-        });
+        };
 
         $("setupSponsorList").addEventListener("click", (e) => {
           const opt = e.target.closest("[data-draft-sp]");
@@ -4754,185 +5072,151 @@
           renderDraftPreview();
         });
 
-        $("btnStartNewGame").addEventListener("click", () => startNewCampaign());
+        $("btnStartNewGame").onclick = () => startNewCampaign();
 
-        $("btnPlayHalf").addEventListener("click", () => {
-          if (matchSim.running) return;
+        $("btnPlayHalf").onclick = () => {
+          if (!state || matchSim.running) return;
           if (matchSim.phase === "IDLE") startHalf(1);
-        });
+          else if (matchSim.phase === "HALFTIME") openHalftimeModal();
+        };
 
-        $("btnToggleSpeed").addEventListener("click", () => {
+        $("btnToggleSpeed").onclick = () => {
           matchSim.speed = matchSim.speed === 1 ? 2 : 1;
           $("btnToggleSpeed").textContent = `${matchSim.speed}x`;
           $("btnToggleSpeed").classList.toggle("active-speed", matchSim.speed === 2);
-          if (!matchSim.running) {
-            const label = matchSim.phase === "HALFTIME" ? "後半開始" : "前半開始";
-            $("btnPlayHalf").textContent = matchSim.speed === 2 ? `▶ ${label} (1.25秒)` : `▶ ${label} (2.5秒)`;
+          if (!matchSim.running && matchSim.phase === "IDLE") {
+            $("btnPlayHalf").textContent = matchSim.speed === 2 ? "▶ 前半開始 (1.25秒)" : "▶ 前半開始 (2.5秒)";
           }
-        });
+        };
 
-        // フォーメーション手動変更
         document.querySelectorAll("#formationGroup .choice-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.onclick = () => {
             if (!state || matchSim.running) return;
             state.formation = btn.dataset.form;
-            autoArrangeLineup(true);
+            autoArrangeLineup(false);
             initPitchEntities(matchSim.isUserHome);
             drawPitch();
             saveGame();
             renderAll();
             prepareNextMatchUI();
-          });
+          };
         });
 
-        // 戦術方針変更 → 対応フォーメーションへ連動
         document.querySelectorAll("#tacticGroup .choice-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.onclick = () => {
             if (!state || matchSim.running) return;
-            const newTac = btn.dataset.tac;
-            state.tactic = newTac;
-            if (TACTIC_DEFAULT_FORMATION[newTac] && FORMATIONS[TACTIC_DEFAULT_FORMATION[newTac]]) {
-              state.formation = TACTIC_DEFAULT_FORMATION[newTac];
+            const tac = btn.dataset.tac;
+            state.tactic = tac;
+            replaceOutOfPositionStartersOnTacticChange(tac);
+            if (TACTIC_DEFAULT_FORMATION[tac] && FORMATIONS[TACTIC_DEFAULT_FORMATION[tac]]) {
+              const nextForm = TACTIC_DEFAULT_FORMATION[tac];
+              if (resolveAdaptedFormation(state.starters) === nextForm) {
+                state.formation = nextForm;
+              }
             }
-            autoArrangeLineup(true);
             applyAutoSubPlanByTactic();
             initPitchEntities(matchSim.isUserHome);
             drawPitch();
             saveGame();
             renderAll();
             prepareNextMatchUI();
-          });
+          };
         });
 
-        $("btnAutoSubPlan").addEventListener("click", () => {
+        $("btnAutoSubPlan").onclick = () => {
           if (!state || matchSim.running) return;
           applyAutoSubPlanByTactic();
           saveGame();
           renderTacticsAndLineup();
-        });
+        };
 
-        $("subPlanContainer").addEventListener("change", (e) => {
-          if (!state || !state.subPlans) return;
-          const minIdx = e.target.dataset.subMin;
-          const outIdx = e.target.dataset.subOut;
-          const inIdx = e.target.dataset.subIn;
-          if (minIdx !== undefined) state.subPlans[Number(minIdx)].min = Number(e.target.value);
-          if (outIdx !== undefined) {
-            const oIdx = Number(outIdx);
-            state.subPlans[oIdx].outIdx = oIdx;
-            const outPl = state.squad.find((p) => p.id === state.starters[oIdx]);
-            if (outPl) {
-              const samePosBench = state.bench.find((id) => {
-                const bp = state.squad.find((p) => p.id === id);
-                return bp && bp.pos === outPl.pos;
-              });
-              if (samePosBench) state.subPlans[oIdx].inId = samePosBench;
-            }
-          }
-          if (inIdx !== undefined) state.subPlans[Number(inIdx)].inId = e.target.value;
-          saveGame();
-          renderTacticsAndLineup();
-        });
-
-        $("btnCancelSwap").addEventListener("click", () => {
+        $("btnCancelSwap").onclick = () => {
           selectedSwapPlayerId = null;
           renderTacticsAndLineup();
-        });
+        };
 
-        $("lineupContainer").addEventListener("click", (e) => {
-          const card = e.target.closest("[data-swap-id]");
-          if (!card) return;
-          handleLineupPlayerTap(card.dataset.swapId);
-        });
-
-        $("btnScoutDomestic").addEventListener("click", () => recruitScoutPlayer(false));
-        $("btnScoutForeign").addEventListener("click", () => recruitScoutPlayer(true));
-        $("btnDoConvert").addEventListener("click", () => executePositionConvert());
-
-        $("rosterList").addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-rel]");
-          if (!btn || btn.disabled) return;
-          releasePlayer(btn.dataset.rel);
-        });
-
-        $("stadiumActionArea").addEventListener("click", (e) => {
-          if (e.target.closest("#btnBuildFootballStad")) {
-            buildFootballSpecificStadium();
-          } else if (e.target.closest("#btnContractInitialNR")) {
-            contractInitialNamingRights();
-          }
-        });
-
-        $("upgradeList").addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-upg]");
-          if (!btn || btn.disabled || matchSim.running) return;
-          const id = btn.dataset.upg;
-          const def = UPGRADE_DEFS.find((d) => d.id === id);
-          if (!def) return;
-          const cost = getUpgradeCost(def);
-          if (state.points < cost) return;
-          state.points -= cost;
-          state.levels[id]++;
-          if (id === "stadium") {
-            const gainFans = Math.round(140 + state.levels.stadium * 55);
-            state.fans += gainFans;
-          }
-          saveGame();
-          renderAll();
-          if (!matchSim.running) {
-            const ovr = getUserOvr();
-            if (matchSim.isUserHome) $("matchHomeOvr").textContent = `OVR ${ovr}`;
-            else $("matchAwayOvr").textContent = `OVR ${ovr}`;
-          }
-        });
-
-        $("pastClubsList").addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-view-past]");
-          if (!btn) return;
-          showPastClubDetail(Number(btn.dataset.viewPast));
-        });
+        $("btnScoutDomestic").onclick = () => recruitScoutPlayer(false);
+        $("btnScoutForeign").onclick = () => recruitScoutPlayer(true);
+        $("btnDoConvert").onclick = () => executePositionConvert();
 
         document.querySelectorAll("#htTacticGroup .choice-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const newTac = btn.dataset.htTac;
-            state.tactic = newTac;
-            if (TACTIC_DEFAULT_FORMATION[newTac] && FORMATIONS[TACTIC_DEFAULT_FORMATION[newTac]]) {
-              state.formation = TACTIC_DEFAULT_FORMATION[newTac];
-              initPitchEntities(matchSim.isUserHome);
-              drawPitch();
+          btn.onclick = () => {
+            const htTac = btn.dataset.htTac;
+            if (htTac === "auto") {
+              const autoMsg = applyHalftimeAutoManage();
+              document.querySelectorAll("#htTacticGroup .choice-btn").forEach((b) => {
+                b.classList.toggle("selected", b.dataset.htTac === state.tactic);
+              });
+              const banner = $("htForcedSubBanner");
+              banner.style.display = "block";
+              banner.innerHTML = autoMsg;
+
+              const formSlots = FORMATIONS[state.formation].slots;
+              $("htOutSelect").innerHTML = state.starters.map((id, idx) => {
+                const p = state.squad.find((pl) => pl.id === id);
+                return `<option value="${idx}">OUT: [${formSlots[idx]}] ${p ? p.name : "-"} (体${p ? p.stamina : 0}%)</option>`;
+              }).join("");
+              $("htInSelect").innerHTML = state.bench.map((id) => {
+                const p = state.squad.find((pl) => pl.id === id);
+                return `<option value="${id}">IN: [${p ? p.pos : ""}] ${p ? p.name : "-"} (体${p ? p.stamina : 0}%)</option>`;
+              }).join("");
+              $("htStartersList").innerHTML = state.starters.map((id, idx) => {
+                const p = state.squad.find((pl) => pl.id === id);
+                if (!p) return "";
+                const eff = getEffectiveOvr(p, formSlots[idx], true);
+                return `<div class="log-row"><span><strong>[${formSlots[idx]}]</strong> ${p.name}</span><span>体${p.stamina}% / OVR ${eff}</span></div>`;
+              }).join("");
+              saveGame();
+              renderAll();
+              return;
             }
+
+            state.tactic = htTac;
+            replaceOutOfPositionStartersOnTacticChange(htTac);
             document.querySelectorAll("#htTacticGroup .choice-btn").forEach((b) => {
-              b.classList.toggle("selected", b.dataset.htTac === state.tactic);
+              b.classList.toggle("selected", b.dataset.htTac === htTac);
             });
+            initPitchEntities(matchSim.isUserHome);
+            drawPitch();
             saveGame();
             renderAll();
-          });
+          };
         });
 
-        $("btnApplyHtSub").addEventListener("click", () => {
+        $("btnApplyHtSub").onclick = () => {
           const outIdx = Number($("htOutSelect").value);
           const inId = $("htInSelect").value;
+          if (!inId) return;
           const res = applySubstitutionToLineup(outIdx, inId, true);
-          if (res) {
-            const banner = $("htForcedSubBanner");
-            banner.style.display = "block";
-            let txt = `交代反映: ${res.outPl.name} ➡ ${res.inPl.name}`;
-            if (!res.wasSamePos) {
-              txt += res.adaptedForm
-                ? `（異ポジション起用のため布陣を ${res.adaptedForm} に適応）`
-                : `（異ポジション起用・布陣 ${state.formation} 適応）`;
-            }
-            banner.textContent = txt;
-            saveGame();
-            renderAll();
-            openHalftimeModal();
-          }
-        });
+          if (!res) return;
 
-        $("btnStartSecondHalf").addEventListener("click", () => {
+          const banner = $("htForcedSubBanner");
+          banner.style.display = "block";
+          banner.innerHTML = `交代反映: ${res.outPl.name} ➡ ${res.inPl.name}${res.adaptedForm ? ` [布陣→${res.adaptedForm}]` : ""}`;
+
+          const formSlots = FORMATIONS[state.formation].slots;
+          $("htOutSelect").innerHTML = state.starters.map((id, idx) => {
+            const p = state.squad.find((pl) => pl.id === id);
+            return `<option value="${idx}">OUT: [${formSlots[idx]}] ${p ? p.name : "-"} (体${p ? p.stamina : 0}%)</option>`;
+          }).join("");
+          $("htInSelect").innerHTML = state.bench.map((id) => {
+            const p = state.squad.find((pl) => pl.id === id);
+            return `<option value="${id}">IN: [${p ? p.pos : ""}] ${p ? p.name : "-"} (体${p ? p.stamina : 0}%)</option>`;
+          }).join("");
+          $("htStartersList").innerHTML = state.starters.map((id, idx) => {
+            const p = state.squad.find((pl) => pl.id === id);
+            if (!p) return "";
+            const eff = getEffectiveOvr(p, formSlots[idx], true);
+            return `<div class="log-row"><span><strong>[${formSlots[idx]}]</strong> ${p.name}</span><span>体${p.stamina}% / OVR ${eff}</span></div>`;
+          }).join("");
+          saveGame();
+          renderAll();
+        };
+
+        $("btnStartSecondHalf").onclick = () => {
           $("halftimeOverlay").classList.remove("show");
           startHalf(2);
-        });
+        };
       }
 
       function init() {
@@ -4940,6 +5224,7 @@
         refreshAffixOptions();
         rerollDraftClub();
         bindEvents();
+        initPitchEntities(true);
         drawPitch();
         openSetupModal();
       }
