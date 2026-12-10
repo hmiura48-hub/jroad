@@ -232,6 +232,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      min-width: 0;
     }
 
     .derby-banner {
@@ -672,13 +673,38 @@
       cursor: not-allowed;
     }
 
-    /* Upgrade & Sponsor */
+    /* Upgrade & Sponsor & Stadium */
     .sponsor-card {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.10));
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 11px;
       padding: 9px 10px;
       margin-bottom: 10px;
+    }
+
+    .stadium-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(168, 85, 247, 0.10));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+
+    .stadium-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .stadium-badge.nr-active {
+      background: rgba(168, 85, 247, 0.25);
+      color: #e9d5ff;
+      border-color: rgba(168, 85, 247, 0.5);
     }
 
     .upgrade-item {
@@ -992,14 +1018,14 @@
       <!-- TAB 1: MATCH & STANDINGS -->
       <section class="tab-pane active" id="pane-match">
         <div class="card">
-          <div class="derby-banner" id="derbyBanner">🔥 ローカル・ダービーマッチ！勝利で強化PT大幅ボーナス！ 🔥</div>
+          <div class="derby-banner" id="derbyBanner">🔥 ローカル・ダービー 🔥</div>
 
           <div class="card-header">
-            <div class="card-title">🏟️ <span id="stadiumTitle">市民スタジアム</span></div>
-            <span style="font-size:10.5px; color:var(--text-sub);" id="sponsorShortLabel">スポンサー: -</span>
+            <div class="card-title">🏟️ <span id="stadiumTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">市民スタジアム</span></div>
+            <span style="font-size:10px; color:var(--text-sub); flex-shrink:0;" id="sponsorShortLabel">協賛: -</span>
           </div>
 
-          <div class="license-bar" id="licenseStatusBar">ライセンス要件確認中...</div>
+          <div class="license-bar" id="licenseStatusBar">ライセンス確認中</div>
 
           <div class="matchup-bar">
             <div class="team-side home">
@@ -1024,7 +1050,7 @@
           </div>
 
           <div class="ticker-box">
-            <span id="matchCommentary">「前半開始 (2.5秒)」を押すとキックオフします。</span>
+            <span id="matchCommentary">前半を開始してください。</span>
           </div>
 
           <div class="btn-row-half">
@@ -1035,8 +1061,8 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📊 <span id="standingsTitle">J3 順位表 (全20クラブ)</span></div>
-            <span style="font-size:10px; color:var(--text-sub);" id="ruleHint">1-2位:昇格 / 20位:JFL降格</span>
+            <div class="card-title">📊 <span id="standingsTitle">J3 順位表</span></div>
+            <span style="font-size:10px; color:var(--text-sub);" id="ruleHint">1-2位:昇格 / 20位:降格</span>
           </div>
           <div class="table-wrap">
             <table class="standings">
@@ -1062,8 +1088,8 @@
       <section class="tab-pane" id="pane-tactics">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 フォーメーション・自動編成方針</div>
-            <span style="font-size:10.5px; color:var(--sky); font-weight:800;" id="lineupModeBadge">方針自動編成</span>
+            <div class="card-title">📋 フォーメーション・戦術</div>
+            <span style="font-size:10.5px; color:var(--sky); font-weight:800;" id="lineupModeBadge">自動編成</span>
           </div>
 
           <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:4px;">フォーメーション</div>
@@ -1074,7 +1100,7 @@
             <button class="choice-btn" data-form="4-2-3-1">4-2-3-1</button>
           </div>
 
-          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:4px;">采配方針（タップで能力に応じたスタメン・ベンチ自動編成）</div>
+          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:4px;">戦術方針</div>
           <div class="pill-group" id="tacticGroup">
             <button class="choice-btn" data-tac="attacking">攻撃的</button>
             <button class="choice-btn" data-tac="defensive">守備的</button>
@@ -1083,21 +1109,21 @@
           </div>
 
           <div style="font-size:10px; color:var(--text-sub); background:rgba(6,11,20,0.6); padding:6px 8px; border-radius:7px;">
-            💡 選手2名タップで<strong>手動入れ替え（手動優先）</strong>。別ポジション起用で適性が下がりますが、使い続けると適性が伸びコンバートで能力が回復・さらに上昇します。
+            2名タップで交代できます。
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⏱️ 後半の途中交代プラン（最大3枚）</div>
-            <span style="font-size:10px; color:var(--text-sub);">後半45分〜85分</span>
+            <div class="card-title">⏱️ 後半の交代予定</div>
+            <span style="font-size:10px; color:var(--text-sub);">最大3枠</span>
           </div>
           <div id="subPlanContainer"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">👕 スタメン (11名) / ベンチ (7名) / ベンチ外</div>
+            <div class="card-title">👕 メンバー編成</div>
             <button class="icon-btn" id="btnCancelSwap" style="display:none; color:#fbbf24; border-color:#fbbf24;">選択解除</button>
           </div>
           <div id="lineupContainer"></div>
@@ -1108,7 +1134,7 @@
       <section class="tab-pane" id="pane-squad">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔭 新規選手スカウト（5試合出場で能力判明）</div>
+            <div class="card-title">🔭 選手スカウト</div>
             <span style="font-size:11px; font-weight:800; color:var(--gold);" id="squadPtsDisplay">400 PT</span>
           </div>
 
@@ -1125,7 +1151,7 @@
 
           <div class="scout-box">
             <div style="font-size:10.5px; color:#e9d5ff; font-weight:700;">
-              🎰 獲得直後は能力値・ランクが「？？？」状態！公式戦5試合出場で真のランク（S〜D）が判明。途中出場で得点・アシストを量産する選手を見極めよう！
+              新入団選手は5試合出場で能力が判明します。
             </div>
             <div class="scout-grid">
               <button class="btn btn-primary" style="padding:8px; font-size:11px;" id="btnScoutDomestic">
@@ -1138,28 +1164,37 @@
           </div>
 
           <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:6px; display:flex; justify-content:space-between;">
-            <span>在籍選手一覧＆個人成績（出/先/途/G/A）</span>
-            <span id="injuredCountLabel" style="color:#fca5a5;">負傷者: 0名</span>
+            <span>選手一覧（出/先/途/G/A）</span>
+            <span id="injuredCountLabel" style="color:#fca5a5;">負傷: 0名</span>
           </div>
           <div id="rosterList"></div>
         </div>
       </section>
 
-      <!-- TAB 4: UPGRADE & SPONSOR (強化・スポンサー) -->
+      <!-- TAB 4: UPGRADE, STADIUM & SPONSOR (強化・スタジアム・スポンサー) -->
       <section class="tab-pane" id="pane-upgrade">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🤝 クラブスポンサー契約</div>
-            <span style="font-size:10.5px; color:var(--sky); font-weight:800;" id="sponsorTenureLabel">継続 0年目</span>
+            <div class="card-title">🏟️ スタジアム・ネーミングライツ</div>
+            <span style="font-size:10.5px; color:var(--gold); font-weight:800;" id="stadiumLvBadge">Lv.1</span>
+          </div>
+          <div class="stadium-box" id="stadiumStatusBox"></div>
+          <div id="stadiumActionArea"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤝 クラブスポンサー</div>
+            <span style="font-size:10.5px; color:var(--sky); font-weight:800;" id="sponsorTenureLabel">継続 1年目</span>
           </div>
           <div class="sponsor-card" id="currentSponsorCard"></div>
-          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:5px;">スポンサー変更（契約変更に120 PT必要）</div>
+          <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:5px;">スポンサー変更 (120 PT)</div>
           <div id="sponsorSelectList"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚡ チーム練習・クラブ施設投資</div>
+            <div class="card-title">⚡ 強化・施設</div>
             <span style="font-size:11.5px; font-weight:800; color:var(--gold);" id="upgPtsDisplay">所持: 400 PT</span>
           </div>
           <div id="upgradeList"></div>
@@ -1169,14 +1204,14 @@
       <!-- TAB 5: HISTORY & PAST CLUBS (履歴・過去クラブ) -->
       <section class="tab-pane" id="pane-history">
         <div class="record-hero">
-          <div style="font-size:10.5px; color:var(--gold); font-weight:800;">🏆 歴代最速 J1優勝レコード</div>
+          <div style="font-size:10.5px; color:var(--gold); font-weight:800;">🏆 最速J1優勝記録</div>
           <div style="font-size:22px; font-weight:900; margin:3px 0;" id="bestRecordText">未達成</div>
-          <div style="font-size:10.5px; color:var(--text-sub);" id="bestRecordClub">J3新規加盟から最短年数でのJ1制覇を目指そう</div>
+          <div style="font-size:10.5px; color:var(--text-sub);" id="bestRecordClub">-</div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🗂️ 過去のクラブ リザルト（成績・選手一覧）</div>
+            <div class="card-title">🗂️ 過去のクラブ リザルト</div>
           </div>
           <div class="log-list" id="pastClubsList"></div>
           <div class="archive-detail-box" id="archiveDetailBox" style="display:none;"></div>
@@ -1184,14 +1219,14 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📅 今クラブのシーズン戦績アーカイブ</div>
+            <div class="card-title">📅 シーズン戦績</div>
           </div>
           <div class="log-list" id="seasonHistoryList"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚽ 今季の直近試合ログ</div>
+            <div class="card-title">⚽ 直近の試合結果</div>
           </div>
           <div class="log-list" id="recentMatchList"></div>
         </div>
@@ -1217,7 +1252,7 @@
       <button class="nav-item" data-tab="upgrade">
         <span class="nav-dot" id="upgDot"></span>
         <span class="nav-icon">⚡</span>
-        <span>強化・協賛</span>
+        <span>強化・施設</span>
       </button>
       <button class="nav-item" data-tab="history">
         <span class="nav-icon">🏆</span>
@@ -1229,18 +1264,18 @@
     <div class="overlay show" id="setupOverlay">
       <div class="modal-box">
         <div class="modal-title">J-ROAD クラブ設立</div>
-        <div class="modal-sub">全国47都道府県（主要市・町から最低3地域以上）の特産・象徴を冠したクラブを創設！</div>
+        <div class="modal-sub">都市とクラブ名称、スポンサーを選んで開幕</div>
 
         <div class="resume-card" id="resumeBox" style="display:none;">
-          <div style="font-size:10.5px; font-weight:800; color:#6ee7b7; margin-bottom:2px;">💾 保存中のセーブデータがあります</div>
+          <div style="font-size:10.5px; font-weight:800; color:#6ee7b7; margin-bottom:2px;">💾 保存データあり</div>
           <div style="font-size:12.5px; font-weight:900; margin-bottom:2px;" id="resumeClubInfo">-</div>
           <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:7px;" id="resumeSubInfo">-</div>
-          <button class="btn btn-primary" style="width:100%; padding:8px 10px;" id="btnResumeSave">▶ このクラブの続きから再開する</button>
+          <button class="btn btn-primary" style="width:100%; padding:8px 10px;" id="btnResumeSave">▶ 続きから再開</button>
         </div>
 
-        <label class="field-label" for="prefSelect">地域抽選（デフォルト：全国ランダム）</label>
+        <label class="field-label" for="prefSelect">地域抽選</label>
         <select class="form-select" id="prefSelect">
-          <option value="ALL">全国47都道府県からランダム抽選</option>
+          <option value="ALL">全国47都道府県ランダム</option>
         </select>
 
         <div class="preview-club-box">
@@ -1250,32 +1285,38 @@
           <div class="preview-specialty" id="prevSpecialty">-</div>
         </div>
 
-        <label class="field-label">クラブ名称スタイル（愛称あり / 都市名のみ）</label>
+        <label class="field-label">名称タイプ</label>
         <div class="grid-2">
-          <button class="choice-btn selected" id="btnModeWithCore">愛称あり（都市＋愛称）</button>
-          <button class="choice-btn" id="btnModeCityOnly">都市名のみ（SC/FC/シティ/U）</button>
+          <button class="choice-btn selected" id="btnModeWithCore">愛称あり</button>
+          <button class="choice-btn" id="btnModeCityOnly">都市名のみ</button>
+        </div>
+
+        <label class="field-label">都市＋愛称の並び順</label>
+        <div class="grid-2">
+          <button class="choice-btn selected" id="btnOrderCityFirst">都市 ＋ チーム名</button>
+          <button class="choice-btn" id="btnOrderTeamFirst">チーム名 ＋ 都市</button>
         </div>
 
         <label class="field-label" for="affixSelect">クラブ種別接辞</label>
         <select class="form-select" id="affixSelect"></select>
 
-        <label class="field-label">スポンサー選択（地域産業の架空企業）</label>
+        <label class="field-label">スポンサー選択</label>
         <div id="setupSponsorList" style="margin-bottom:8px;"></div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn btn-sub" id="btnRerollClub">🎲 地域・名称を再抽選</button>
-          <button class="btn btn-gold" id="btnStartNewGame">🚀 このクラブで開幕</button>
+          <button class="btn btn-sub" id="btnRerollClub">🎲 再抽選</button>
+          <button class="btn btn-gold" id="btnStartNewGame">🚀 開幕する</button>
         </div>
       </div>
     </div>
 
-    <!-- Halftime Modal (前半終了時：選手状態・交代・采配変更) -->
+    <!-- Halftime Modal -->
     <div class="overlay" id="halftimeOverlay">
       <div class="modal-box">
-        <div class="modal-title">⏸️ ハーフタイム（前半終了）</div>
+        <div class="modal-title">⏸️ ハーフタイム</div>
         <div class="modal-sub" id="htScoreSummary">0 - 0</div>
 
-        <label class="field-label">後半のチーム戦術変更</label>
+        <label class="field-label">後半の戦術</label>
         <div class="pill-group" id="htTacticGroup">
           <button class="choice-btn" data-ht-tac="attacking">攻撃的</button>
           <button class="choice-btn" data-ht-tac="defensive">守備的</button>
@@ -1283,14 +1324,14 @@
           <button class="choice-btn" data-ht-tac="youth">若手育成</button>
         </div>
 
-        <label class="field-label">後半即時交代（スタメン ⇄ ベンチ）</label>
+        <label class="field-label">後半交代</label>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
           <select class="mini-select" id="htOutSelect"></select>
           <select class="mini-select" id="htInSelect"></select>
         </div>
-        <button class="btn btn-sub" style="width:100%; padding:7px; margin-bottom:10px;" id="btnApplyHtSub">🔄 交代を実行する</button>
+        <button class="btn btn-sub" style="width:100%; padding:7px; margin-bottom:10px;" id="btnApplyHtSub">🔄 交代を反映</button>
 
-        <div style="font-size:10.5px; font-weight:800; color:var(--sky); margin-bottom:4px;">先発メンバー状態</div>
+        <div style="font-size:10.5px; font-weight:800; color:var(--sky); margin-bottom:4px;">先発メンバー</div>
         <div id="htStartersList" style="max-height:135px; overflow-y:auto; margin-bottom:10px;"></div>
 
         <button class="btn btn-primary" style="width:100%;" id="btnStartSecondHalf">▶ 後半開始 (2.5秒)</button>
@@ -1302,10 +1343,10 @@
       <div class="modal-box" style="text-align:center;">
         <div style="font-size:34px; margin-bottom:4px;" id="evIcon">🏆</div>
         <div class="modal-title" id="evTitle">シーズン終了</div>
-        <div class="modal-sub" id="evDesc">結果メッセージ</div>
+        <div class="modal-sub" id="evDesc">-</div>
         <div style="background:var(--bg-card-alt); border-radius:10px; padding:9px; margin-bottom:8px; font-size:11.5px;" id="evStats"></div>
         <div class="offseason-list" id="evOffseasonBox" style="display:none; margin-bottom:10px;"></div>
-        <button class="btn btn-primary" style="width:100%;" id="evActionBtn">次のシーズンへ進む</button>
+        <button class="btn btn-primary" style="width:100%;" id="evActionBtn">次へ</button>
       </div>
     </div>
   </div>
@@ -1314,355 +1355,354 @@
     (function() {
       "use strict";
 
-      const SAVE_KEY = "j_road_sim_save_v6";
+      const SAVE_KEY = "j_road_sim_save_v8";
       const RECORD_KEY = "j_road_sim_record_v1";
       const ARCHIVE_KEY = "j_road_sim_past_clubs_v1";
       const MAX_SQUAD = 22;
       const MIN_SQUAD = 18;
       const MAX_FOREIGN = 3;
 
-      // 各都道府県につき最低3都市（市・主要町含む）を用意
       const CITIES_47 = [
         { pref: "北海道", city: "小樽市", area: "道央・後志", feat: "ガラス工芸・運河・寿司",
-          cores: [{ name: "ヴェトロ", origin: "イタリア語「ガラス」＝小樽ガラス工芸" }, { name: "カナーレ", origin: "イタリア語「運河」＝小樽運河" }] },
+          cores: [{ name: "ヴェトロ", origin: "ガラス" }, { name: "カナーレ", origin: "運河" }] },
         { pref: "北海道", city: "帯広市", area: "道東・十勝", feat: "ばんえい競馬・豚丼・酪農",
-          cores: [{ name: "カバロ", origin: "スペイン語「馬」＝ばんえい競馬" }, { name: "プラテリア", origin: "スペイン語「大草原」＝十勝平野" }] },
+          cores: [{ name: "カバロ", origin: "馬" }, { name: "プラテリア", origin: "大草原" }] },
         { pref: "北海道", city: "ニセコ町", area: "道央・後志", feat: "パウダースノー・羊蹄山・湧水",
-          cores: [{ name: "ネーヴェ", origin: "イタリア語「雪」＝世界屈指のパウダースノー" }, { name: "ヴァッレ", origin: "イタリア語「渓谷・山麓」＝羊蹄山麓" }] },
+          cores: [{ name: "ネーヴェ", origin: "雪" }, { name: "ヴァッレ", origin: "山麓" }] },
 
         { pref: "青森県", city: "弘前市", area: "津軽", feat: "りんご・弘前城・ねぷた",
-          cores: [{ name: "ポム", origin: "フランス語「りんご」＝弘前りんご" }, { name: "フォルテッツァ", origin: "イタリア語「城郭」＝弘前城" }] },
+          cores: [{ name: "ポム", origin: "りんご" }, { name: "フォルテッツァ", origin: "城郭" }] },
         { pref: "青森県", city: "五所川原市", area: "津軽", feat: "立佞武多・津軽鉄道・金木",
-          cores: [{ name: "ランテルナ", origin: "イタリア語「灯籠」＝立佞武多" }, { name: "ヴィエント", origin: "スペイン語「風」＝津軽の風" }] },
+          cores: [{ name: "ランテルナ", origin: "灯籠" }, { name: "ヴィエント", origin: "風" }] },
         { pref: "青森県", city: "深浦町", area: "西津軽", feat: "白神山地・千畳敷・日本海",
-          cores: [{ name: "フォレスタ", origin: "イタリア語「原生林」＝世界遺産・白神山地" }, { name: "オンダ", origin: "スペイン語「波」＝日本海の荒波" }] },
+          cores: [{ name: "フォレスタ", origin: "原生林" }, { name: "オンダ", origin: "波" }] },
 
         { pref: "岩手県", city: "花巻市", area: "県央", feat: "銀河鉄道・温泉郷・雑穀",
-          cores: [{ name: "ステラ", origin: "ラテン語「星」＝銀河鉄道の夜" }, { name: "テルメ", origin: "イタリア語「温泉」＝花巻温泉郷" }] },
+          cores: [{ name: "ステラ", origin: "星" }, { name: "テルメ", origin: "温泉" }] },
         { pref: "岩手県", city: "遠野市", area: "沿岸・内陸", feat: "遠野物語・カッパ淵・ホップ",
-          cores: [{ name: "ミート", origin: "イタリア語「神話・民話」＝遠野物語" }, { name: "ルッポ", origin: "イタリア語「河童・精霊」＝カッパ淵" }] },
+          cores: [{ name: "ミート", origin: "物語" }, { name: "ルッポ", origin: "精霊" }] },
         { pref: "岩手県", city: "平泉町", area: "県南", feat: "中尊寺金色堂・世界遺産",
-          cores: [{ name: "オーロ", origin: "スペイン語「黄金」＝中尊寺金色堂" }, { name: "サクロ", origin: "イタリア語「神聖」＝世界遺産の古都" }] },
+          cores: [{ name: "オーロ", origin: "黄金" }, { name: "サクロ", origin: "聖地" }] },
 
         { pref: "宮城県", city: "気仙沼市", area: "三陸・気仙沼", feat: "フカヒレ・遠洋漁業・リアス",
-          cores: [{ name: "ティブロン", origin: "スペイン語「鮫」＝気仙沼のサメ漁" }, { name: "ペスカトーレ", origin: "イタリア語「漁師」＝漁業の港" }] },
+          cores: [{ name: "ティブロン", origin: "鮫" }, { name: "ペスカトーレ", origin: "漁師" }] },
         { pref: "宮城県", city: "松島町", area: "仙塩・松島", feat: "日本三景松島・瑞巌寺・牡蠣",
-          cores: [{ name: "イゾレ", origin: "イタリア語「島々」＝松島湾の島々" }, { name: "ペルラ", origin: "イタリア語「真珠・海の幸」＝松島湾" }] },
+          cores: [{ name: "イゾレ", origin: "島々" }, { name: "ペルラ", origin: "真珠" }] },
         { pref: "宮城県", city: "蔵王町", area: "県南・蔵王", feat: "御釜・蔵王チーズ・樹氷",
-          cores: [{ name: "ヴルカーノ", origin: "イタリア語「火口・山」＝蔵王御釜" }, { name: "アルピ", origin: "イタリア語「高山」＝蔵王連峰" }] },
+          cores: [{ name: "ヴルカーノ", origin: "火口" }, { name: "アルピ", origin: "高山" }] },
 
         { pref: "秋田県", city: "横手市", area: "県南・横手", feat: "かまくら・横手やきそば",
-          cores: [{ name: "イグルー", origin: "雪のドーム＝横手のかまくら" }, { name: "ビアンコ", origin: "イタリア語「白」＝雪国横手" }] },
+          cores: [{ name: "イグルー", origin: "雪ドーム" }, { name: "ビアンコ", origin: "白" }] },
         { pref: "秋田県", city: "男鹿市", area: "男鹿半島", feat: "なまはげ・寒風山・男鹿水族館",
-          cores: [{ name: "ディアブロ", origin: "スペイン語「鬼・魔除け」＝なまはげ" }, { name: "ファロ", origin: "スペイン語「灯台」＝入道崎灯台" }] },
+          cores: [{ name: "ディアブロ", origin: "鬼" }, { name: "ファロ", origin: "灯台" }] },
         { pref: "秋田県", city: "角館町（仙北市）", area: "仙北・角館", feat: "武家屋敷・しだれ桜・樺細工",
-          cores: [{ name: "チリエージョ", origin: "イタリア語「桜」＝角館の桜" }, { name: "ロッカ", origin: "イタリア語「城塞・屋敷」＝武家屋敷" }] },
+          cores: [{ name: "チリエージョ", origin: "桜" }, { name: "ロッカ", origin: "城塞" }] },
 
         { pref: "山形県", city: "米沢市", area: "置賜", feat: "米沢牛・上杉城下町・紅花",
-          cores: [{ name: "トーロ", origin: "スペイン語「雄牛」＝米沢牛" }, { name: "カルタモ", origin: "ラテン語「紅花」＝最上川紅花" }] },
+          cores: [{ name: "トーロ", origin: "雄牛" }, { name: "カルタモ", origin: "紅花" }] },
         { pref: "山形県", city: "鶴岡市", area: "庄内", feat: "出羽三山・だだちゃ豆・加茂水族館",
-          cores: [{ name: "モンターニャ", origin: "イタリア語「山」＝出羽三山" }, { name: "メドゥーサ", origin: "イタリア語「クラゲ」＝世界一のクラゲ水族館" }] },
+          cores: [{ name: "モンターニャ", origin: "山" }, { name: "メドゥーサ", origin: "クラゲ" }] },
         { pref: "山形県", city: "最上町", area: "最上・尾花沢周辺", feat: "最上川・山菜・温泉",
-          cores: [{ name: "フィウーメ", origin: "イタリア語「川」＝母なる最上川" }, { name: "ヴェルデ", origin: "スペイン語「緑」＝最上の山林" }] },
+          cores: [{ name: "フィウーメ", origin: "川" }, { name: "ヴェルデ", origin: "緑" }] },
 
         { pref: "福島県", city: "会津若松市", area: "会津", feat: "鶴ヶ城・白虎隊・赤べこ",
-          cores: [{ name: "ティグレ", origin: "スペイン語「虎」＝白虎隊" }, { name: "バスティオーネ", origin: "イタリア語「城塞」＝鶴ヶ城" }] },
+          cores: [{ name: "ティグレ", origin: "虎" }, { name: "バスティオーネ", origin: "城塞" }] },
         { pref: "福島県", city: "喜多方市", area: "会津", feat: "喜多方ラーメン・蔵の街",
-          cores: [{ name: "マットーネ", origin: "イタリア語「土蔵・煉瓦」＝蔵の街" }, { name: "クオーレ", origin: "イタリア語「心」＝職人技" }] },
+          cores: [{ name: "マットーネ", origin: "土蔵" }, { name: "クオーレ", origin: "心" }] },
         { pref: "福島県", city: "猪苗代町", area: "会津・猪苗代", feat: "猪苗代湖・磐梯山・野口英世",
-          cores: [{ name: "ラーゴ", origin: "イタリア語「湖」＝天鏡湖・猪苗代湖" }, { name: "ヴェッタ", origin: "イタリア語「頂」＝会津磐梯山" }] },
+          cores: [{ name: "ラーゴ", origin: "湖" }, { name: "ヴェッタ", origin: "頂" }] },
 
         { pref: "茨城県", city: "大洗町", area: "鹿行・大洗", feat: "あんこう・磯前神社・太平洋",
-          cores: [{ name: "アビサル", origin: "深海＝あんこう漁" }, { name: "ファロ", origin: "スペイン語「灯台」＝大洗マリンタワー" }] },
+          cores: [{ name: "アビサル", origin: "深海" }, { name: "ファロ", origin: "灯台" }] },
         { pref: "茨城県", city: "笠間市", area: "県央・笠間", feat: "笠間焼・栗・笠間稲荷",
-          cores: [{ name: "チェラミカ", origin: "イタリア語「陶磁器」＝笠間焼" }, { name: "カスターニャ", origin: "イタリア語「栗」＝日本一の栗産地" }] },
+          cores: [{ name: "チェラミカ", origin: "陶磁器" }, { name: "カスターニャ", origin: "栗" }] },
         { pref: "茨城県", city: "つくばみらい市", area: "県南・つくば圏", feat: "筑波山麓・肥沃な農地",
-          cores: [{ name: "ソル", origin: "スペイン語「太陽」＝筑波山の朝陽" }, { name: "プラテリア", origin: "スペイン語「草原・大地」＝茨城の大地" }] },
+          cores: [{ name: "ソル", origin: "太陽" }, { name: "プラテリア", origin: "大地" }] },
 
         { pref: "栃木県", city: "日光市", area: "日光・那須", feat: "日光東照宮・華厳の滝・ゆば",
-          cores: [{ name: "ソル", origin: "スペイン語「日光」＝日光の輝き" }, { name: "カスカダ", origin: "スペイン語「滝」＝華厳の滝" }] },
+          cores: [{ name: "ソル", origin: "日光" }, { name: "カスカダ", origin: "滝" }] },
         { pref: "栃木県", city: "那須町", area: "日光・那須", feat: "那須高原・那須御用邸・乳製品",
-          cores: [{ name: "アルトピアーノ", origin: "イタリア語「高原」＝那須高原" }, { name: "フレスコ", origin: "スペイン語「爽風」＝那須の涼風" }] },
+          cores: [{ name: "アルトピアーノ", origin: "高原" }, { name: "フレスコ", origin: "爽風" }] },
         { pref: "栃木県", city: "益子町", area: "県東・芳賀", feat: "益子焼・いちご・里山",
-          cores: [{ name: "テッラ", origin: "イタリア語「土・陶土」＝益子焼" }, { name: "フラゴーラ", origin: "イタリア語「いちご」＝とちおとめ・スカイベリー" }] },
+          cores: [{ name: "テッラ", origin: "陶土" }, { name: "フラゴーラ", origin: "いちご" }] },
 
         { pref: "群馬県", city: "草津町", area: "吾妻・草津", feat: "草津温泉・湯畑・白根山",
-          cores: [{ name: "テルメ", origin: "イタリア語「温泉」＝草津温泉" }, { name: "ヴァポーレ", origin: "イタリア語「湯気」＝湯畑の湯けむり" }] },
+          cores: [{ name: "テルメ", origin: "温泉" }, { name: "ヴァポーレ", origin: "湯気" }] },
         { pref: "群馬県", city: "富岡市", area: "西毛・富岡", feat: "富岡製糸場・世界遺産・こんにゃく",
-          cores: [{ name: "セータ", origin: "イタリア語「絹」＝富岡製糸場" }, { name: "レガリア", origin: "ラテン語「遺産」＝世界遺産" }] },
+          cores: [{ name: "セータ", origin: "絹" }, { name: "レガリア", origin: "遺産" }] },
         { pref: "群馬県", city: "みなかみ町", area: "利根・みなかみ", feat: "谷川岳・利根川源流・ラフティング",
-          cores: [{ name: "フィウーメ", origin: "イタリア語「川」＝利根川源流" }, { name: "アックア", origin: "イタリア語「水・清流」＝水上温泉郷" }] },
+          cores: [{ name: "フィウーメ", origin: "川" }, { name: "アックア", origin: "清流" }] },
 
         { pref: "埼玉県", city: "秩父市", area: "秩父", feat: "秩父夜祭・武甲山・長瀞",
-          cores: [{ name: "モンターニャ", origin: "イタリア語「山」＝武甲山" }, { name: "ランタン", origin: "灯火＝秩父夜祭" }] },
+          cores: [{ name: "モンターニャ", origin: "山" }, { name: "ランタン", origin: "灯火" }] },
         { pref: "埼玉県", city: "川越市", area: "川越・西部", feat: "小江戸蔵造り・時の鐘・芋",
-          cores: [{ name: "カンパーナ", origin: "スペイン語「鐘」＝時の鐘" }, { name: "パタータ", origin: "スペイン語「芋」＝川越いも" }] },
+          cores: [{ name: "カンパーナ", origin: "鐘" }, { name: "パタータ", origin: "芋" }] },
         { pref: "埼玉県", city: "長瀞町", area: "秩父・長瀞", feat: "長瀞渓谷・岩畳・ライン下り",
-          cores: [{ name: "ヴァッレ", origin: "イタリア語「渓谷」＝長瀞渓谷" }, { name: "ピエトラ", origin: "イタリア語「岩・石」＝長瀞岩畳" }] },
+          cores: [{ name: "ヴァッレ", origin: "渓谷" }, { name: "ピエトラ", origin: "岩" }] },
 
         { pref: "千葉県", city: "銚子市", area: "北総・銚子", feat: "醤油・犬吠埼灯台・漁港",
-          cores: [{ name: "ファロ", origin: "スペイン語「灯台」＝犬吠埼灯台" }, { name: "ソヤ", origin: "大豆＝銚子醤油" }] },
+          cores: [{ name: "ファロ", origin: "灯台" }, { name: "ソヤ", origin: "醤油" }] },
         { pref: "千葉県", city: "勝浦市", area: "南房総・外房", feat: "勝浦タンタンメン・朝市・海",
-          cores: [{ name: "ピカンテ", origin: "スペイン語「辛味・情熱」＝勝浦タンタンメン" }, { name: "アウローラ", origin: "ラテン語「夜明け」＝勝浦朝市" }] },
+          cores: [{ name: "ピカンテ", origin: "辛味" }, { name: "アウローラ", origin: "夜明け" }] },
         { pref: "千葉県", city: "大多喜町", area: "南房総・夷隅", feat: "大多喜城・たけのこ・養老渓谷",
-          cores: [{ name: "カステッロ", origin: "イタリア語「城」＝大多喜城" }, { name: "バンブー", origin: "竹・筍＝房総のたけのこ" }] },
+          cores: [{ name: "カステッロ", origin: "城" }, { name: "バンブー", origin: "竹" }] },
 
         { pref: "東京都", city: "八王子市", area: "多摩・西東京", feat: "高尾山・桑都・八王子ラーメン",
-          cores: [{ name: "セータ", origin: "イタリア語「絹」＝桑都八王子" }, { name: "チマ", origin: "イタリア語「山頂」＝高尾山" }] },
+          cores: [{ name: "セータ", origin: "絹" }, { name: "チマ", origin: "山頂" }] },
         { pref: "東京都", city: "奥多摩町", area: "多摩・西東京", feat: "清流わさび・多摩川源流・鍾乳洞",
-          cores: [{ name: "グロッタ", origin: "イタリア語「洞窟」＝日原鍾乳洞" }, { name: "アズーロ", origin: "イタリア語「清流」＝奥多摩湖" }] },
+          cores: [{ name: "グロッタ", origin: "洞窟" }, { name: "アズーロ", origin: "清流" }] },
         { pref: "東京都", city: "青梅市", area: "多摩・西東京", feat: "御岳渓谷・青梅梅林・昭和レトロ",
-          cores: [{ name: "プルヌス", origin: "ラテン語「梅」＝吉野梅郷・青梅" }, { name: "コッリーナ", origin: "イタリア語「丘陵」＝多摩の丘" }] },
+          cores: [{ name: "プルヌス", origin: "梅" }, { name: "コッリーナ", origin: "丘陵" }] },
 
         { pref: "神奈川県", city: "小田原市", area: "湘南・西湘", feat: "小田原城・かまぼこ・箱根",
-          cores: [{ name: "ロッカ", origin: "イタリア語「城砦」＝小田原城" }, { name: "ポルタ", origin: "ラテン語「関所」＝箱根関所" }] },
+          cores: [{ name: "ロッカ", origin: "城塞" }, { name: "ポルタ", origin: "関所" }] },
         { pref: "神奈川県", city: "横須賀市", area: "三浦・横須賀", feat: "軍港・海軍カレー・猿島",
-          cores: [{ name: "アルマダ", origin: "スペイン語「艦隊」＝横須賀港" }, { name: "アンコラ", origin: "イタリア語「錨」＝港町横須賀" }] },
+          cores: [{ name: "アルマダ", origin: "艦隊" }, { name: "アンコラ", origin: "錨" }] },
         { pref: "神奈川県", city: "葉山町", area: "三浦・湘南", feat: "葉山マリーナ・御用邸・相模湾",
-          cores: [{ name: "ヴェーラ", origin: "イタリア語「帆・ヨット」＝葉山マリーナ" }, { name: "マレ", origin: "イタリア語「海」＝相模湾" }] },
+          cores: [{ name: "ヴェーラ", origin: "帆" }, { name: "マレ", origin: "海" }] },
 
         { pref: "新潟県", city: "佐渡市", area: "佐渡", feat: "トキ・佐渡金山・たらい舟",
-          cores: [{ name: "イビス", origin: "ラテン語「トキ」＝佐渡のトキ" }, { name: "オーロ", origin: "スペイン語「黄金」＝佐渡金山" }] },
+          cores: [{ name: "イビス", origin: "トキ" }, { name: "オーロ", origin: "黄金" }] },
         { pref: "新潟県", city: "魚沼市", area: "中越・魚沼", feat: "魚沼産コシヒカリ・雪国",
-          cores: [{ name: "リーゾ", origin: "イタリア語「米」＝魚沼コシヒカリ" }, { name: "ビアンコ", origin: "イタリア語「白」＝銀世界" }] },
+          cores: [{ name: "リーゾ", origin: "米" }, { name: "ビアンコ", origin: "白" }] },
         { pref: "新潟県", city: "湯沢町", area: "中越・魚沼", feat: "苗場・越後湯沢温泉・スキー",
-          cores: [{ name: "テルメ", origin: "イタリア語「温泉」＝越後湯沢" }, { name: "ネーヴェ", origin: "イタリア語「雪」＝豪雪リゾート" }] },
+          cores: [{ name: "テルメ", origin: "温泉" }, { name: "ネーヴェ", origin: "雪" }] },
 
         { pref: "富山県", city: "高岡市", area: "呉西・高岡", feat: "高岡銅器・瑞龍寺・雨晴",
-          cores: [{ name: "ブロンゾ", origin: "イタリア語「青銅」＝高岡銅器" }, { name: "クオーレ", origin: "イタリア語「魂」＝鋳物技術" }] },
+          cores: [{ name: "ブロンゾ", origin: "青銅" }, { name: "クオーレ", origin: "魂" }] },
         { pref: "富山県", city: "氷見市", area: "呉西・氷見", feat: "氷見寒ブリ・富山湾・藤子不二雄",
-          cores: [{ name: "グランキオ", origin: "イタリア語「海の幸・ブリ」＝氷見漁港" }, { name: "ヴィスタ", origin: "スペイン語「眺望」＝立山連峰展望" }] },
+          cores: [{ name: "グランキオ", origin: "海の幸" }, { name: "ヴィスタ", origin: "眺望" }] },
         { pref: "富山県", city: "上市町", area: "呉東・上市", feat: "大岩山日石寺・剱岳・薬膳",
-          cores: [{ name: "ヴェッタ", origin: "イタリア語「頂」＝岩峅・剱岳" }, { name: "アックア", origin: "イタリア語「名水」＝上市の名水" }] },
+          cores: [{ name: "ヴェッタ", origin: "頂" }, { name: "アックア", origin: "名水" }] },
 
         { pref: "石川県", city: "輪島市", area: "能登", feat: "輪島塗・千枚田・朝市",
-          cores: [{ name: "ラッカ", origin: "イタリア語「漆」＝輪島塗" }, { name: "テラッツァ", origin: "イタリア語「段々畑」＝白米千枚田" }] },
+          cores: [{ name: "ラッカ", origin: "漆" }, { name: "テラッツァ", origin: "段々畑" }] },
         { pref: "石川県", city: "加賀市", area: "加賀", feat: "九谷焼・加賀温泉郷・山中漆器",
-          cores: [{ name: "チェラミカ", origin: "イタリア語「陶磁器」＝九谷焼" }, { name: "テルメ", origin: "イタリア語「温泉」＝山代・片山津" }] },
+          cores: [{ name: "チェラミカ", origin: "陶磁器" }, { name: "テルメ", origin: "温泉" }] },
         { pref: "石川県", city: "能登町", area: "能登", feat: "あばれ祭・イカ釣り・九十九湾",
-          cores: [{ name: "フエゴ", origin: "スペイン語「炎・火祭」＝あばれ祭" }, { name: "ラグーナ", origin: "スペイン語「入江」＝九十九湾" }] },
+          cores: [{ name: "フエゴ", origin: "炎" }, { name: "ラグーナ", origin: "入江" }] },
 
         { pref: "福井県", city: "鯖江市", area: "嶺北・丹南", feat: "メガネフレーム・レッサーパンダ",
-          cores: [{ name: "レンテ", origin: "イタリア語「レンズ」＝鯖江メガネ" }, { name: "ヴィスタ", origin: "スペイン語「視界」＝眼鏡の聖地" }] },
+          cores: [{ name: "レンテ", origin: "レンズ" }, { name: "ヴィスタ", origin: "視界" }] },
         { pref: "福井県", city: "越前市", area: "嶺北・丹南", feat: "越前打刃物・越前和紙・そば",
-          cores: [{ name: "ラーマ", origin: "イタリア語「刃」＝越前打刃物" }, { name: "アルテ", origin: "イタリア語「工芸・技」＝伝統工芸" }] },
+          cores: [{ name: "ラーマ", origin: "刃" }, { name: "アルテ", origin: "工芸" }] },
         { pref: "福井県", city: "若狭町", area: "嶺南・若狭", feat: "三方五湖・若狭塗り箸・梅",
-          cores: [{ name: "ラーゴ", origin: "イタリア語「湖」＝三方五湖" }, { name: "プルヌス", origin: "ラテン語「梅」＝福井梅" }] },
+          cores: [{ name: "ラーゴ", origin: "湖" }, { name: "プルヌス", origin: "梅" }] },
 
         { pref: "山梨県", city: "富士吉田市", area: "郡内・富士北麓", feat: "富士山麓・吉田うどん・織物",
-          cores: [{ name: "ヴェッタ", origin: "イタリア語「頂」＝富士山" }, { name: "セータ", origin: "イタリア語「織物」＝郡内織物" }] },
+          cores: [{ name: "ヴェッタ", origin: "頂" }, { name: "セータ", origin: "織物" }] },
         { pref: "山梨県", city: "甲州市", area: "峡東・甲州", feat: "甲州ワイン・ぶどう・桃",
-          cores: [{ name: "ヴィーノ", origin: "イタリア語「ワイン・葡萄」＝甲州ワイン" }, { name: "ソラーレ", origin: "イタリア語「太陽」＝果樹の里" }] },
+          cores: [{ name: "ヴィーノ", origin: "ワイン" }, { name: "ソラーレ", origin: "太陽" }] },
         { pref: "山梨県", city: "富士河口湖町", area: "郡内・富士五湖", feat: "河口湖・富士山・観光",
-          cores: [{ name: "ラーゴ", origin: "イタリア語「湖」＝河口湖" }, { name: "ミステリオ", origin: "スペイン語「神秘」＝富士五湖" }] },
+          cores: [{ name: "ラーゴ", origin: "湖" }, { name: "ミステリオ", origin: "神秘" }] },
 
         { pref: "長野県", city: "軽井沢町", area: "東信・佐久", feat: "高原リゾート・白糸の滝",
-          cores: [{ name: "アルトピアーノ", origin: "イタリア語「高原」＝軽井沢高原" }, { name: "フレスコ", origin: "スペイン語「涼風」＝軽井沢" }] },
+          cores: [{ name: "アルトピアーノ", origin: "高原" }, { name: "フレスコ", origin: "涼風" }] },
         { pref: "長野県", city: "上田市", area: "東信・上田", feat: "上田城・真田赤備え・信州紬",
-          cores: [{ name: "ロッソ", origin: "イタリア語「赤」＝真田赤備え" }, { name: "バスティオーネ", origin: "イタリア語「城塞」＝上田城" }] },
+          cores: [{ name: "ロッソ", origin: "赤" }, { name: "バスティオーネ", origin: "城塞" }] },
         { pref: "長野県", city: "白馬村", area: "中信・大北", feat: "北アルプス・白馬ジャンプ・スキー",
-          cores: [{ name: "アルピ", origin: "イタリア語「アルプス」＝白馬連峰" }, { name: "ネーヴェ", origin: "イタリア語「雪」＝白馬の雪" }] },
+          cores: [{ name: "アルピ", origin: "アルプス" }, { name: "ネーヴェ", origin: "雪" }] },
 
         { pref: "岐阜県", city: "高山市", area: "飛騨", feat: "飛騨高山古い町並み・飛騨牛",
-          cores: [{ name: "アルピ", origin: "イタリア語「アルプス」＝北アルプス" }, { name: "レグノ", origin: "イタリア語「木工・匠」＝飛騨の匠" }] },
+          cores: [{ name: "アルピ", origin: "アルプス" }, { name: "レグノ", origin: "木工" }] },
         { pref: "岐阜県", city: "関市", area: "中濃・関", feat: "関の刃物・日本刀・長良川鵜飼",
-          cores: [{ name: "エスパーダ", origin: "スペイン語「刀・剣」＝関の刃物" }, { name: "アチャイオ", origin: "イタリア語「鋼」＝刃物の街" }] },
+          cores: [{ name: "エスパーダ", origin: "刀" }, { name: "アチャイオ", origin: "鋼" }] },
         { pref: "岐阜県", city: "白川村", area: "飛騨・白川", feat: "合掌造り・世界遺産・庄川",
-          cores: [{ name: "カザ", origin: "イタリア語「家・合掌造り」＝白川郷" }, { name: "ネーヴェ", origin: "イタリア語「雪」＝合掌造りと雪" }] },
+          cores: [{ name: "カザ", origin: "合掌造り" }, { name: "ネーヴェ", origin: "雪" }] },
 
         { pref: "静岡県", city: "熱海市", area: "伊豆・東部", feat: "熱海温泉・海上花火・海",
-          cores: [{ name: "フエゴ", origin: "スペイン語「炎・花火」＝熱海花火" }, { name: "リヴィエラ", origin: "イタリア語「海岸」＝熱海リゾート" }] },
+          cores: [{ name: "フエゴ", origin: "花火" }, { name: "リヴィエラ", origin: "海岸" }] },
         { pref: "静岡県", city: "浜松市", area: "西部・遠州", feat: "浜名湖うなぎ・楽器の街",
-          cores: [{ name: "アルモニア", origin: "イタリア語「調和」＝楽器の街浜松" }, { name: "ラグーナ", origin: "スペイン語「潟湖」＝浜名湖" }] },
+          cores: [{ name: "アルモニア", origin: "調和" }, { name: "ラグーナ", origin: "潟湖" }] },
         { pref: "静岡県", city: "西伊豆町", area: "伊豆・西伊豆", feat: "堂ヶ島・夕陽・駿河湾",
-          cores: [{ name: "クレプスコロ", origin: "イタリア語「夕暮れ」＝日本一の夕陽" }, { name: "グロッタ", origin: "イタリア語「洞窟」＝天窓洞" }] },
+          cores: [{ name: "クレプスコロ", origin: "夕陽" }, { name: "グロッタ", origin: "洞窟" }] },
 
         { pref: "愛知県", city: "常滑市", area: "知多・常滑", feat: "常滑焼・招き猫・中部空港",
-          cores: [{ name: "ガット", origin: "イタリア語「猫」＝常滑招き猫" }, { name: "テッラ", origin: "イタリア語「陶土」＝常滑焼" }] },
+          cores: [{ name: "ガット", origin: "猫" }, { name: "テッラ", origin: "陶土" }] },
         { pref: "愛知県", city: "西尾市", area: "西三河", feat: "西尾の抹茶・三河一色うなぎ",
-          cores: [{ name: "テ・ヴェルデ", origin: "イタリア語「緑茶・抹茶」＝西尾抹茶" }, { name: "スメラルド", origin: "イタリア語「翠緑」＝茶畑の緑" }] },
+          cores: [{ name: "テ・ヴェルデ", origin: "抹茶" }, { name: "スメラルド", origin: "翠緑" }] },
         { pref: "愛知県", city: "設楽町", area: "奥三河", feat: "鳳来寺山・清流・山林",
-          cores: [{ name: "フォレスタ", origin: "イタリア語「森」＝奥三河の山林" }, { name: "フィウーメ", origin: "イタリア語「川」＝豊川上流" }] },
+          cores: [{ name: "フォレスタ", origin: "森" }, { name: "フィウーメ", origin: "川" }] },
 
         { pref: "三重県", city: "伊勢市", area: "伊勢志摩", feat: "伊勢神宮・伊勢えび・おかげ横丁",
-          cores: [{ name: "サクロ", origin: "イタリア語「神聖」＝伊勢神宮" }, { name: "アラゴスタ", origin: "イタリア語「伊勢海老」＝志摩の海" }] },
+          cores: [{ name: "サクロ", origin: "神聖" }, { name: "アラゴスタ", origin: "伊勢海老" }] },
         { pref: "三重県", city: "伊賀市", area: "伊賀", feat: "伊賀流忍者・伊賀焼・伊賀牛",
-          cores: [{ name: "オンブラ", origin: "イタリア語「影」＝伊賀忍者" }, { name: "シノビ", origin: "日本の伝統＝伊賀流忍者" }] },
+          cores: [{ name: "オンブラ", origin: "影" }, { name: "シノビ", origin: "忍者" }] },
         { pref: "三重県", city: "尾鷲市", area: "紀州・東紀州", feat: "熊野古道・尾鷲ヒノキ・海洋深層水",
-          cores: [{ name: "アビサル", origin: "深海＝熊野灘深層水" }, { name: "レグノ", origin: "イタリア語「木・檜」＝尾鷲ヒノキ" }] },
+          cores: [{ name: "アビサル", origin: "深海" }, { name: "レグノ", origin: "檜" }] },
 
         { pref: "滋賀県", city: "近江八幡市", area: "湖東・近江八幡", feat: "近江牛・八幡堀・水郷",
-          cores: [{ name: "メルカンテ", origin: "イタリア語「商人」＝近江商人" }, { name: "カナーレ", origin: "イタリア語「運河・堀」＝八幡堀" }] },
+          cores: [{ name: "メルカンテ", origin: "商人" }, { name: "カナーレ", origin: "水路" }] },
         { pref: "滋賀県", city: "甲賀市", area: "甲賀・湖南", feat: "甲賀流忍者・信楽焼・茶",
-          cores: [{ name: "フューマ", origin: "イタリア語「煙・霧」＝甲賀忍術" }, { name: "プロキオン", origin: "ラテン語由来＝信楽焼" }] },
+          cores: [{ name: "フューマ", origin: "煙" }, { name: "プロキオン", origin: "信楽" }] },
         { pref: "滋賀県", city: "長浜市", area: "湖北・長浜", feat: "琵琶湖・長浜城・黒壁",
-          cores: [{ name: "ラーゴ", origin: "イタリア語「湖」＝琵琶湖" }, { name: "ドラゴーネ", origin: "イタリア語「龍」＝長浜の曳山" }] },
+          cores: [{ name: "ラーゴ", origin: "湖" }, { name: "ドラゴーネ", origin: "龍" }] },
 
         { pref: "京都府", city: "宇治市", area: "山城・宇治", feat: "宇治茶・平等院・源氏物語",
-          cores: [{ name: "フェニーチェ", origin: "イタリア語「鳳凰」＝平等院鳳凰堂" }, { name: "ヴェルデ", origin: "スペイン語「緑」＝宇治茶" }] },
+          cores: [{ name: "フェニーチェ", origin: "鳳凰" }, { name: "ヴェルデ", origin: "茶" }] },
         { pref: "京都府", city: "舞鶴市", area: "丹後・中丹", feat: "赤れんが倉庫・肉じゃが・港",
-          cores: [{ name: "マットーネ", origin: "イタリア語「赤レンガ」＝舞鶴赤れんが" }, { name: "ポルト", origin: "イタリア語「港」＝舞鶴港" }] },
+          cores: [{ name: "マットーネ", origin: "赤レンガ" }, { name: "ポルト", origin: "港" }] },
         { pref: "京都府", city: "伊根町", area: "丹後・伊根", feat: "舟屋・伊根湾・海の京都",
-          cores: [{ name: "カザ", origin: "イタリア語「舟屋」＝伊根の舟屋" }, { name: "バイア", origin: "イタリア語「湾」＝伊根湾" }] },
+          cores: [{ name: "カザ", origin: "舟屋" }, { name: "バイア", origin: "湾" }] },
 
         { pref: "大阪府", city: "岸和田市", area: "泉州", feat: "だんじり祭・岸和田城・水なす",
-          cores: [{ name: "カルロ", origin: "イタリア語「山車」＝岸和田だんじり" }, { name: "パッシオーネ", origin: "イタリア語「情熱」＝祭りの熱気" }] },
+          cores: [{ name: "カルロ", origin: "山車" }, { name: "パッシオーネ", origin: "情熱" }] },
         { pref: "大阪府", city: "堺市", area: "泉北・堺", feat: "百舌鳥古墳群・堺打刃物・茶",
-          cores: [{ name: "スパダ", origin: "イタリア語「刃物」＝堺打刃物" }, { name: "レガリア", origin: "ラテン語「王権」＝百舌鳥古墳群" }] },
+          cores: [{ name: "スパダ", origin: "刃物" }, { name: "レガリア", origin: "古墳" }] },
         { pref: "大阪府", city: "能勢町", area: "北摂・能勢", feat: "能勢妙見山・栗・里山",
-          cores: [{ name: "カスターニャ", origin: "イタリア語「栗」＝銀寄栗" }, { name: "チマ", origin: "イタリア語「山頂」＝妙見山" }] },
+          cores: [{ name: "カスターニャ", origin: "栗" }, { name: "チマ", origin: "山頂" }] },
 
         { pref: "兵庫県", city: "姫路市", area: "播磨・姫路", feat: "姫路城・白鷺城・姫路おでん",
-          cores: [{ name: "カステッロ", origin: "イタリア語「城」＝姫路城" }, { name: "イーグレット", origin: "英語「白鷺」＝白鷺城" }] },
+          cores: [{ name: "カステッロ", origin: "城" }, { name: "イーグレット", origin: "白鷺" }] },
         { pref: "兵庫県", city: "豊岡市", area: "但馬・豊岡", feat: "コウノトリ・豊岡鞄・城崎",
-          cores: [{ name: "チコーニャ", origin: "イタリア語「コウノトリ」＝野生復帰" }, { name: "ヴァリージャ", origin: "イタリア語「鞄」＝豊岡鞄" }] },
+          cores: [{ name: "チコーニャ", origin: "コウノトリ" }, { name: "ヴァリージャ", origin: "鞄" }] },
         { pref: "兵庫県", city: "香美町", area: "但馬・香住", feat: "香住ガニ・余部橋梁・山陰海岸",
-          cores: [{ name: "ポンテ", origin: "イタリア語「橋」＝余部鉄橋" }, { name: "グランキオ", origin: "イタリア語「蟹」＝香住ガニ" }] },
+          cores: [{ name: "ポンテ", origin: "橋" }, { name: "グランキオ", origin: "蟹" }] },
 
         { pref: "奈良県", city: "吉野町", area: "吉野・南奈良", feat: "吉野千本桜・吉野杉・金峯山寺",
-          cores: [{ name: "チリエージョ", origin: "イタリア語「桜」＝吉野千本桜" }, { name: "チェドロ", origin: "イタリア語「杉」＝吉野杉" }] },
+          cores: [{ name: "チリエージョ", origin: "桜" }, { name: "チェドロ", origin: "杉" }] },
         { pref: "奈良県", city: "橿原市", area: "中和・橿原", feat: "橿原神宮・飛鳥・大和三山",
-          cores: [{ name: "サクロ", origin: "イタリア語「神聖」＝橿原神宮" }, { name: "コルナ", origin: "イタリア語「山」＝畝傍山" }] },
+          cores: [{ name: "サクロ", origin: "神聖" }, { name: "コルナ", origin: "山" }] },
         { pref: "奈良県", city: "明日香村", area: "高市・飛鳥", feat: "飛鳥石舞台・棚田・古代史",
-          cores: [{ name: "ピエトラ", origin: "イタリア語「石」＝石舞台古墳" }, { name: "ミート", origin: "イタリア語「神話・歴史」＝飛鳥京" }] },
+          cores: [{ name: "ピエトラ", origin: "石" }, { name: "ミート", origin: "飛鳥" }] },
 
         { pref: "和歌山県", city: "白浜町", area: "紀南・白浜", feat: "白良浜・南紀白浜温泉・海",
-          cores: [{ name: "プラヤ", origin: "スペイン語「砂浜」＝白良浜" }, { name: "テルメ", origin: "イタリア語「温泉」＝白浜温泉" }] },
+          cores: [{ name: "プラヤ", origin: "砂浜" }, { name: "テルメ", origin: "温泉" }] },
         { pref: "和歌山県", city: "有田市", area: "紀北・有田", feat: "有田みかん・紀伊水道・漁業",
-          cores: [{ name: "アランチャ", origin: "イタリア語「みかん」＝有田みかん" }, { name: "ソラーレ", origin: "イタリア語「太陽」＝みかん畑" }] },
+          cores: [{ name: "アランチャ", origin: "みかん" }, { name: "ソラーレ", origin: "太陽" }] },
         { pref: "和歌山県", city: "高野町", area: "伊都・高野", feat: "高野山・世界遺産・杉並木",
-          cores: [{ name: "チェドロ", origin: "イタリア語「杉」＝高野の杉" }, { name: "サクロ", origin: "イタリア語「聖地」＝高野山" }] },
+          cores: [{ name: "チェドロ", origin: "杉" }, { name: "サクロ", origin: "聖地" }] },
 
         { pref: "鳥取県", city: "境港市", area: "西部・境港", feat: "水木しげるロード・松葉がに・港",
-          cores: [{ name: "スピリト", origin: "イタリア語「妖怪・精霊」＝境港" }, { name: "マレ", origin: "イタリア語「海」＝境漁港" }] },
+          cores: [{ name: "スピリト", origin: "精霊" }, { name: "マレ", origin: "海" }] },
         { pref: "鳥取県", city: "倉吉市", area: "中部・倉吉", feat: "白壁土蔵群・赤瓦・梨",
-          cores: [{ name: "ビアンカ", origin: "イタリア語「白壁」＝倉吉白壁" }, { name: "ロッソ", origin: "イタリア語「赤瓦」＝赤瓦の街並み" }] },
+          cores: [{ name: "ビアンカ", origin: "白壁" }, { name: "ロッソ", origin: "赤瓦" }] },
         { pref: "鳥取県", city: "大山町", area: "西部・大山", feat: "伯耆富士大山・乳製品・ブナ林",
-          cores: [{ name: "ヴェッタ", origin: "イタリア語「頂」＝大山" }, { name: "フォレスタ", origin: "イタリア語「森」＝ブナ原生林" }] },
+          cores: [{ name: "ヴェッタ", origin: "頂" }, { name: "フォレスタ", origin: "森" }] },
 
         { pref: "島根県", city: "出雲市", area: "出雲", feat: "出雲大社・出雲そば・神話",
-          cores: [{ name: "レガーメ", origin: "イタリア語「縁結び」＝出雲大社" }, { name: "ミート", origin: "イタリア語「神話」＝出雲神話" }] },
+          cores: [{ name: "レガーメ", origin: "縁結び" }, { name: "ミート", origin: "神話" }] },
         { pref: "島根県", city: "津和野町", area: "石見・津和野", feat: "山陰の小京都・鯉・太鼓谷稲荷",
-          cores: [{ name: "カナーレ", origin: "イタリア語「水路・堀」＝鯉の泳ぐ水路" }, { name: "ロッカ", origin: "イタリア語「城山」＝津和野城跡" }] },
+          cores: [{ name: "カナーレ", origin: "水路" }, { name: "ロッカ", origin: "城山" }] },
         { pref: "島根県", city: "隠岐の島町", area: "隠岐", feat: "隠岐ユネスコ世界ジオパーク・海",
-          cores: [{ name: "イゾレ", origin: "イタリア語「島」＝隠岐諸島" }, { name: "ピエトラ", origin: "イタリア語「地質・岩」＝ジオパーク" }] },
+          cores: [{ name: "イゾレ", origin: "島" }, { name: "ピエトラ", origin: "地質" }] },
 
         { pref: "岡山県", city: "倉敷市", area: "倉敷・備中", feat: "倉敷美観地区・ジーンズ・白壁",
-          cores: [{ name: "インディゴ", origin: "英語「藍色」＝児島ジーンズ" }, { name: "ビアンカ", origin: "イタリア語「白壁」＝美観地区" }] },
+          cores: [{ name: "インディゴ", origin: "藍" }, { name: "ビアンカ", origin: "白壁" }] },
         { pref: "岡山県", city: "津山市", area: "美作・津山", feat: "津山城・ホルモンうどん・桜",
-          cores: [{ name: "カステッロ", origin: "イタリア語「城」＝鶴山公園" }, { name: "チリエージョ", origin: "イタリア語「桜」＝津山の桜" }] },
+          cores: [{ name: "カステッロ", origin: "城" }, { name: "チリエージョ", origin: "桜" }] },
         { pref: "岡山県", city: "真庭市", area: "美作・蒜山", feat: "蒜山高原・ジャージー牛・湯原",
-          cores: [{ name: "アルトピアーノ", origin: "イタリア語「高原」＝蒜山高原" }, { name: "テルメ", origin: "イタリア語「温泉」＝湯原温泉" }] },
+          cores: [{ name: "アルトピアーノ", origin: "高原" }, { name: "テルメ", origin: "温泉" }] },
 
         { pref: "広島県", city: "尾道市", area: "備後・尾道", feat: "坂の街・しまなみ海道・ラーメン",
-          cores: [{ name: "ポンテ", origin: "イタリア語「橋」＝しまなみ海道" }, { name: "コッリーナ", origin: "イタリア語「坂・丘」＝尾道の坂" }] },
+          cores: [{ name: "ポンテ", origin: "橋" }, { name: "コッリーナ", origin: "坂" }] },
         { pref: "広島県", city: "呉市", area: "広島・呉", feat: "造船・港・海軍カレー",
-          cores: [{ name: "ナヴィリオ", origin: "イタリア語「艦船」＝造船の街呉" }, { name: "アンコラ", origin: "イタリア語「錨」＝呉港" }] },
+          cores: [{ name: "ナヴィリオ", origin: "艦船" }, { name: "アンコラ", origin: "錨" }] },
         { pref: "広島県", city: "廿日市市", area: "広島・宮島周辺", feat: "厳島・けん玉・木材",
-          cores: [{ name: "ポルト", origin: "イタリア語「港・海」＝瀬戸内海" }, { name: "レグノ", origin: "イタリア語「木材」＝廿日市の木工" }] },
+          cores: [{ name: "ポルト", origin: "港" }, { name: "レグノ", origin: "木材" }] },
 
         { pref: "山口県", city: "下関市", area: "下関・西部", feat: "関門海峡・とらふぐ・巌流島",
-          cores: [{ name: "ストレット", origin: "イタリア語「海峡」＝関門海峡" }, { name: "グローボ", origin: "イタリア語「球体」＝とらふぐ" }] },
+          cores: [{ name: "ストレット", origin: "海峡" }, { name: "グローボ", origin: "球体" }] },
         { pref: "山口県", city: "萩市", area: "長門・萩", feat: "萩城下町・維新の志士・夏みかん",
-          cores: [{ name: "アランチャ", origin: "イタリア語「柑橘」＝萩の夏みかん" }, { name: "ロッカ", origin: "イタリア語「城」＝萩城跡" }] },
+          cores: [{ name: "アランチャ", origin: "柑橘" }, { name: "ロッカ", origin: "城" }] },
         { pref: "山口県", city: "長門市", area: "長門・北浦", feat: "元乃隅神社・長門湯本温泉・海",
-          cores: [{ name: "オンダ", origin: "スペイン語「波」＝日本海の荒波" }, { name: "テルメ", origin: "イタリア語「温泉」＝長門湯本" }] },
+          cores: [{ name: "オンダ", origin: "波" }, { name: "テルメ", origin: "温泉" }] },
 
         { pref: "徳島県", city: "鳴門市", area: "鳴門・徳島", feat: "鳴門の渦潮・鳴門金時・大鳴門橋",
-          cores: [{ name: "ヴォルティチェ", origin: "イタリア語「渦潮」＝鳴門の渦潮" }, { name: "マレア", origin: "イタリア語「潮流」＝鳴門海峡" }] },
+          cores: [{ name: "ヴォルティチェ", origin: "渦潮" }, { name: "マレア", origin: "潮流" }] },
         { pref: "徳島県", city: "三好市", area: "西部・祖谷", feat: "大歩危・小歩危・かずら橋",
-          cores: [{ name: "ヴァッレ", origin: "イタリア語「渓谷」＝大歩危小歩危" }, { name: "ポンテ", origin: "イタリア語「橋」＝祖谷のかずら橋" }] },
+          cores: [{ name: "ヴァッレ", origin: "渓谷" }, { name: "ポンテ", origin: "橋" }] },
         { pref: "徳島県", city: "美馬市", area: "西部・美馬", feat: "うだつの町並み・藍・剣山",
-          cores: [{ name: "インディゴ", origin: "英語「藍」＝阿波藍" }, { name: "ビアンカ", origin: "イタリア語「白壁」＝うだつの町並み" }] },
+          cores: [{ name: "インディゴ", origin: "藍" }, { name: "ビアンカ", origin: "白壁" }] },
 
         { pref: "香川県", city: "琴平町", area: "中讃・琴平", feat: "こんぴらさん・讃岐うどん",
-          cores: [{ name: "スカーラ", origin: "イタリア語「石段」＝金刀比羅宮" }, { name: "グラーノ", origin: "イタリア語「小麦」＝讃岐うどん" }] },
+          cores: [{ name: "スカーラ", origin: "石段" }, { name: "グラーノ", origin: "小麦" }] },
         { pref: "香川県", city: "丸亀市", area: "中讃・丸亀", feat: "丸亀城・うちわ・骨付鳥",
-          cores: [{ name: "カステッロ", origin: "イタリア語「城」＝石垣の名城丸亀城" }, { name: "ヴェント", origin: "イタリア語「風・うちわ」＝丸亀うちわ" }] },
+          cores: [{ name: "カステッロ", origin: "城" }, { name: "ヴェント", origin: "風" }] },
         { pref: "香川県", city: "小豆島町（小豆郡）", area: "小豆島", feat: "オリーブ・醤油・二十四の瞳",
-          cores: [{ name: "オリーヴァ", origin: "イタリア語「オリーブ」＝日本発祥のオリーブ" }, { name: "ソヤ", origin: "大豆＝小豆島醤油" }] },
+          cores: [{ name: "オリーヴァ", origin: "オリーブ" }, { name: "ソヤ", origin: "醤油" }] },
 
         { pref: "愛媛県", city: "宇和島市", area: "南予・宇和島", feat: "真珠・宇和島鯛めし・闘牛",
-          cores: [{ name: "ペルラ", origin: "イタリア語「真珠」＝宇和島真珠" }, { name: "マタドール", origin: "スペイン語「闘牛」＝宇和島闘牛" }] },
+          cores: [{ name: "ペルラ", origin: "真珠" }, { name: "マタドール", origin: "闘牛" }] },
         { pref: "愛媛県", city: "内子町", area: "南予・大洲内子", feat: "木蝋・八日市護国・フルーツ",
-          cores: [{ name: "ルチェ", origin: "イタリア語「蝋燭の光」＝木蝋の街" }, { name: "アランチャ", origin: "イタリア語「柑橘」＝南予の柑橘" }] },
+          cores: [{ name: "ルチェ", origin: "灯" }, { name: "アランチャ", origin: "柑橘" }] },
         { pref: "愛媛県", city: "久万高原町", area: "中予・久万", feat: "石鎚山麓・面河渓・高原野菜",
-          cores: [{ name: "アルトピアーノ", origin: "イタリア語「高原」＝久万高原" }, { name: "ヴァッレ", origin: "イタリア語「渓谷」＝面河渓" }] },
+          cores: [{ name: "アルトピアーノ", origin: "高原" }, { name: "ヴァッレ", origin: "渓谷" }] },
 
         { pref: "高知県", city: "四万十市", area: "幡多・四万十", feat: "四万十川・沈下橋・天然うなぎ",
-          cores: [{ name: "フィウーメ", origin: "イタリア語「大河」＝四万十川" }, { name: "アズーロ", origin: "イタリア語「清流」＝四万十ブルー" }] },
+          cores: [{ name: "フィウーメ", origin: "大河" }, { name: "アズーロ", origin: "清流" }] },
         { pref: "高知県", city: "室戸市", area: "安芸・室戸", feat: "室戸岬・世界ジオパーク・海洋深層水",
-          cores: [{ name: "ファロ", origin: "スペイン語「灯台」＝室戸岬灯台" }, { name: "アビサル", origin: "深海＝室戸海洋深層水" }] },
+          cores: [{ name: "ファロ", origin: "灯台" }, { name: "アビサル", origin: "深海" }] },
         { pref: "高知県", city: "梼原町", area: "高岡・梼原", feat: "雲の上の町・木造建築・維新の道",
-          cores: [{ name: "ヌーヴォラ", origin: "イタリア語「雲」＝雲の上の梼原" }, { name: "レグノ", origin: "イタリア語「木」＝森林と木造建築" }] },
+          cores: [{ name: "ヌーヴォラ", origin: "雲" }, { name: "レグノ", origin: "木" }] },
 
         { pref: "福岡県", city: "柳川市", area: "筑後・柳川", feat: "どんこ舟・うなぎ・さげもん",
-          cores: [{ name: "ゴンドラ", origin: "イタリア語「舟」＝川下りどんこ舟" }, { name: "サリチェ", origin: "イタリア語「柳」＝水郷の柳並木" }] },
+          cores: [{ name: "ゴンドラ", origin: "舟" }, { name: "サリチェ", origin: "柳" }] },
         { pref: "福岡県", city: "太宰府市", area: "筑前・太宰府", feat: "太宰府天満宮・梅ヶ枝餅・歴史",
-          cores: [{ name: "プルヌス", origin: "ラテン語「梅」＝飛梅伝説" }, { name: "サピエンツァ", origin: "イタリア語「学問」＝学問の聖地" }] },
+          cores: [{ name: "プルヌス", origin: "梅" }, { name: "サピエンツァ", origin: "学問" }] },
         { pref: "福岡県", city: "糸島市", area: "筑前・糸島", feat: "二見ヶ浦・芥屋の大門・海と農",
-          cores: [{ name: "プラヤ", origin: "スペイン語「海岸」＝糸島ビーチ" }, { name: "グローボ", origin: "イタリア語「海・大地」＝糸島の恵み" }] },
+          cores: [{ name: "プラヤ", origin: "海岸" }, { name: "グローボ", origin: "海" }] },
 
         { pref: "佐賀県", city: "有田町", area: "有田・伊万里", feat: "有田焼・磁器発祥・泉山磁石場",
-          cores: [{ name: "ポルチェラーナ", origin: "イタリア語「磁器」＝有田焼" }, { name: "ビアンコ", origin: "イタリア語「白磁」＝有田白磁" }] },
+          cores: [{ name: "ポルチェラーナ", origin: "磁器" }, { name: "ビアンコ", origin: "白磁" }] },
         { pref: "佐賀県", city: "唐津市", area: "唐津・玄海", feat: "唐津くんち・虹の松原・呼子イカ",
-          cores: [{ name: "ドラゴーネ", origin: "イタリア語「曳山・龍」＝唐津くんち" }, { name: "ピネータ", origin: "イタリア語「松林」＝虹の松原" }] },
+          cores: [{ name: "ドラゴーネ", origin: "龍" }, { name: "ピネータ", origin: "松林" }] },
         { pref: "佐賀県", city: "嬉野市", area: "嬉野・鹿島", feat: "嬉野温泉・嬉野茶・肥前吉田焼",
-          cores: [{ name: "テルメ", origin: "イタリア語「温泉」＝日本三大美肌の湯" }, { name: "テ・ヴェルデ", origin: "イタリア語「茶」＝嬉野茶" }] },
+          cores: [{ name: "テルメ", origin: "温泉" }, { name: "テ・ヴェルデ", origin: "茶" }] },
 
         { pref: "長崎県", city: "佐世保市", area: "県北・佐世保", feat: "九十九島・佐世保バーガー・港",
-          cores: [{ name: "イゾレ", origin: "イタリア語「島々」＝九十九島" }, { name: "ポルト", origin: "イタリア語「港」＝佐世保港" }] },
+          cores: [{ name: "イゾレ", origin: "島々" }, { name: "ポルト", origin: "港" }] },
         { pref: "長崎県", city: "平戸市", area: "県北・平戸", feat: "平戸城・南蛮貿易・生月",
-          cores: [{ name: "アルマダ", origin: "スペイン語「航海・艦隊」＝平戸港" }, { name: "カステッロ", origin: "イタリア語「城」＝平戸城" }] },
+          cores: [{ name: "アルマダ", origin: "艦隊" }, { name: "カステッロ", origin: "城" }] },
         { pref: "長崎県", city: "南島原市", area: "島原・南島原", feat: "原城跡・そうめん・有明海",
-          cores: [{ name: "マレ", origin: "イタリア語「海」＝有明海と橘湾" }, { name: "レガリア", origin: "ラテン語「遺産」＝世界遺産原城跡" }] },
+          cores: [{ name: "マレ", origin: "海" }, { name: "レガリア", origin: "遺産" }] },
 
         { pref: "熊本県", city: "天草市", area: "天草", feat: "天草五橋・イルカ・崎津集落",
-          cores: [{ name: "デルフィーノ", origin: "イタリア語「イルカ」＝天草のイルカ" }, { name: "ポンティ", origin: "イタリア語「橋」＝天草五橋" }] },
+          cores: [{ name: "デルフィーノ", origin: "イルカ" }, { name: "ポンティ", origin: "橋" }] },
         { pref: "熊本県", city: "阿蘇市", area: "阿蘇", feat: "阿蘇カルデラ・あか牛・草千里",
-          cores: [{ name: "カルデラ", origin: "世界最大級の阿蘇カルデラ" }, { name: "ヴルカーノ", origin: "イタリア語「火山」＝阿蘇山" }] },
+          cores: [{ name: "カルデラ", origin: "カルデラ" }, { name: "ヴルカーノ", origin: "火山" }] },
         { pref: "熊本県", city: "高森町", area: "阿蘇・南阿蘇", feat: "南阿蘇・湧水・草部吉見神社",
-          cores: [{ name: "アックア", origin: "イタリア語「湧水」＝南阿蘇の名水" }, { name: "プラテリア", origin: "スペイン語「草原」＝阿蘇の草原" }] },
+          cores: [{ name: "アックア", origin: "湧水" }, { name: "プラテリア", origin: "草原" }] },
 
         { pref: "大分県", city: "別府市", area: "別府・大分", feat: "別府地獄めぐり・源泉日本一",
-          cores: [{ name: "インフェルノ", origin: "イタリア語「地獄熱泉」＝別府地獄" }, { name: "フォンターナ", origin: "イタリア語「源泉」＝別府温泉" }] },
+          cores: [{ name: "インフェルノ", origin: "熱泉" }, { name: "フォンターナ", origin: "源泉" }] },
         { pref: "大分県", city: "日田市", area: "日田・西部", feat: "日田下駄・豆田町・水郷",
-          cores: [{ name: "アックア", origin: "イタリア語「水」＝水郷日田" }, { name: "チェドロ", origin: "イタリア語「杉」＝日田杉" }] },
+          cores: [{ name: "アックア", origin: "水" }, { name: "チェドロ", origin: "杉" }] },
         { pref: "大分県", city: "竹田市", area: "豊後大野・竹田", feat: "岡城跡・長湯温泉・湧水",
-          cores: [{ name: "ロッカ", origin: "イタリア語「城塞」＝荒城の月・岡城" }, { name: "テルメ", origin: "イタリア語「炭酸泉」＝長湯温泉" }] },
+          cores: [{ name: "ロッカ", origin: "城塞" }, { name: "テルメ", origin: "温泉" }] },
 
         { pref: "宮崎県", city: "高千穂町", area: "西臼杵・高千穂", feat: "高千穂峡・天岩戸・夜神楽",
-          cores: [{ name: "ミステリオ", origin: "スペイン語「神秘」＝高千穂神話" }, { name: "ヴァッレ", origin: "イタリア語「渓谷」＝高千穂峡" }] },
+          cores: [{ name: "ミステリオ", origin: "神秘" }, { name: "ヴァッレ", origin: "渓谷" }] },
         { pref: "宮崎県", city: "日南市", area: "日南・南部", feat: "日南海岸・飫肥杉・カツオ",
-          cores: [{ name: "コスタ", origin: "スペイン語「海岸」＝日南海岸" }, { name: "ソラーレ", origin: "イタリア語「太陽」＝南国の陽光" }] },
+          cores: [{ name: "コスタ", origin: "海岸" }, { name: "ソラーレ", origin: "太陽" }] },
         { pref: "宮崎県", city: "綾町", area: "東諸県・綾", feat: "照葉樹林・綾の照葉大吊橋・有機",
-          cores: [{ name: "フォレスタ", origin: "イタリア語「照葉樹林」＝日本最大級" }, { name: "ポンテ", origin: "イタリア語「吊橋」＝照葉大吊橋" }] },
+          cores: [{ name: "フォレスタ", origin: "照葉樹林" }, { name: "ポンテ", origin: "吊橋" }] },
 
         { pref: "鹿児島県", city: "指宿市", area: "薩摩・指宿", feat: "天然砂むし温泉・開聞岳",
-          cores: [{ name: "サッビア", origin: "イタリア語「砂」＝砂むし温泉" }, { name: "コノ", origin: "イタリア語「円錐峰」＝開聞岳" }] },
+          cores: [{ name: "サッビア", origin: "砂" }, { name: "コノ", origin: "峰" }] },
         { pref: "鹿児島県", city: "屋久島町", area: "屋久島", feat: "世界自然遺産・縄文杉・海亀",
-          cores: [{ name: "フォレスタ", origin: "イタリア語「原生林」＝屋久島原生林" }, { name: "ミレニアム", origin: "千年＝樹齢数千年の屋久杉" }] },
+          cores: [{ name: "フォレスタ", origin: "原生林" }, { name: "ミレニアム", origin: "屋久杉" }] },
         { pref: "鹿児島県", city: "南九州市", area: "薩摩・知覧", feat: "知覧茶・武家屋敷・薩摩小京都",
-          cores: [{ name: "テ・ヴェルデ", origin: "イタリア語「緑茶」＝知覧茶" }, { name: "カザ", origin: "イタリア語「屋敷」＝知覧武家屋敷" }] },
+          cores: [{ name: "テ・ヴェルデ", origin: "茶" }, { name: "カザ", origin: "屋敷" }] },
 
         { pref: "沖縄県", city: "石垣市", area: "八重山", feat: "川平湾・マンタ・石垣牛",
-          cores: [{ name: "マンタ", origin: "石垣島の海を舞うマンタ" }, { name: "ズメラルド", origin: "イタリア語「エメラルド」＝川平湾" }] },
+          cores: [{ name: "マンタ", origin: "マンタ" }, { name: "ズメラルド", origin: "エメラルド" }] },
         { pref: "沖縄県", city: "宮古島市", area: "宮古", feat: "宮古ブルー・東平安名崎・マンゴー",
-          cores: [{ name: "アズーロ", origin: "イタリア語「青」＝宮古ブルー" }, { name: "コラーロ", origin: "イタリア語「サンゴ礁」＝八重干瀬" }] },
+          cores: [{ name: "アズーロ", origin: "青" }, { name: "コラーロ", origin: "サンゴ礁" }] },
         { pref: "沖縄県", city: "本部町", area: "国頭・本部", feat: "美ら海・備瀬のフクギ並木・桜",
-          cores: [{ name: "アビサル", origin: "深海・黒潮＝美ら海" }, { name: "ヴェルデ", origin: "スペイン語「緑」＝フクギ並木" }] }
+          cores: [{ name: "アビサル", origin: "深海" }, { name: "ヴェルデ", origin: "緑" }] }
       ];
 
-      // 地域の特徴・特産に関わる架空スポンサー企業を生成
       function buildSponsorsForCity(cityObj) {
-        const coreWord = cityObj.feat.split("・")[0] || "地域";
-        const shortCity = cityObj.city.replace(/(市|町|村)$/, "");
+        const parts = cityObj.feat.split("・");
+        const mainFeat = parts[0] || "物産";
+        const subFeat = parts[1] || "開発";
         return [
           {
             id: "major",
             tier: "大手企業",
-            name: `${coreWord}ホールディングス`,
-            desc: "勝利時PT大獲得・敗戦時PT激減 / 昇格停滞・降格で撤退",
+            name: `${mainFeat}ホールディングス`,
+            desc: "勝利PT大 / 敗戦PT小 / 降格・停滞で撤退",
             winPts: 165,
             lossPts: 10,
             fanMult: 0.85,
@@ -1671,8 +1711,8 @@
           {
             id: "mid",
             tier: "中堅企業",
-            name: `${shortCity}${coreWord}産業株式会社`,
-            desc: "勝敗PT・サポーター増加ともに安定バランス型",
+            name: `${subFeat}商事株式会社`,
+            desc: "PTとサポーター増加のバランス型",
             winPts: 115,
             lossPts: 35,
             fanMult: 1.05,
@@ -1681,8 +1721,8 @@
           {
             id: "sme",
             tier: "地元中小企業",
-            name: `有限会社${shortCity}地域振興社`,
-            desc: "獲得PTは控えめだがサポーター増加率が高い地元密着型",
+            name: `有限会社${mainFeat}企画`,
+            desc: "PT控えめ / サポーター増加率高",
             winPts: 85,
             lossPts: 45,
             fanMult: 1.45,
@@ -1690,6 +1730,21 @@
           }
         ];
       }
+
+      // スタジアム・ネーミングライツ候補（企業名と大手企業フラグ）
+      const EXTERNAL_NR_SPONSORS = [
+        { brand: "第一観光", isMajor: false },
+        { brand: "中央建設", isMajor: false },
+        { brand: "東邦ガス", isMajor: false },
+        { brand: "西日本通信", isMajor: false },
+        { brand: "陽光フード", isMajor: false },
+        { brand: "緑風銀行", isMajor: false },
+        { brand: "蒼海運輸", isMajor: false },
+        { brand: "ネクスト電機", isMajor: true },
+        { brand: "アペックス製薬", isMajor: true },
+        { brand: "プライム自動車", isMajor: true },
+        { brand: "グランド生命", isMajor: true }
+      ];
 
       const JP_LAST_NAMES = [
         "佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺", "山本", "中村", "小林", "加藤",
@@ -1747,28 +1802,27 @@
       };
 
       const UPGRADE_DEFS = [
-        { id: "fw", name: "FW 攻撃戦術トレーニング", desc: "決定力・シュート成功率アップ", baseCost: 120, scale: 1.32 },
-        { id: "mf", name: "MF ポゼッション強化", desc: "ボール保持・パス供給力アップ", baseCost: 120, scale: 1.32 },
-        { id: "df", name: "DF 組織守備トレーニング", desc: "相手の決定機ブロック率アップ", baseCost: 120, scale: 1.32 },
-        { id: "gk", name: "GK ゴールキーパー指導", desc: "枠内シュートセーブ率アップ", baseCost: 110, scale: 1.30 },
-        { id: "stadium", name: "ホームスタジアム拡張", desc: "J1/J2ライセンス要件＆観客動員アップ", baseCost: 180, scale: 1.42 },
-        { id: "pr", name: "地域密着プロモーション", desc: "試合ごとの獲得PTボーナス倍率上昇", baseCost: 160, scale: 1.38 }
+        { id: "fw", name: "FW 攻撃練習", desc: "攻撃力アップ", baseCost: 120, scale: 1.32 },
+        { id: "mf", name: "MF 中盤練習", desc: "展開力アップ", baseCost: 120, scale: 1.32 },
+        { id: "df", name: "DF 守備練習", desc: "守備力アップ", baseCost: 120, scale: 1.32 },
+        { id: "gk", name: "GK 指導", desc: "セーブ力アップ", baseCost: 110, scale: 1.30 },
+        { id: "stadium", name: "スタジアム拡張", desc: "施設レベル上昇・観客増加", baseCost: 180, scale: 1.42 },
+        { id: "pr", name: "地域広報", desc: "獲得PT増加", baseCost: 160, scale: 1.38 }
       ];
 
-      // Draft setup state (デフォルトは全国ランダム)
       let draftCity = CITIES_47[0];
       let draftCoreObj = CITIES_47[0].cores[0];
-      let draftNameMode = "withCore"; // "withCore" | "cityOnly"
-      let draftAffix = "FC";
+      let draftNameMode = "withCore";
+      let draftNameOrder = "cityFirst";
+      let draftAffix = "FC_AFTER";
       let draftSponsors = buildSponsorsForCity(CITIES_47[0]);
       let draftSponsorId = "mid";
 
       let state = null;
       let selectedSwapPlayerId = null;
 
-      // 試合進行状態（前半2.5秒・ハーフタイム・後半2.5秒）
       let matchSim = {
-        phase: "IDLE", // IDLE | FIRST_HALF | HALFTIME | SECOND_HALF
+        phase: "IDLE",
         running: false,
         speed: 1,
         halfElapsedSec: 0,
@@ -1786,6 +1840,7 @@
         events: [],
         nextEventIdx: 0,
         activeSubs: [],
+        goalRecords: [],
         ball: { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 },
         homePlayers: [],
         awayPlayers: [],
@@ -1882,7 +1937,6 @@
       function refreshAffixOptions() {
         const sel = $("affixSelect");
         if (draftNameMode === "cityOnly") {
-          // 都市名のみの場合は都市名の前後にSC/FC/シティ/ユナイテッド付与（シティ/ユナイテッドは後ろのみ）
           sel.innerHTML = `
             <option value="FC_AFTER">FC（後ろ）</option>
             <option value="FC_BEFORE">FC（前）</option>
@@ -1892,7 +1946,6 @@
             <option value="UTD_AFTER">ユナイテッド（後ろのみ）</option>
           `;
         } else {
-          // 愛称ありの場合はシティ・ユナイテッドは付与せずFC/SC/なし
           sel.innerHTML = `
             <option value="FC_AFTER">FC（後ろ）</option>
             <option value="FC_BEFORE">FC（前）</option>
@@ -1904,7 +1957,7 @@
         draftAffix = sel.options[0].value;
       }
 
-      function buildClubNameByMode(cityObj, coreObj, mode, affixCode) {
+      function buildClubNameByMode(cityObj, coreObj, mode, affixCode, order = "cityFirst") {
         const shortCity = cityObj.city.replace(/(市|町|村)$/, "");
         if (mode === "cityOnly") {
           if (affixCode === "FC_BEFORE") return `FC ${shortCity}`;
@@ -1914,7 +1967,7 @@
           if (affixCode === "UTD_AFTER") return `${shortCity}ユナイテッド`;
           return `${shortCity} FC`;
         } else {
-          const base = `${shortCity}${coreObj.name}`;
+          const base = order === "teamFirst" ? `${coreObj.name}${shortCity}` : `${shortCity}${coreObj.name}`;
           if (affixCode === "FC_BEFORE") return `FC ${base}`;
           if (affixCode === "SC_BEFORE") return `SC ${base}`;
           if (affixCode === "SC_AFTER") return `${base} SC`;
@@ -1940,16 +1993,17 @@
       }
 
       function renderDraftPreview() {
-        const shortCity = draftCity.city.replace(/(市|町|村)$/, "");
-        $("prevPref").textContent = `${draftCity.pref} ${draftCity.city}（${draftCity.area}）`;
-        $("prevClubName").textContent = buildClubNameByMode(draftCity, draftCoreObj, draftNameMode, draftAffix);
-        $("prevOrigin").textContent = draftNameMode === "cityOnly"
-          ? `地域名「${shortCity}」を冠したピュアクラブ名称`
-          : `由来：${draftCoreObj.origin}`;
-        $("prevSpecialty").textContent = `地域特性・特産：${draftCity.feat}`;
+        $("prevPref").textContent = `${draftCity.pref} ${draftCity.city}`;
+        $("prevClubName").textContent = buildClubNameByMode(draftCity, draftCoreObj, draftNameMode, draftAffix, draftNameOrder);
+        $("prevOrigin").textContent = draftNameMode === "cityOnly" ? "都市名クラブ" : `愛称由来：${draftCoreObj.origin}`;
+        $("prevSpecialty").textContent = `特産・特徴：${draftCity.feat}`;
 
         $("btnModeWithCore").classList.toggle("selected", draftNameMode === "withCore");
         $("btnModeCityOnly").classList.toggle("selected", draftNameMode === "cityOnly");
+        $("btnOrderCityFirst").classList.toggle("selected", draftNameOrder === "cityFirst");
+        $("btnOrderTeamFirst").classList.toggle("selected", draftNameOrder === "teamFirst");
+        $("btnOrderCityFirst").disabled = draftNameMode === "cityOnly";
+        $("btnOrderTeamFirst").disabled = draftNameMode === "cityOnly";
         $("affixSelect").value = draftAffix;
 
         const spBox = $("setupSponsorList");
@@ -1964,7 +2018,6 @@
         `).join("");
       }
 
-      // 他クラブ名称抽選（同ルール：愛称ありはシティ/Uなし、都市名のみはSC/FC/シティ/U付与可）
       function generateRivalClubNames(excludedCity) {
         const pool = CITIES_47.filter((c) => c.city !== excludedCity);
         for (let i = pool.length - 1; i > 0; i--) {
@@ -1980,13 +2033,14 @@
           const cityObj = pool[i % pool.length];
           const coreObj = cityObj.cores[i % cityObj.cores.length];
           const cityOnly = Math.random() < 0.35;
+          const order = Math.random() < 0.5 ? "cityFirst" : "teamFirst";
           let name;
           if (cityOnly) {
             const codes = ["FC_AFTER", "SC_AFTER", "CITY_AFTER", "UTD_AFTER", "FC_BEFORE", "SC_BEFORE"];
-            name = buildClubNameByMode(cityObj, coreObj, "cityOnly", codes[Math.floor(Math.random() * codes.length)]);
+            name = buildClubNameByMode(cityObj, coreObj, "cityOnly", codes[Math.floor(Math.random() * codes.length)], order);
           } else {
             const codes = ["FC_AFTER", "SC_AFTER", "FC_BEFORE", "SC_BEFORE", "NONE"];
-            name = buildClubNameByMode(cityObj, coreObj, "withCore", codes[Math.floor(Math.random() * codes.length)]);
+            name = buildClubNameByMode(cityObj, coreObj, "withCore", codes[Math.floor(Math.random() * codes.length)], order);
           }
           if (used.has(name)) name = `${name} II`;
           used.add(name);
@@ -2228,7 +2282,8 @@
       }
 
       function startNewCampaign() {
-        const clubName = buildClubNameByMode(draftCity, draftCoreObj, draftNameMode, draftAffix);
+        const clubName = buildClubNameByMode(draftCity, draftCoreObj, draftNameMode, draftAffix, draftNameOrder);
+        const shortCity = draftCity.city.replace(/(市|町|村)$/, "");
         const rivalPool = generateRivalClubNames(draftCity.city);
         const sponsors = buildSponsorsForCity(draftCity);
         const chosenSp = sponsors.find((s) => s.id === draftSponsorId) || sponsors[1];
@@ -2239,7 +2294,12 @@
           pref: draftCity.pref,
           area: draftCity.area,
           feat: draftCity.feat,
-          stadiumName: `${draftCity.city.replace(/(市|町|村)$/, "")}スタジアム`,
+          stadium: {
+            baseName: `${shortCity}スタジアム`,
+            displayName: `${shortCity}スタジアム`,
+            isFootballSpecific: false,
+            namingRights: null // { brand, isMajor, name }
+          },
           division: "J3",
           year: 1,
           week: 1,
@@ -2275,7 +2335,112 @@
         renderAll();
       }
 
-      // 昇格ライセンス要件チェック（J1昇格・J2昇格で異なる基準）
+      // 既存セーブデータ互換用スタジアム情報取得
+      function ensureStadiumState() {
+        if (!state) return null;
+        if (!state.stadium) {
+          const shortCity = (state.city || "市民").replace(/(市|町|村)$/, "");
+          const legacyName = state.stadiumName || `${shortCity}スタジアム`;
+          state.stadium = {
+            baseName: legacyName,
+            displayName: legacyName,
+            isFootballSpecific: false,
+            namingRights: null
+          };
+        }
+        return state.stadium;
+      }
+
+      // ネーミングライツのシーズン切り替わり時獲得PT計算
+      function getNamingRightsAnnualBonus() {
+        const st = ensureStadiumState();
+        if (!st || !st.namingRights) return 0;
+        const divBase = state.division === "J1" ? 260 : state.division === "J2" ? 160 : 90;
+        const majorMult = st.namingRights.isMajor ? 1.6 : 1.0;
+        return Math.round(divBase * majorMult);
+      }
+
+      // 球技専用スタジアム建設
+      function buildFootballSpecificStadium() {
+        if (!state || matchSim.running) return;
+        const st = ensureStadiumState();
+        if (st.isFootballSpecific) return;
+        const cost = 350;
+        if (state.levels.stadium < 3) {
+          alert("スタジアム拡張 Lv.3 以上で建設できます");
+          return;
+        }
+        if (state.points < cost) {
+          alert(`PT不足（必要: ${cost} PT）`);
+          return;
+        }
+
+        state.points -= cost;
+        const shortCity = state.city.replace(/(市|町|村)$/, "");
+        st.isFootballSpecific = true;
+        st.baseName = `${shortCity}フットボールスタジアム`;
+        st.displayName = st.namingRights
+          ? formatNamingRightsStadiumName(shortCity, st.namingRights.brand, true, st.namingRights.order)
+          : st.baseName;
+
+        saveGame();
+        renderAll();
+      }
+
+      function formatNamingRightsStadiumName(shortCity, brand, isFootballSpecific, order) {
+        const suffix = isFootballSpecific ? "フットボールスタジアム" : "スタジアム";
+        if (order === "sponsorFirst") {
+          return `${brand}${suffix}${shortCity}`;
+        }
+        return `${shortCity}${brand}${suffix}`;
+      }
+
+      // ネーミングライツ契約・更新（完全ランダム抽選・大手企業はボーナス増）
+      function contractNamingRights() {
+        if (!state || matchSim.running) return;
+        const st = ensureStadiumState();
+        if (state.levels.stadium < 5) {
+          alert("スタジアム拡張 Lv.5 以上で締結できます");
+          return;
+        }
+        const cost = st.namingRights ? 150 : 200;
+        if (state.points < cost) {
+          alert(`PT不足（必要: ${cost} PT）`);
+          return;
+        }
+
+        state.points -= cost;
+        const shortCity = state.city.replace(/(市|町|村)$/, "");
+
+        // クラブのスポンサーが大手企業の場合は約25%でそのままネーミングライツになるが、基本はクラブスポンサー以外
+        let chosenBrand = "";
+        let isMajor = false;
+        const clubSp = state.sponsor;
+        if (clubSp && clubSp.tier === "大手企業" && Math.random() < 0.25) {
+          chosenBrand = clubSp.name.replace(/(ホールディングス|株式会社|有限会社)/g, "");
+          isMajor = true;
+        } else {
+          const pool = EXTERNAL_NR_SPONSORS.filter((x) => !st.namingRights || x.brand !== st.namingRights.brand);
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          chosenBrand = pick.brand;
+          isMajor = pick.isMajor;
+        }
+
+        const order = Math.random() < 0.5 ? "cityFirst" : "sponsorFirst";
+        const fullName = formatNamingRightsStadiumName(shortCity, chosenBrand, st.isFootballSpecific, order);
+
+        st.namingRights = {
+          brand: chosenBrand,
+          isMajor,
+          order,
+          name: fullName
+        };
+        st.displayName = fullName;
+
+        saveGame();
+        renderAll();
+      }
+
       function getPromotionLicenseInfo() {
         if (!state) return { ok: true, text: "" };
         if (state.division === "J3") {
@@ -2284,7 +2449,7 @@
           const ok = state.fans >= reqFans && state.levels.stadium >= reqStad;
           return {
             ok,
-            text: `J2昇格ライセンス: 観客 ${state.fans.toLocaleString()}/${reqFans.toLocaleString()}人 · スタジアム Lv.${state.levels.stadium}/Lv.${reqStad} ${ok ? "✅達成" : "⚠️未達"}`
+            text: `J2昇格条件: 観客 ${state.fans.toLocaleString()}/${reqFans.toLocaleString()}人 · スタジアム Lv.${state.levels.stadium}/Lv.${reqStad} ${ok ? "達成" : "未達"}`
           };
         }
         if (state.division === "J2") {
@@ -2293,10 +2458,10 @@
           const ok = state.fans >= reqFans && state.levels.stadium >= reqStad;
           return {
             ok,
-            text: `J1昇格ライセンス: 観客 ${state.fans.toLocaleString()}/${reqFans.toLocaleString()}人 · スタジアム Lv.${state.levels.stadium}/Lv.${reqStad} ${ok ? "✅達成" : "⚠️未達"}`
+            text: `J1昇格条件: 観客 ${state.fans.toLocaleString()}/${reqFans.toLocaleString()}人 · スタジアム Lv.${state.levels.stadium}/Lv.${reqStad} ${ok ? "達成" : "未達"}`
           };
         }
-        return { ok: true, text: "J1トップディビジョン在籍中" };
+        return { ok: true, text: "J1在籍中" };
       }
 
       function getUserOvr() {
@@ -2467,9 +2632,7 @@
         $("matchAwayOvr").textContent = `OVR ${awayOvr}`;
         $("matchScore").textContent = "0 - 0";
         $("matchClock").textContent = `第${state.week}節 前半`;
-        $("matchCommentary").textContent = fix.isDerby
-          ? `🔥 ダービー戦！vs ${fix.isUserHome ? fix.away.name : fix.home.name}`
-          : `次戦: vs ${fix.isUserHome ? fix.away.name : fix.home.name}`;
+        $("matchCommentary").textContent = `vs ${fix.isUserHome ? fix.away.name : fix.home.name}`;
 
         $("btnPlayHalf").disabled = false;
         $("btnPlayHalf").textContent = matchSim.speed === 2 ? "▶ 前半開始 (1.25秒)" : "▶ 前半開始 (2.5秒)";
@@ -2478,7 +2641,6 @@
         drawPitch();
       }
 
-      // 試合全体のゴール＆イベント生成（スーパーサブは表示せず、途中出場時の得点・アシストで実力を発揮）
       function buildFullMatchPlan(homeOvr, awayOvr, isUserHome) {
         const tacMod = state.tactic === "attacking" ? { att: 1.16, def: 0.86 }
           : state.tactic === "defensive" ? { att: 0.85, def: 1.18 }
@@ -2511,7 +2673,6 @@
         activeSubs.forEach((s) => {
           const timeFactor = (90 - s.min) / 45;
           const eff = getEffectiveOvr(s.inPl, s.slotPos);
-          // 隠し能力スーパーサブは途中出場時に攻撃力・決定力に大きく寄与
           const hiddenSuperBonus = s.inPl.isSuperSub ? 15 : 2;
           subAttackBoost += ((eff - 45) * 0.015 + hiddenSuperBonus * 0.025) * timeFactor;
         });
@@ -2537,7 +2698,7 @@
         const homeGoals = sampleGoals(hExp);
         const awayGoals = sampleGoals(aExp);
 
-        const goalRecords = []; // 個人成績集計用
+        const goalRecords = [];
         const events = [];
 
         activeSubs.forEach((s) => {
@@ -2545,7 +2706,7 @@
             min: s.min,
             side: isUserHome ? "home" : "away",
             type: "sub",
-            text: `🔄 交代: ${s.outPl.name} ➡ ${s.inPl.name}`
+            text: `交代: ${s.outPl.name} ➡ ${s.inPl.name}`
           });
         });
 
@@ -2558,7 +2719,6 @@
           let pool = starterPlayers.slice();
           subbedInOnPitch.forEach((sp) => {
             if (sp.pos !== "GK") {
-              // 隠し能力スーパーサブは途中出場後に得点・アシスト機会が高まる
               const weight = sp.isSuperSub ? 4 : 1;
               for (let w = 0; w < weight; w++) pool.push(sp);
             }
@@ -2576,15 +2736,9 @@
           if (isUserHome) {
             const { scorer, assister } = pickScorerAndAssister(min);
             goalRecords.push({ scorerId: scorer.id, assisterId: assister ? assister.id : null });
-            const subMark = min >= 46 && activeSubs.some((s) => s.min <= min && s.inPl.id === scorer.id) ? " [途中出場]" : "";
-            events.push({
-              min,
-              side: "home",
-              type: "goal",
-              text: `⚽ ${matchSim.homeName} ゴール！得点: ${scorer.name}${subMark}`
-            });
+            events.push({ min, side: "home", type: "goal", text: `⚽ ${matchSim.homeName} (${scorer.name})` });
           } else {
-            events.push({ min, side: "home", type: "goal", text: `⚽ ${matchSim.homeName} ゴール！` });
+            events.push({ min, side: "home", type: "goal", text: `⚽ ${matchSim.homeName}` });
           }
         }
 
@@ -2593,30 +2747,10 @@
           if (!isUserHome) {
             const { scorer, assister } = pickScorerAndAssister(min);
             goalRecords.push({ scorerId: scorer.id, assisterId: assister ? assister.id : null });
-            const subMark = min >= 46 && activeSubs.some((s) => s.min <= min && s.inPl.id === scorer.id) ? " [途中出場]" : "";
-            events.push({
-              min,
-              side: "away",
-              type: "goal",
-              text: `⚽ ${matchSim.awayName} ゴール！得点: ${scorer.name}${subMark}`
-            });
+            events.push({ min, side: "away", type: "goal", text: `⚽ ${matchSim.awayName} (${scorer.name})` });
           } else {
-            events.push({ min, side: "away", type: "goal", text: `⚽ ${matchSim.awayName} ゴール！` });
+            events.push({ min, side: "away", type: "goal", text: `⚽ ${matchSim.awayName}` });
           }
-        }
-
-        const flavors = [
-          "中盤で激しいボール奪取から縦パスが通る！",
-          "サイドからのクロスに飛び込むもDFがクリア！",
-          "GKの好セーブでゴールを許さない！"
-        ];
-        for (let i = 0; i < 3; i++) {
-          events.push({
-            min: Math.floor(8 + i * 26 + Math.random() * 8),
-            side: Math.random() < 0.5 ? "home" : "away",
-            type: "chance",
-            text: flavors[i]
-          });
         }
 
         events.sort((a, b) => a.min - b.min);
@@ -2655,7 +2789,7 @@
         matchSim.goalFlashTimer = 0;
 
         $("btnPlayHalf").disabled = true;
-        $("matchCommentary").textContent = halfNum === 1 ? "前半キックオフ！" : "後半キックオフ！";
+        $("matchCommentary").textContent = halfNum === 1 ? "前半進行中" : "後半進行中";
         matchSim.rafId = requestAnimationFrame((now) => stepHalfLoop(now, halfNum));
       }
 
@@ -2808,7 +2942,6 @@
         const notices = [];
         const formSlots = FORMATIONS[state.formation].slots;
 
-        // 相手クラブもシーズン進行に伴い成長する
         ["J1", "J2", "J3"].forEach((dName) => {
           state.divisions[dName].clubs.forEach((c) => {
             if (!c.isUser && Math.random() < 0.28) {
@@ -2818,7 +2951,6 @@
           });
         });
 
-        // 個人成績集計（出場数・先発・途中・得点・アシスト）
         const subInIds = new Set((matchSim.activeSubs || []).map((s) => s.inPl.id));
         state.starters.forEach((id) => {
           const pl = state.squad.find((p) => p.id === id);
@@ -2846,7 +2978,6 @@
           }
         });
 
-        // コンバート適性成長
         state.starters.forEach((id, slotIdx) => {
           const pl = state.squad.find((p) => p.id === id);
           if (!pl) return;
@@ -2856,15 +2987,14 @@
             const gain = Math.floor(8 + Math.random() * 6);
             pl.posFit[assignedPos] = Math.min(112, beforeFit + gain);
             if (beforeFit < 100 && pl.posFit[assignedPos] >= 100) {
-              notices.push(`✨${pl.name}が${assignedPos}適性100%でコンバート完了！`);
+              notices.push(`${pl.name} ${assignedPos}適性100%`);
             } else if (beforeFit < 108 && pl.posFit[assignedPos] >= 108) {
               pl.ovr = Math.min(99, pl.ovr + 2);
-              notices.push(`🔥${pl.name}が${assignedPos}コンバート覚醒（能力UP）！`);
+              notices.push(`${pl.name} ${assignedPos}覚醒`);
             }
           }
         });
 
-        // ケガ治療・復帰時の下剋上ポジション奪取
         const recovered = [];
         state.squad.forEach((pl) => {
           if (pl.injuryWeeks > 0) {
@@ -2890,7 +3020,6 @@
                 if (state.bench.length >= 7) state.reserves.unshift(state.bench.pop());
                 state.bench.unshift(recPl.id);
               }
-              notices.push(`⚡${recPl.name}復帰も代役${subPl.name}が上回り定位置奪取！`);
             } else {
               const rIdx = state.reserves.indexOf(recPl.id);
               if (rIdx >= 0) state.reserves.splice(rIdx, 1);
@@ -2899,12 +3028,10 @@
               state.starters[slotIdx] = recPl.id;
               if (state.bench.length >= 7) state.reserves.unshift(state.bench.pop());
               state.bench.unshift(subPl.id);
-              notices.push(`🏥${recPl.name}が先発復帰！`);
             }
           }
         });
 
-        // 低確率でケガ発生 → ベンチから代役昇格
         if (Math.random() < 0.08) {
           const validStarters = state.starters
             .map((id, idx) => ({ id, idx, pl: state.squad.find((p) => p.id === id) }))
@@ -2923,12 +3050,11 @@
               state.starters[victim.idx] = rep.id;
               const bPos = state.bench.indexOf(rep.id);
               if (bPos >= 0) state.bench[bPos] = victim.pl.id;
-              notices.push(`🚑${victim.pl.name}負傷➡${rep.name}が先発昇格！`);
+              notices.push(`${victim.pl.name}負傷➡${rep.name}`);
             }
           }
         }
 
-        // 出場選手の成長
         state.starters.forEach((id) => {
           const pl = state.squad.find((p) => p.id === id);
           if (pl && Math.random() < (pl.subbedInForId ? 0.38 : 0.14)) {
@@ -2936,12 +3062,11 @@
           }
         });
 
-        // 連敗時のサポーター減少（育成が滞り連敗すると観客・獲得PTが減少）
         if (userResult === "L") {
           state.losingStreak = (state.losingStreak || 0) + 1;
           const drop = Math.min(260, Math.round(70 + state.losingStreak * 55));
           state.fans = Math.max(400, state.fans - drop);
-          notices.push(`📉連敗(${state.losingStreak})で観客-${drop}人`);
+          notices.push(`観客-${drop}人`);
         } else {
           state.losingStreak = 0;
         }
@@ -2984,6 +3109,7 @@
 
         const notices = processPostMatchSquadAndRivals(userResult);
 
+        const st = ensureStadiumState();
         const sp = state.sponsor || { winPts: 115, lossPts: 35, fanMult: 1.0 };
         const prMult = 1 + (state.levels.pr - 1) * 0.16;
         const streakPenalty = userResult === "L" ? Math.max(0.45, 1 - state.losingStreak * 0.12) : 1.0;
@@ -2991,7 +3117,8 @@
 
         let basePts = sp.lossPts;
         let fanDelta = 0;
-        const stadMult = (1 + (state.levels.stadium - 1) * 0.22) * sp.fanMult;
+        const dedicatedMult = (st && st.isFootballSpecific) ? 1.25 : 1.0;
+        const stadMult = (1 + (state.levels.stadium - 1) * 0.22) * sp.fanMult * dedicatedMult;
 
         if (userResult === "W") {
           basePts = sp.winPts + derbyBonus;
@@ -3017,11 +3144,10 @@
         });
         if (state.recentMatches.length > 20) state.recentMatches.pop();
 
-        const resText = userResult === "W" ? "勝利！" : userResult === "D" ? "引き分け" : "敗戦…";
-        let msg = `終了 [${resText}] +${earnedPts} PT`;
-        if (derbyBonus > 0) msg += ` (ダービーボーナス+${derbyBonus}PT)`;
+        const resText = userResult === "W" ? "勝利" : userResult === "D" ? "引分" : "敗戦";
+        let msg = `${resText} +${earnedPts} PT`;
         if (fanDelta > 0) msg += ` / 観客+${fanDelta.toLocaleString()}人`;
-        if (notices.length > 0) msg += ` ｜ ${notices.join(" / ")}`;
+        if (notices.length > 0) msg += ` / ${notices.join(" / ")}`;
         $("matchCommentary").textContent = msg;
 
         if (state.week >= 38) {
@@ -3056,7 +3182,7 @@
             const leaving = sorted[0];
             if (leaving) {
               state.squad = state.squad.filter((p) => p.id !== leaving.id);
-              logs.push(`📤 【退団/移籍】${leaving.pos} ${leaving.name}`);
+              logs.push(`退団: ${leaving.pos} ${leaving.name}`);
             }
           }
         }
@@ -3069,7 +3195,7 @@
           const ovr = Math.min(92, Math.max(45, Math.round(divBase + (Math.random() * 18 - 6))));
           const newbie = createPlayer(pos, false, ovr, 0, existingNames);
           state.squad.push(newbie);
-          logs.push(`📥 【新入団】${newbie.pos} ${newbie.name}（5試合出場で能力判明）`);
+          logs.push(`入団: ${newbie.pos} ${newbie.name}`);
         }
 
         autoArrangeLineup(false);
@@ -3097,18 +3223,17 @@
         const offBox = $("evOffseasonBox");
         offBox.style.display = "none";
 
-        // J1優勝達成
         if (div === "J1" && rank === 1) {
           const prevBest = loadRecord();
           if (!prevBest || state.year < prevBest.years) {
             saveRecord({ years: state.year, clubName: state.clubName });
           }
-          savePastClubSnapshot(`J1完全優勝（${state.year}年目）`);
+          savePastClubSnapshot(`J1優勝（${state.year}年目）`);
           $("evIcon").textContent = "👑";
-          $("evTitle").textContent = "祝・J1リーグ完全優勝！";
-          $("evDesc").textContent = `${state.clubName}が【${state.year}年目】でJ1制覇を達成！過去リザルトに保存されました。`;
-          $("evStats").textContent = `${userClub.w}勝 ${userClub.d}分 ${userClub.l}敗（勝点 ${userClub.pts}）`;
-          evBtn.textContent = "新しいクラブを設立する";
+          $("evTitle").textContent = "J1優勝達成";
+          $("evDesc").textContent = `${state.year}年目でJ1制覇`;
+          $("evStats").textContent = `${userClub.w}勝 ${userClub.d}分 ${userClub.l}敗 / 勝点 ${userClub.pts}`;
+          evBtn.textContent = "新クラブ設立";
           evBtn.onclick = () => {
             evOverlay.classList.remove("show");
             clearSavedGame();
@@ -3119,14 +3244,13 @@
           return;
         }
 
-        // J3最下位でJFL降格 → ゲームオーバー
         if (rank === 20 && div === "J3") {
-          savePastClubSnapshot(`J3最下位・JFL降格（${state.year}年目）`);
+          savePastClubSnapshot(`JFL降格（${state.year}年目）`);
           $("evIcon").textContent = "💔";
-          $("evTitle").textContent = "J3最下位・JFL降格（ゲームオーバー）";
-          $("evDesc").textContent = `J3リーグ20位となったためJFLへ降格し、クラブ活動終了となります。`;
-          $("evStats").textContent = `${state.year}年目 J3 20位（勝点 ${userClub.pts}）`;
-          evBtn.textContent = "初めからやり直す";
+          $("evTitle").textContent = "JFL降格（ゲームオーバー）";
+          $("evDesc").textContent = `J3 20位のため降格`;
+          $("evStats").textContent = `${state.year}年目 J3 20位 / 勝点 ${userClub.pts}`;
+          evBtn.textContent = "最初から";
           evBtn.onclick = () => {
             evOverlay.classList.remove("show");
             clearSavedGame();
@@ -3139,21 +3263,28 @@
 
         const offseasonLogs = processOffseasonSquadChanges();
 
-        // スポンサー撤退判定（降格または長年昇格できない場合）
+        // ネーミングライツ収入（シーズン切り替わり時に獲得）
+        const nrBonus = getNamingRightsAnnualBonus();
+        if (nrBonus > 0) {
+          state.points += nrBonus;
+          const st = ensureStadiumState();
+          offseasonLogs.unshift(`ネーミングライツ収入 (${st.namingRights.brand}${st.namingRights.isMajor ? "・大手" : ""}): +${nrBonus} PT`);
+        }
+
         let nextDiv = div;
         let outcomeText = `${div} ${rank}位 残留`;
 
         if (rank === 20) {
           nextDiv = div === "J1" ? "J2" : "J3";
-          outcomeText = `${div}最下位・${nextDiv}降格`;
+          outcomeText = `${nextDiv}降格`;
           state.yearsInDivision = 1;
         } else if ((div === "J3" || div === "J2") && rank <= 2) {
           if (license.ok) {
             nextDiv = div === "J3" ? "J2" : "J1";
-            outcomeText = `${nextDiv}昇格決定`;
+            outcomeText = `${nextDiv}昇格`;
             state.yearsInDivision = 1;
           } else {
-            outcomeText = `昇格圏もライセンス未達のため${div}残留`;
+            outcomeText = `条件未達のため${div}残留`;
             state.yearsInDivision++;
           }
         } else {
@@ -3166,20 +3297,20 @@
           const remaining = state.availableSponsors.filter((s) => s.name !== withdrawnName);
           const fallback = remaining[0] || buildSponsorsForCity(state)[2];
           state.sponsor = { ...fallback, tenureYears: 1 };
-          offseasonLogs.unshift(`⚠️【スポンサー撤退】${withdrawnName}が撤退し、${state.sponsor.name}と新規契約しました（「強化・協賛」タブから変更可能）。`);
+          offseasonLogs.unshift(`スポンサー撤退: ${withdrawnName} ➡ ${state.sponsor.name}`);
         } else if (sp) {
           sp.tenureYears = (sp.tenureYears || 1) + 1;
         }
 
-        offBox.innerHTML = `<strong style="color:var(--sky);">🔄 オフシーズン動向</strong>` +
+        offBox.innerHTML = `<strong style="color:var(--sky);">オフシーズン</strong>` +
           offseasonLogs.map((l) => `<div>${l}</div>`).join("");
         offBox.style.display = "block";
 
         $("evIcon").textContent = nextDiv !== div ? "🎉" : "📅";
-        $("evTitle").textContent = `${state.year}年目 シーズン終了`;
+        $("evTitle").textContent = `${state.year}年目 終了`;
         $("evDesc").textContent = outcomeText;
-        $("evStats").textContent = `成績: ${userClub.w}勝 ${userClub.d}分 ${userClub.l}敗（勝点 ${userClub.pts}）`;
-        evBtn.textContent = `${nextDiv}で${state.year + 1}年目 開幕`;
+        $("evStats").textContent = `${userClub.w}勝 ${userClub.d}分 ${userClub.l}敗 / 勝点 ${userClub.pts}`;
+        evBtn.textContent = `${nextDiv} ${state.year + 1}年目へ`;
         evBtn.onclick = () => {
           evOverlay.classList.remove("show");
           advanceToNextSeason(nextDiv);
@@ -3284,16 +3415,16 @@
         if (!state || matchSim.running) return;
         const cost = isForeign ? 380 : 220;
         if (state.points < cost) {
-          alert(`強化PTが不足しています（必要: ${cost} PT）`);
+          alert(`PT不足（必要: ${cost} PT）`);
           return;
         }
         if (state.squad.length >= MAX_SQUAD) {
-          alert(`在籍枠が上限（${MAX_SQUAD}名）に達しています！先に選手を退団させてください。`);
+          alert(`在籍上限（${MAX_SQUAD}名）`);
           return;
         }
         const foreignCount = state.squad.filter((p) => p.isForeign).length;
         if (isForeign && foreignCount >= MAX_FOREIGN) {
-          alert(`外国籍選手枠が上限（${MAX_FOREIGN}名）に達しています！`);
+          alert(`外国籍上限（${MAX_FOREIGN}名）`);
           return;
         }
 
@@ -3321,13 +3452,12 @@
         state.reserves.unshift(newPlayer.id);
         saveGame();
         renderAll();
-        alert(`🎉 【${newPlayer.pos} ${newPlayer.name} (${newPlayer.age}歳)】が入団しました！\n公式戦を5試合戦うと真の能力値・ランクが判明します。`);
       }
 
       function releasePlayer(playerId) {
         if (!state || matchSim.running) return;
         if (state.squad.length <= MIN_SQUAD) {
-          alert(`最低${MIN_SQUAD}名の在籍が必要です。`);
+          alert(`最低${MIN_SQUAD}名必要です`);
           return;
         }
         const idx = state.squad.findIndex((p) => p.id === playerId);
@@ -3356,6 +3486,7 @@
 
       function renderAll() {
         if (!state) return;
+        const st = ensureStadiumState();
         const rank = getUserRank();
         const ovr = getUserOvr();
         const lic = getPromotionLicenseInfo();
@@ -3372,15 +3503,15 @@
         $("hdrFans").textContent = `${state.fans.toLocaleString()}人`;
         $("hdrPts").textContent = `${state.points.toLocaleString()} PT`;
 
-        $("stadiumTitle").textContent = `${state.stadiumName} (Lv.${state.levels.stadium})`;
+        $("stadiumTitle").textContent = `${st.displayName} (Lv.${state.levels.stadium})`;
         $("sponsorShortLabel").textContent = `協賛: ${state.sponsor ? state.sponsor.name : "-"}`;
         $("licenseStatusBar").textContent = lic.text;
-        $("standingsTitle").textContent = `${state.division} 順位表 (全20クラブ)`;
+        $("standingsTitle").textContent = `${state.division} 順位表`;
         $("ruleHint").textContent = state.division === "J1"
-          ? "1位:J1優勝 / 20位:J2降格"
+          ? "1位:優勝 / 20位:降格"
           : state.division === "J2"
-          ? "1-2位:J1昇格 / 20位:J3降格"
-          : "1-2位:J2昇格 / 20位:JFL降格";
+          ? "1-2位:昇格 / 20位:降格"
+          : "1-2位:昇格 / 20位:JFL";
 
         renderStandings();
         renderTacticsAndLineup();
@@ -3419,29 +3550,28 @@
         });
       }
 
-      // スーパーサブ特性は表示しない（誰に付与されているか隠す）
       function formatPlayerBadges(pl, assignedPos = null) {
         const isRevealed = pl.gamesPlayed >= 5;
         const effOvr = assignedPos ? getEffectiveOvr(pl, assignedPos) : pl.ovr;
         const rk = isRevealed ? getRankFromOvr(effOvr) : "UNK";
 
         let html = isRevealed
-          ? `<span class="rank-badge rk-${rk}">ランク${rk} · OVR ${effOvr}</span>`
-          : `<span class="rank-badge rk-UNK">？？？ (あと${5 - pl.gamesPlayed}試合で判明)</span>`;
+          ? `<span class="rank-badge rk-${rk}">${rk} · OVR ${effOvr}</span>`
+          : `<span class="rank-badge rk-UNK">？？？ (残${5 - pl.gamesPlayed}戦)</span>`;
 
         if (isRevealed && assignedPos && assignedPos !== pl.pos) {
           const fit = (pl.posFit && pl.posFit[assignedPos]) || 55;
           html += fit >= 100
-            ? ` <span class="fit-ok">[適性${fit}%]</span>`
-            : ` <span class="fit-warn">[${assignedPos}適性${fit}%]</span>`;
+            ? ` <span class="fit-ok">[${fit}%]</span>`
+            : ` <span class="fit-warn">[${assignedPos} ${fit}%]</span>`;
         }
-        if (pl.injuryWeeks > 0) html += ` <span class="inj-tag">🚑負傷(残${pl.injuryWeeks}節)</span>`;
+        if (pl.injuryWeeks > 0) html += ` <span class="inj-tag">負傷${pl.injuryWeeks}節</span>`;
         if (pl.isForeign) html += ` <span class="foreign-tag">外国籍</span>`;
         return html;
       }
 
       function renderTacticsAndLineup() {
-        $("lineupModeBadge").textContent = state.manualLineup ? "🔒 手動編成優先中" : "🤖 方針自動編成";
+        $("lineupModeBadge").textContent = state.manualLineup ? "手動" : "自動";
         $("btnCancelSwap").style.display = selectedSwapPlayerId ? "inline-block" : "none";
 
         document.querySelectorAll("#formationGroup .choice-btn").forEach((btn) => {
@@ -3459,7 +3589,7 @@
           const row = document.createElement("div");
           row.className = "sub-plan-row";
           const minOpts = [50, 55, 60, 65, 70, 75, 80, 85].map((m) =>
-            `<option value="${m}" ${Number(plan.min) === m ? "selected" : ""}>後半${m - 45}分(${m}')</option>`
+            `<option value="${m}" ${Number(plan.min) === m ? "selected" : ""}>${m}'</option>`
           ).join("");
           const outOpts = state.starters.map((id, idx) => {
             const p = state.squad.find((pl) => pl.id === id);
@@ -3497,20 +3627,20 @@
           `;
         };
 
-        let html = `<div style="font-size:10.5px; font-weight:800; color:#34d399; margin-bottom:4px;">🟢 スタメン（11名）</div>`;
+        let html = `<div style="font-size:10.5px; font-weight:800; color:#34d399; margin-bottom:4px;">スタメン (11)</div>`;
         state.starters.forEach((id, idx) => {
           const pl = state.squad.find((p) => p.id === id);
           const sp = formSlots[idx];
           html += buildCard(pl, sp, `pos-${sp}`, sp);
         });
 
-        html += `<div style="font-size:10.5px; font-weight:800; color:#c084fc; margin:8px 0 4px;">🟣 ベンチ入り（${state.bench.length} / 7名）</div>`;
+        html += `<div style="font-size:10.5px; font-weight:800; color:#c084fc; margin:8px 0 4px;">ベンチ (${state.bench.length}/7)</div>`;
         state.bench.forEach((id, idx) => {
           html += buildCard(state.squad.find((p) => p.id === id), `SUB${idx + 1}`, "pos-SUB", null);
         });
 
         if (state.reserves.length > 0) {
-          html += `<div style="font-size:10.5px; font-weight:800; color:var(--text-sub); margin:8px 0 4px;">⚪ ベンチ外（${state.reserves.length}名）</div>`;
+          html += `<div style="font-size:10.5px; font-weight:800; color:var(--text-sub); margin:8px 0 4px;">ベンチ外 (${state.reserves.length})</div>`;
           state.reserves.forEach((id) => {
             html += buildCard(state.squad.find((p) => p.id === id), "OUT", "pos-OUT", null);
           });
@@ -3526,7 +3656,7 @@
         $("squadPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
         $("rosterCapText").textContent = `${squad.length} / ${MAX_SQUAD}名`;
         $("foreignCapText").textContent = `${foreignCount} / ${MAX_FOREIGN}名`;
-        $("injuredCountLabel").textContent = `負傷者: ${injuredCount}名`;
+        $("injuredCountLabel").textContent = `負傷: ${injuredCount}名`;
         $("rosterCapPill").classList.toggle("full", squad.length >= MAX_SQUAD);
         $("foreignCapPill").classList.toggle("full", foreignCount >= MAX_FOREIGN);
         $("squadDot").classList.toggle("show", squad.length < MAX_SQUAD && state.points >= 220);
@@ -3551,11 +3681,11 @@
                 </div>
                 <div style="margin-top:3px; padding-left:30px;">${formatPlayerBadges(pl, null)}</div>
                 <div class="stat-mini-grid">
-                  <span>出場<strong>${st.apps}</strong></span>
-                  <span>先発<strong>${st.starts}</strong></span>
-                  <span>途中<strong>${st.subApps}</strong></span>
-                  <span>得点<strong>${st.goals}</strong></span>
-                  <span>アシスト<strong>${st.assists}</strong></span>
+                  <span>出<strong>${st.apps}</strong></span>
+                  <span>先<strong>${st.starts}</strong></span>
+                  <span>途<strong>${st.subApps}</strong></span>
+                  <span>G<strong>${st.goals}</strong></span>
+                  <span>A<strong>${st.assists}</strong></span>
                 </div>
               </div>
               <button class="release-btn" ${canRelease ? "" : "disabled"} data-rel="${pl.id}">退団</button>
@@ -3565,7 +3695,56 @@
       }
 
       function renderUpgradesAndSponsor() {
+        const st = ensureStadiumState();
+        const stadLv = state.levels.stadium;
         $("upgPtsDisplay").textContent = `所持: ${state.points.toLocaleString()} PT`;
+        $("stadiumLvBadge").textContent = `施設 Lv.${stadLv}`;
+
+        // スタジアム・ネーミングライツ表示
+        const nr = st.namingRights;
+        const annualBonus = getNamingRightsAnnualBonus();
+        $("stadiumStatusBox").innerHTML = `
+          <div style="font-size:12.5px; font-weight:900; margin-bottom:4px;">${st.displayName}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
+            <span class="stadium-badge">${st.isFootballSpecific ? "球技専用（観客増加）" : "陸上競技場"}</span>
+            ${nr ? `<span class="stadium-badge nr-active">命名権: ${nr.brand}${nr.isMajor ? " [大手]" : ""} (+${annualBonus}PT/年)</span>` : ""}
+          </div>
+          <div style="font-size:10px; color:var(--text-sub);">
+            ${!st.isFootballSpecific ? "Lv.3で球技専用建設解放 · " : ""}${!nr ? "Lv.5でネーミングライツ解放" : "シーズン終了時に命名権収入を獲得"}
+          </div>
+        `;
+
+        let stadBtns = "";
+        if (!st.isFootballSpecific) {
+          const canBuild = stadLv >= 3 && state.points >= 350;
+          stadBtns += `
+            <div class="log-row" style="margin-bottom:5px;">
+              <div>
+                <div style="font-weight:800;">球技専用スタジアム建設</div>
+                <div style="font-size:10px; color:var(--text-sub);">必要: 施設Lv.3以上 / 観客増加</div>
+              </div>
+              <button class="upg-btn" style="min-width:78px;" ${canBuild ? "" : "disabled"} id="btnBuildFootballStad">
+                ${stadLv < 3 ? "Lv.3解放" : "350 PT"}
+              </button>
+            </div>
+          `;
+        }
+
+        const nrCost = nr ? 150 : 200;
+        const canNr = stadLv >= 5 && state.points >= nrCost;
+        stadBtns += `
+          <div class="log-row">
+            <div>
+              <div style="font-weight:800;">${nr ? "ネーミングライツ再抽選" : "ネーミングライツ契約"}</div>
+              <div style="font-size:10px; color:var(--text-sub);">必要: 施設Lv.5以上 / 年間PT収入（大手企業で増額）</div>
+            </div>
+            <button class="upg-btn" style="min-width:78px;" ${canNr ? "" : "disabled"} id="btnContractNR">
+              ${stadLv < 5 ? "Lv.5解放" : `${nrCost} PT`}
+            </button>
+          </div>
+        `;
+        $("stadiumActionArea").innerHTML = stadBtns;
+
         const sp = state.sponsor;
         $("sponsorTenureLabel").textContent = `継続 ${sp ? sp.tenureYears || 1 : 1}年目`;
 
@@ -3586,7 +3765,7 @@
             <div class="log-row">
               <div>
                 <div style="font-weight:800;">${c.name} <span style="color:var(--gold); font-size:10px;">[${c.tier}]</span></div>
-                <div style="font-size:10px; color:var(--text-sub);">勝${c.winPts}PT / 敗${c.lossPts}PT / 観客倍率x${c.fanMult}</div>
+                <div style="font-size:10px; color:var(--text-sub);">勝${c.winPts} / 敗${c.lossPts} / 観客x${c.fanMult}</div>
               </div>
               <button class="upg-btn" style="min-width:74px;" ${isCur || state.points < 120 ? "disabled" : ""} data-switch-sp="${c.id}">
                 ${isCur ? "契約中" : "120 PT"}
@@ -3619,17 +3798,17 @@
       function renderHistory() {
         const rec = loadRecord();
         if (rec) {
-          $("bestRecordText").textContent = `最短 ${rec.years}年目 でJ1優勝！`;
-          $("bestRecordClub").textContent = `達成クラブ：${rec.clubName}`;
+          $("bestRecordText").textContent = `${rec.years}年目優勝`;
+          $("bestRecordClub").textContent = rec.clubName;
         } else {
           $("bestRecordText").textContent = "未達成";
-          $("bestRecordClub").textContent = "J3新規加盟から最短年数でのJ1制覇を目指そう";
+          $("bestRecordClub").textContent = "-";
         }
 
         const past = loadPastClubs();
         const pList = $("pastClubsList");
         if (past.length === 0) {
-          pList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">終了したクラブのリザルトはまだありません</div>`;
+          pList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
           $("archiveDetailBox").style.display = "none";
         } else {
           pList.innerHTML = past.map((item, idx) => `
@@ -3645,19 +3824,19 @@
 
         const sList = $("seasonHistoryList");
         if (state.seasonHistory.length === 0) {
-          sList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">まだ完了したシーズンはありません</div>`;
+          sList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
         } else {
           sList.innerHTML = state.seasonHistory.map((h) => `
             <div class="log-row">
               <div><strong>${h.year}年目</strong> <span class="div-badge div-${h.division}">${h.division}</span></div>
-              <div><strong>${h.rank}位</strong>（${h.w}勝${h.d}分${h.l}敗 / 勝点${h.pts}）</div>
+              <div><strong>${h.rank}位</strong>（${h.w}勝${h.d}分${h.l}敗 / ${h.pts}P）</div>
             </div>
           `).join("");
         }
 
         const mList = $("recentMatchList");
         if (state.recentMatches.length === 0) {
-          mList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">試合を行うと履歴が表示されます</div>`;
+          mList.innerHTML = `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:8px;">データなし</div>`;
         } else {
           mList.innerHTML = state.recentMatches.map((m) => `
             <div class="log-row">
@@ -3674,7 +3853,7 @@
         if (saved && saved.clubName && saved.squad && saved.starters) {
           resumeBox.style.display = "block";
           $("resumeClubInfo").textContent = `${saved.clubName}（${saved.division} / ${saved.year}年目 第${saved.week}節）`;
-          $("resumeSubInfo").textContent = `観客 ${saved.fans.toLocaleString()}人 / 所持 ${saved.points.toLocaleString()} PT`;
+          $("resumeSubInfo").textContent = `観客 ${saved.fans.toLocaleString()}人 / ${saved.points.toLocaleString()} PT`;
         } else {
           resumeBox.style.display = "none";
         }
@@ -3693,10 +3872,9 @@
           });
         });
 
-        // トップ画面：保存データ消去ボタン
         $("btnDeleteSave").addEventListener("click", () => {
           if (matchSim.running) return;
-          if (!confirm("保存中のセーブデータを消去してクラブ設立画面に戻りますか？")) return;
+          if (!confirm("セーブデータを消去しますか？")) return;
           clearSavedGame();
           state = null;
           openSetupModal();
@@ -3713,6 +3891,15 @@
         $("btnModeCityOnly").addEventListener("click", () => {
           draftNameMode = "cityOnly";
           refreshAffixOptions();
+          renderDraftPreview();
+        });
+
+        $("btnOrderCityFirst").addEventListener("click", () => {
+          draftNameOrder = "cityFirst";
+          renderDraftPreview();
+        });
+        $("btnOrderTeamFirst").addEventListener("click", () => {
+          draftNameOrder = "teamFirst";
           renderDraftPreview();
         });
 
@@ -3734,6 +3921,7 @@
           const saved = loadSavedGame();
           if (saved && saved.squad && saved.starters) {
             state = saved;
+            ensureStadiumState();
             $("setupOverlay").classList.remove("show");
             prepareNextMatchUI();
             renderAll();
@@ -3745,7 +3933,6 @@
           openSetupModal();
         });
 
-        // 前半開始ボタン（試合結果のみ見るボタンは排除）
         $("btnPlayHalf").addEventListener("click", () => {
           if (matchSim.running) return;
           if (matchSim.phase === "HALFTIME") {
@@ -3765,7 +3952,6 @@
           }
         });
 
-        // ハーフタイム操作
         $("htTacticGroup").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-ht-tac]");
           if (!btn || !state) return;
@@ -3794,7 +3980,6 @@
                 inPl,
                 slotPos: FORMATIONS[state.formation].slots[outIdx]
               });
-              alert(`🔄 ${outPl.name} ➡ ${inPl.name} の後半途中交代を設定しました！`);
             }
             saveGame();
             openHalftimeModal();
@@ -3807,7 +3992,6 @@
           startHalf(2);
         });
 
-        // 采配・ラインナップ操作
         $("formationGroup").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-form]");
           if (!btn || !state || matchSim.running) return;
@@ -3857,7 +4041,6 @@
           renderTacticsAndLineup();
         });
 
-        // 選手スカウト・退団
         $("btnScoutDomestic").addEventListener("click", () => recruitScoutPlayer(false));
         $("btnScoutForeign").addEventListener("click", () => recruitScoutPlayer(true));
         $("rosterList").addEventListener("click", (e) => {
@@ -3865,7 +4048,11 @@
           if (btn) releasePlayer(btn.dataset.rel);
         });
 
-        // スポンサー変更＆施設強化
+        $("stadiumActionArea").addEventListener("click", (e) => {
+          if (e.target.id === "btnBuildFootballStad") buildFootballSpecificStadium();
+          if (e.target.id === "btnContractNR") contractNamingRights();
+        });
+
         $("sponsorSelectList").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-switch-sp]");
           if (!btn || !state || state.points < 120) return;
@@ -3896,7 +4083,6 @@
           }
         });
 
-        // 過去クラブ詳細表示
         $("pastClubsList").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-view-past]");
           if (!btn) return;
@@ -3906,8 +4092,8 @@
           const box = $("archiveDetailBox");
           box.style.display = "block";
           box.innerHTML = `
-            <div style="font-weight:800; color:var(--gold); margin-bottom:4px;">${item.clubName}（${item.outcome} / 観客 ${item.fans.toLocaleString()}人）</div>
-            ${item.roster.map((r) => `<div>[${r.pos}] ${r.name} (OVR${r.ovr}/ランク${r.rank}) — 出${r.apps} 先${r.starts} 途${r.subApps} G${r.goals} A${r.assists}</div>`).join("")}
+            <div style="font-weight:800; color:var(--gold); margin-bottom:4px;">${item.clubName}（${item.outcome} / ${item.fans.toLocaleString()}人）</div>
+            ${item.roster.map((r) => `<div>[${r.pos}] ${r.name} (OVR${r.ovr}/${r.rank}) — 出${r.apps} 先${r.starts} 途${r.subApps} G${r.goals} A${r.assists}</div>`).join("")}
           `;
         });
       }
