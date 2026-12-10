@@ -126,7 +126,7 @@
       letter-spacing: 0.04em;
     }
     .div-J3 { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .div-J2 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 128, 0.4); }
+    .div-J2 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
     .div-J1 { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
 
     .header-actions {
@@ -691,8 +691,15 @@
       word-break: break-word;
     }
 
-    .preview-specialty {
+    .preview-origin {
       font-size: 11px;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .preview-specialty {
+      font-size: 10px;
       color: var(--gold);
     }
 
@@ -921,7 +928,7 @@
     <div class="overlay show" id="setupOverlay">
       <div class="modal-box">
         <div class="modal-title">J-ROAD クラブ設立</div>
-        <div class="modal-sub">全国47都道府県（実在Jクラブ本拠地を除く）から特産クラブを創設！</div>
+        <div class="modal-sub">全国47都道府県（実在Jクラブ本拠地を除く）の特産・象徴を冠したクラブを創設！</div>
 
         <div class="resume-card" id="resumeBox" style="display:none;">
           <div style="font-size:11px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">💾 保存中のセーブデータがあります</div>
@@ -936,15 +943,16 @@
         </select>
 
         <div class="preview-club-box">
-          <div class="preview-pref" id="prevPref">北海道 小樽市</div>
-          <div class="preview-name" id="prevClubName">小樽シーハーツ FC</div>
-          <div class="preview-specialty" id="prevSpecialty">特産・特徴：ガラス工芸・運河・小樽寿司</div>
+          <div class="preview-pref" id="prevPref">兵庫県 姫路市</div>
+          <div class="preview-name" id="prevClubName">姫路カステッロ FC</div>
+          <div class="preview-origin" id="prevOrigin">由来：カステッロ（イタリア語で「城」＝世界遺産・姫路城）</div>
+          <div class="preview-specialty" id="prevSpecialty">地域の特産・象徴：姫路城・白鷺城・姫路おでん</div>
         </div>
 
-        <label class="field-label">都市とクラブ名の語順</label>
+        <label class="field-label">都市とクラブ愛称の語順</label>
         <div class="grid-2">
-          <button class="choice-btn selected" id="btnOrderCityFirst">［都市 ＋ クラブ名］</button>
-          <button class="choice-btn" id="btnOrderTeamFirst">［クラブ名 ＋ 都市］</button>
+          <button class="choice-btn selected" id="btnOrderCityFirst">［都市 ＋ 愛称］</button>
+          <button class="choice-btn" id="btnOrderTeamFirst">［愛称 ＋ 都市］</button>
         </div>
 
         <label class="field-label" for="affixSelect">クラブ種別（FC / SC / ユナイテッド等）</label>
@@ -966,7 +974,7 @@
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn btn-sub" id="btnRerollClub">🎲 都市・名称を再抽選</button>
+          <button class="btn btn-sub" id="btnRerollClub">🎲 都市・愛称を再抽選</button>
           <button class="btn btn-gold" id="btnStartNewGame">🚀 このクラブで開幕</button>
         </div>
       </div>
@@ -988,85 +996,381 @@
     (function() {
       "use strict";
 
-      const SAVE_KEY = "j_road_sim_save_v2";
+      const SAVE_KEY = "j_road_sim_save_v3";
       const RECORD_KEY = "j_road_sim_record_v1";
 
-      // 全国47都道府県を網羅し、実在J1/J2/J3クラブのホームタウンを除外した75都市とサッカークラブらしい名称候補
+      // 全国47都道府県（実在J1/J2/J3ホームタウン除外）の特産・象徴を欧州風サッカークラブ愛称に昇華した75都市データ
       const CITIES_47 = [
-        { pref: "北海道", city: "小樽", cores: ["シーハーツ", "ハーバーズ", "クリスタルズ"], feat: "ガラス工芸・運河・小樽寿司" },
-        { pref: "北海道", city: "帯広", cores: ["フロンティア", "メドウズ", "トカチノヴァ"], feat: "ばんえい競馬・豚丼・十勝スイーツ" },
-        { pref: "北海道", city: "釧路", cores: ["ウェットランズ", "ノースウイング", "ミストブレイズ"], feat: "釧路湿原・丹頂鶴・炉端焼き" },
-        { pref: "青森県", city: "弘前", cores: ["ルージュ", "ヒルズ", "クロニクル"], feat: "弘前りんご・弘前城・ねぷた" },
-        { pref: "岩手県", city: "花巻", cores: ["スターライト", "ヴァレーズ", "フォレスト"], feat: "宮沢賢治の童話郷・わんこそば" },
-        { pref: "宮城県", city: "気仙沼", cores: ["マリナーズ", "ベイストライカーズ", "タイド"], feat: "フカヒレ・カツオ漁・三陸の海" },
-        { pref: "秋田県", city: "横手", cores: ["スノーピークス", "ウィンターズ", "アイスブレイカーズ"], feat: "かまくら祭り・横手やきそば" },
-        { pref: "山形県", city: "米沢", cores: ["クリムゾン", "ヴァルキリーズ", "ハイランダーズ"], feat: "米沢牛・上杉城下町" },
-        { pref: "福島県", city: "会津若松", cores: ["ホワイトタイガーズ", "レガシー", "サムライズ"], feat: "鶴ヶ城・赤べこ・喜多方圏" },
-        { pref: "茨城県", city: "大洗", cores: ["オーシャンズ", "ウェーブス", "マリンズ"], feat: "あんこう鍋・マリンタワー" },
-        { pref: "栃木県", city: "日光", cores: ["ゴールデンフォールズ", "サンクチュアリ", "マジェスティ"], feat: "東照宮・華厳の滝・湯葉" },
-        { pref: "群馬県", city: "草津", cores: ["サーマルズ", "スパークス", "ハイツ"], feat: "草津温泉・湯畑・湯もみ" },
-        { pref: "埼玉県", city: "秩父", cores: ["リッジ", "フェスティバル", "マウンテンズ"], feat: "秩父夜祭・わらじかつ・長瀞" },
-        { pref: "埼玉県", city: "川越", cores: ["ヘリテージ", "コエドノヴァ", "クラシック"], feat: "小江戸蔵造り・さつまいも菓子" },
-        { pref: "千葉県", city: "銚子", cores: ["ケープ", "シーウルフス", "ブリーズ"], feat: "醤油醸造・犬吠埼・水揚げ日本一" },
-        { pref: "千葉県", city: "勝浦", cores: ["サンライズ", "コースト", "レッドペッパーズ"], feat: "勝浦タンタンメン・朝市" },
-        { pref: "東京都", city: "八王子", cores: ["トレイルズ", "ピークス", "リンクス"], feat: "高尾山・八王子ラーメン" },
-        { pref: "東京都", city: "奥多摩", cores: ["ストリーム", "エメラルド", "キャニオン"], feat: "清流わさび・鍾乳洞" },
-        { pref: "神奈川県", city: "小田原", cores: ["キャッスルズ", "ベイサイド", "カーム"], feat: "小田原かまぼこ・小田原城" },
-        { pref: "神奈川県", city: "横須賀", cores: ["アドミラルズ", "ポートサイド", "ネイビー"], feat: "よこすか海軍カレー・軍港" },
-        { pref: "新潟県", city: "佐渡", cores: ["アイランダーズ", "シルバースカイ", "ゴールドヴァイン"], feat: "特別天然記念物トキ・佐渡金山" },
-        { pref: "新潟県", city: "魚沼", cores: ["ホワイトグレイン", "スノーフォール", "ピュア"], feat: "魚沼産コシヒカリ・豪雪地帯" },
-        { pref: "富山県", city: "高岡", cores: ["ブロンザーズ", "アイアンズ", "クラフト"], feat: "高岡銅器・瑞龍寺" },
-        { pref: "石川県", city: "輪島", cores: ["ウルシ", "テラス", "オーシャン"], feat: "輪島塗・白米千枚田" },
-        { pref: "石川県", city: "加賀", cores: ["アズール", "スパリンクス", "ロイヤル"], feat: "九谷焼・加賀温泉郷" },
-        { pref: "福井県", city: "鯖江", cores: ["オプティクス", "フレームズ", "ヴィジョン"], feat: "国産メガネフレーム聖地" },
-        { pref: "福井県", city: "越前", cores: ["ブレード", "カレント", "フォージ"], feat: "越前がに・越前和紙・打刃物" },
-        { pref: "山梨県", city: "富士吉田", cores: ["サミット", "アルパイン", "ライジング"], feat: "吉田のうどん・富士山麓" },
-        { pref: "長野県", city: "軽井沢", cores: ["プラトー", "グレース", "フォレスト"], feat: "高原リゾート・フルーツジャム" },
-        { pref: "長野県", city: "上田", cores: ["スカーレット", "シタデル", "スピリッツ"], feat: "上田城・真田赤備え" },
-        { pref: "岐阜県", city: "高山", cores: ["アルプス", "ティンバー", "ヘリテージ"], feat: "飛騨高山古い町並み・飛騨牛" },
-        { pref: "岐阜県", city: "関", cores: ["エッジ", "ブレイドズ", "スチール"], feat: "関の刃物・日本刀鍛錬" },
-        { pref: "静岡県", city: "熱海", cores: ["リビエラ", "スパーク", "サンセット"], feat: "熱海温泉・花火大会" },
-        { pref: "静岡県", city: "浜松", cores: ["ハーモニー", "ラグーン", "ソニック"], feat: "浜名湖うなぎ・楽器の街" },
-        { pref: "愛知県", city: "常滑", cores: ["フォーチュン", "クレイズ", "ベイ"], feat: "常滑焼・招き猫の街" },
-        { pref: "愛知県", city: "西尾", cores: ["グリーンリーフ", "リバーサイド", "エメラルド"], feat: "西尾の抹茶・三河一色うなぎ" },
-        { pref: "三重県", city: "伊勢", cores: ["グランデ", "サンライト", "ベイ"], feat: "伊勢神宮・伊勢えび・赤福" },
-        { pref: "三重県", city: "伊賀", cores: ["シャドウズ", "ファントム", "ステルス"], feat: "伊賀流忍者・伊賀焼" },
-        { pref: "滋賀県", city: "近江八幡", cores: ["レイクサイド", "マーチャンツ", "ゴールド"], feat: "近江牛・八幡堀" },
-        { pref: "滋賀県", city: "甲賀", cores: ["ナイト", "フォレスト", "ミスト"], feat: "甲賀流忍者・信楽たぬき" },
-        { pref: "京都府", city: "宇治", cores: ["グリーンティーズ", "リバーズ", "クラシック"], feat: "宇治茶・平等院鳳凰堂" },
-        { pref: "京都府", city: "舞鶴", cores: ["ブリックス", "ハーバー", "マリン"], feat: "舞鶴赤れんが・肉じゃが発祥" },
-        { pref: "大阪府", city: "岸和田", cores: ["フェスティバル", "ランナーズ", "パッション"], feat: "岸和田だんじり祭" },
-        { pref: "大阪府", city: "堺", cores: ["ブレード", "エンシェント", "ソルジャー"], feat: "堺打刃物・仁徳天皇陵古墳" },
-        { pref: "兵庫県", city: "姫路", cores: ["ホワイトキャッスル", "イーグルス", "ロイヤル"], feat: "世界遺産姫路城・姫路おでん" },
-        { pref: "兵庫県", city: "豊岡", cores: ["ウイングス", "ヴァレー", "リバーズ"], feat: "コウノトリ・豊岡鞄・城崎温泉" },
-        { pref: "奈良県", city: "吉野", cores: ["ブロッサムズ", "ティンバー", "スプリング"], feat: "吉野千本桜・吉野杉" },
-        { pref: "和歌山県", city: "白浜", cores: ["コースト", "サンシャイン", "ドルフィンズ"], feat: "南紀白浜・白良浜ビーチ" },
-        { pref: "和歌山県", city: "有田", cores: ["シトラス", "サンライズ", "ヒルズ"], feat: "有田みかん" },
-        { pref: "鳥取県", city: "境港", cores: ["シーフェアラーズ", "ポート", "ミスト"], feat: "水木しげるロード・松葉がに" },
-        { pref: "島根県", city: "出雲", cores: ["ユニティ", "サンライズ", "リバーズ"], feat: "出雲大社・出雲そば" },
-        { pref: "岡山県", city: "倉敷", cores: ["インディゴ", "デニムス", "カナル"], feat: "倉敷美観地区・国産ジーンズ" },
-        { pref: "広島県", city: "尾道", cores: ["スロープス", "ストレーツ", "ブリッジ"], feat: "坂の街・しまなみ海道・尾道ラーメン" },
-        { pref: "広島県", city: "呉", cores: ["ドックヤーズ", "マリン", "ベイ"], feat: "造船の街・大和ミュージアム" },
-        { pref: "山口県", city: "下関", cores: ["ストレーツ", "オーシャン", "シーホークス"], feat: "関門海峡・とらふぐ・瓦そば" },
-        { pref: "徳島県", city: "鳴門", cores: ["ヴォルテックス", "カレント", "タイド"], feat: "鳴門の渦潮・鳴門金時" },
-        { pref: "香川県", city: "琴平", cores: ["ヒルズ", "スピリッツ", "サンクチュアリ"], feat: "こんぴらさん・讃岐うどん" },
-        { pref: "愛媛県", city: "宇和島", cores: ["パールズ", "ベイ", "フィヨルド"], feat: "真珠養殖・宇和島鯛めし" },
-        { pref: "高知県", city: "四万十", cores: ["リバーズ", "クリアウォーター", "ネイチャー"], feat: "四万十川・清流うなぎ" },
-        { pref: "福岡県", city: "柳川", cores: ["カナルズ", "リバーサイド", "ウィロー"], feat: "水郷柳川どんこ舟・うなぎせいろ" },
-        { pref: "福岡県", city: "太宰府", cores: ["ヘリテージ", "ブロッサム", "アカデミア"], feat: "太宰府天満宮・梅ヶ枝餅" },
-        { pref: "佐賀県", city: "有田", cores: ["ポーセリン", "ホワイト", "クラシックス"], feat: "有田焼・磁器の里" },
-        { pref: "佐賀県", city: "唐津", cores: ["ベイサイド", "レガシー", "カレント"], feat: "唐津くんち・呼子イカ" },
-        { pref: "長崎県", city: "佐世保", cores: ["ハーバーズ", "アイランダーズ", "シーサイド"], feat: "佐世保バーガー・九十九島" },
-        { pref: "熊本県", city: "天草", cores: ["ドルフィンズ", "アイランズ", "オーシャン"], feat: "天草イルカウォッチング・五橋" },
-        { pref: "熊本県", city: "阿蘇", cores: ["カルデラ", "ハイランダーズ", "ボルケーノ"], feat: "阿蘇山カルデラ・あか牛" },
-        { pref: "大分県", city: "別府", cores: ["スチームズ", "ベイ", "ホットスプリング"], feat: "別府地獄めぐり・温泉湧出量日本一" },
-        { pref: "大分県", city: "日田", cores: ["リバーズ", "ティンバー", "フォレスト"], feat: "日田下駄・豆田町" },
-        { pref: "宮崎県", city: "高千穂", cores: ["キャニオン", "ミスト", "サンライズ"], feat: "高千穂峡・夜神楽・天岩戸" },
-        { pref: "宮崎県", city: "日南", cores: ["サンシャイン", "コースト", "トロピカル"], feat: "日南海岸・飫肥杉" },
-        { pref: "鹿児島県", city: "指宿", cores: ["サンド", "スパーク", "サザン"], feat: "天然砂むし温泉・開聞岳" },
-        { pref: "鹿児島県", city: "屋久島", cores: ["フォレスト", "エンシェント", "グリーン"], feat: "世界自然遺産・縄文杉" },
-        { pref: "沖縄県", city: "石垣", cores: ["マンタズ", "コーラル", "アイランダーズ"], feat: "川平湾・石垣牛・マンタ" },
-        { pref: "沖縄県", city: "宮古", cores: ["ブルーラグーン", "コースト", "サニー"], feat: "宮古ブルーの海・マンゴー" }
+        { pref: "北海道", city: "小樽", feat: "ガラス工芸・運河・小樽寿司",
+          cores: [
+            { name: "ヴェトロ", origin: "イタリア語で「ガラス」＝小樽ガラス工芸" },
+            { name: "カナーレ", origin: "イタリア語で「運河」＝歴史ある小樽運河" }
+          ]},
+        { pref: "北海道", city: "帯広", feat: "ばんえい競馬・豚丼・十勝平野",
+          cores: [
+            { name: "カバロ", origin: "スペイン語で「馬」＝世界で唯一のばんえい競馬" },
+            { name: "プラテリア", origin: "スペイン語で「大草原」＝雄大な十勝平野" }
+          ]},
+        { pref: "北海道", city: "釧路", feat: "釧路湿原・丹頂鶴・炉端焼き",
+          cores: [
+            { name: "グルー", origin: "ラテン語で「鶴」＝特別天然記念物・丹頂鶴" },
+            { name: "ネッビア", origin: "イタリア語で「霧」＝幻想的な霧の街・釧路" }
+          ]},
+        { pref: "青森県", city: "弘前", feat: "弘前りんご・弘前城・ねぷた",
+          cores: [
+            { name: "ポム", origin: "フランス語で「りんご」＝日本一の弘前りんご" },
+            { name: "フォルテッツァ", origin: "イタリア語で「要塞・城郭」＝現存天守・弘前城" }
+          ]},
+        { pref: "岩手県", city: "花巻", feat: "宮沢賢治『銀河鉄道の夜』・温泉郷",
+          cores: [
+            { name: "ステラ", origin: "ラテン語で「星」＝宮沢賢治『銀河鉄道の夜』" },
+            { name: "ガラクシア", origin: "スペイン語で「銀河」＝イーハトーブの星空" }
+          ]},
+        { pref: "宮城県", city: "気仙沼", feat: "フカヒレ・遠洋漁業・リアス海岸",
+          cores: [
+            { name: "ティブロン", origin: "スペイン語で「鮫（シャーク）」＝気仙沼のフカヒレ" },
+            { name: "ペスカトーレ", origin: "イタリア語で「漁師」＝日本屈指の遠洋漁業の港" }
+          ]},
+        { pref: "秋田県", city: "横手", feat: "かまくら祭り・横手やきそば・豪雪",
+          cores: [
+            { name: "ネーヴェ", origin: "イタリア語で「雪」＝みちのくの小正月・かまくら" },
+            { name: "イグルー", origin: "雪のドーム＝幻想的な横手のかまくら" }
+          ]},
+        { pref: "山形県", city: "米沢", feat: "米沢牛・上杉城下町・紅花",
+          cores: [
+            { name: "トーロ", origin: "スペイン語で「雄牛」＝日本三大和牛・米沢牛" },
+            { name: "カルタモ", origin: "ラテン語で「紅花」＝最上川流域の紅花文化" }
+          ]},
+        { pref: "福島県", city: "会津若松", feat: "鶴ヶ城・白虎隊・赤べこ",
+          cores: [
+            { name: "ティグレ", origin: "スペイン語で「虎」＝誇り高き白虎隊" },
+            { name: "バスティオーネ", origin: "イタリア語で「城塞」＝難攻不落の名城・鶴ヶ城" }
+          ]},
+        { pref: "茨城県", city: "大洗", feat: "あんこう鍋・大洗磯前神社・太平洋",
+          cores: [
+            { name: "アビサル", origin: "英語で「深海」＝冬の味覚・深海魚あんこう" },
+            { name: "オンダ", origin: "スペイン語で「波」＝太平洋の荒波と神磯の鳥居" }
+          ]},
+        { pref: "栃木県", city: "日光", feat: "日光東照宮・華厳の滝・ゆば",
+          cores: [
+            { name: "ソル", origin: "スペイン語で「太陽（日光）」＝陽明門と日光の輝き" },
+            { name: "カスカダ", origin: "スペイン語で「滝」＝日本三名瀑・華厳の滝" }
+          ]},
+        { pref: "群馬県", city: "草津", feat: "草津温泉・湯畑・白根山",
+          cores: [
+            { name: "テルメ", origin: "イタリア語で「温泉」＝自然湧出量日本一の草津温泉" },
+            { name: "ヴァポーレ", origin: "イタリア語で「湯気・蒸気」＝湯畑から立ち上る湯けむり" }
+          ]},
+        { pref: "埼玉県", city: "秩父", feat: "秩父夜祭・武甲山・長瀞ライン下り",
+          cores: [
+            { name: "モンターニャ", origin: "イタリア語で「山」＝秩父の象徴・武甲山" },
+            { name: "ランタン", origin: "提灯・灯火＝日本三大曳山祭・秩父夜祭" }
+          ]},
+        { pref: "埼玉県", city: "川越", feat: "小江戸蔵造り・時の鐘・さつまいも",
+          cores: [
+            { name: "カンパーナ", origin: "スペイン語で「鐘」＝川越のシンボル・時の鐘" },
+            { name: "パタータ", origin: "スペイン語で「芋」＝江戸時代から愛される川越いも" }
+          ]},
+        { pref: "千葉県", city: "銚子", feat: "醤油醸造・犬吠埼灯台・水揚げ日本一",
+          cores: [
+            { name: "ファロ", origin: "スペイン語で「灯台」＝関東最東端・犬吠埼灯台" },
+            { name: "ソヤ", origin: "英語で「大豆」＝伝統の銚子醤油醸造" }
+          ]},
+        { pref: "千葉県", city: "勝浦", feat: "勝浦タンタンメン・朝市・外房の海",
+          cores: [
+            { name: "ピカンテ", origin: "スペイン語で「スパイシー」＝名物・勝浦タンタンメン" },
+            { name: "アウローラ", origin: "ラテン語で「夜明け」＝400年続く勝浦朝市" }
+          ]},
+        { pref: "東京都", city: "八王子", feat: "高尾山・桑都の織物・八王子ラーメン",
+          cores: [
+            { name: "セータ", origin: "イタリア語で「絹（シルク）」＝絹の道・桑都八王子" },
+            { name: "チマ", origin: "イタリア語で「山頂」＝ミシュラン三つ星の高尾山" }
+          ]},
+        { pref: "東京都", city: "奥多摩", feat: "清流わさび・多摩川源流・日原鍾乳洞",
+          cores: [
+            { name: "ヴェルデ", origin: "スペイン語で「緑・清流」＝奥多摩の清流わさび" },
+            { name: "グロッタ", origin: "イタリア語で「洞窟」＝関東最大級の日原鍾乳洞" }
+          ]},
+        { pref: "神奈川県", city: "小田原", feat: "小田原城・かまぼこ・箱根関所",
+          cores: [
+            { name: "ロッカ", origin: "イタリア語で「城砦」＝難攻不落の小田原城" },
+            { name: "ポルタ", origin: "ラテン語で「関所・門」＝東海道の要衝・箱根関所" }
+          ]},
+        { pref: "神奈川県", city: "横須賀", feat: "軍港・よこすか海軍カレー・猿島",
+          cores: [
+            { name: "アルマダ", origin: "スペイン語で「艦隊」＝歴史ある港町・横須賀" },
+            { name: "アンコラ", origin: "イタリア語で「錨（アンカー）」＝海と港の誇り" }
+          ]},
+        { pref: "新潟県", city: "佐渡", feat: "特別天然記念物トキ・佐渡金山",
+          cores: [
+            { name: "イビス", origin: "ラテン語で「トキ（朱鷺）」＝佐渡の空を舞う国際保護鳥" },
+            { name: "オーロ", origin: "スペイン語で「黄金」＝世界遺産・佐渡金山" }
+          ]},
+        { pref: "新潟県", city: "魚沼", feat: "魚沼産コシヒカリ・豪雪地帯",
+          cores: [
+            { name: "リーゾ", origin: "イタリア語で「米」＝日本最高峰の魚沼産コシヒカリ" },
+            { name: "ビアンコ", origin: "イタリア語で「白」＝純白の銀世界と白米" }
+          ]},
+        { pref: "富山県", city: "高岡", feat: "高岡銅器・瑞龍寺・雨晴海岸",
+          cores: [
+            { name: "ブロンゾ", origin: "イタリア語で「青銅（ブロンズ）」＝400年続く高岡銅器" },
+            { name: "クオーレ", origin: "イタリア語で「心・鋳造の魂」＝匠の鋳物技術" }
+          ]},
+        { pref: "石川県", city: "輪島", feat: "輪島塗・白米千枚田・朝市",
+          cores: [
+            { name: "ラッカ", origin: "イタリア語で「漆（うるし）」＝日本を代表する伝統工芸・輪島塗" },
+            { name: "テラッツァ", origin: "イタリア語で「段々畑」＝日本海の絶景・白米千枚田" }
+          ]},
+        { pref: "石川県", city: "加賀", feat: "九谷焼・加賀温泉郷・加賀友禅",
+          cores: [
+            { name: "チェラミカ", origin: "イタリア語で「陶磁器」＝華麗な色絵磁器・九谷焼" },
+            { name: "チンクエ", origin: "イタリア語で「五（五彩）」＝九谷五彩の色彩美" }
+          ]},
+        { pref: "福井県", city: "鯖江", feat: "国産メガネフレーム聖地・レッサーパンダ",
+          cores: [
+            { name: "レンテ", origin: "イタリア語で「レンズ・眼鏡」＝世界三大眼鏡産地・鯖江" },
+            { name: "ヴィスタ", origin: "スペイン語で「視界・未来を見通す力」＝眼鏡の聖地" }
+          ]},
+        { pref: "福井県", city: "越前", feat: "越前がに・越前打刃物・越前和紙",
+          cores: [
+            { name: "ラーマ", origin: "イタリア語で「刃（ブレード）」＝700年の歴史・越前打刃物" },
+            { name: "グランキオ", origin: "イタリア語で「蟹」＝冬の味覚の王者・越前がに" }
+          ]},
+        { pref: "山梨県", city: "富士吉田", feat: "富士山麓・吉田のうどん・織物",
+          cores: [
+            { name: "フューザ", origin: "富士山麓の霊峰をイメージした愛称" },
+            { name: "ヴェッタ", origin: "イタリア語で「頂（いただき）」＝日本最高峰・富士山" }
+          ]},
+        { pref: "長野県", city: "軽井沢", feat: "高原リゾート・白糸の滝・フルーツジャム",
+          cores: [
+            { name: "アルトピアーノ", origin: "イタリア語で「高原」＝爽やかな風吹く軽井沢高原" },
+            { name: "フレスコ", origin: "スペイン語で「涼風・爽やかさ」＝避暑地・軽井沢" }
+          ]},
+        { pref: "長野県", city: "上田", feat: "上田城・真田赤備え・信州紬",
+          cores: [
+            { name: "ロッソ", origin: "イタリア語で「赤」＝真田幸村の伝説・真田赤備え" },
+            { name: "六文銭（セイス）", origin: "スペイン語で「6」＝真田家の家紋・六文銭" }
+          ]},
+        { pref: "岐阜県", city: "高山", feat: "飛騨高山古い町並み・飛騨牛・高山祭",
+          cores: [
+            { name: "アルピ", origin: "イタリア語で「アルプス」＝北アルプスに抱かれた飛騨高山" },
+            { name: "レグノ", origin: "イタリア語で「木・匠」＝世界に誇る飛騨の匠の木工" }
+          ]},
+        { pref: "岐阜県", city: "関", feat: "関の刃物・日本刀鍛錬・長良川鵜飼",
+          cores: [
+            { name: "エスパーダ", origin: "スペイン語で「剣・刀」＝鎌倉時代から続く日本刀の聖地・関" },
+            { name: "アチャイオ", origin: "イタリア語で「鋼（スチール）」＝世界三大刃物産地" }
+          ]},
+        { pref: "静岡県", city: "熱海", feat: "熱海温泉・海上花火大会・伊豆の海",
+          cores: [
+            { name: "フエゴ", origin: "スペイン語で「炎・花火」＝名物・熱海海上花火大会" },
+            { name: "リヴィエラ", origin: "イタリア語で「海岸リゾート」＝東洋のナポリ・熱海" }
+          ]},
+        { pref: "静岡県", city: "浜松", feat: "浜名湖うなぎ・楽器の街・遠州灘",
+          cores: [
+            { name: "アルモニア", origin: "イタリア語で「調和（ハーモニー）」＝音楽と楽器の街・浜松" },
+            { name: "ラグーナ", origin: "スペイン語で「潟湖（ラグーン）」＝汽水湖・浜名湖" }
+          ]},
+        { pref: "愛知県", city: "常滑", feat: "常滑焼・招き猫・中部国際空港",
+          cores: [
+            { name: "ガット", origin: "イタリア語で「猫」＝日本一の生産量を誇る常滑の招き猫" },
+            { name: "テッラ", origin: "イタリア語で「大地・陶土」＝日本六古窯・常滑焼" }
+          ]},
+        { pref: "愛知県", city: "西尾", feat: "西尾の抹茶・三河一色うなぎ・矢作川",
+          cores: [
+            { name: "テ・ヴェルデ", origin: "イタリア語で「緑茶・抹茶」＝全国屈指の西尾の抹茶" },
+            { name: "スメラルド", origin: "イタリア語で「エメラルド」＝茶畑と矢作川の緑" }
+          ]},
+        { pref: "三重県", city: "伊勢", feat: "伊勢神宮・伊勢えび・おかげ横丁",
+          cores: [
+            { name: "サクロ", origin: "イタリア語で「神聖」＝お伊勢参りで知られる伊勢神宮" },
+            { name: "アラゴスタ", origin: "イタリア語で「伊勢海老」＝三重が誇る海の幸" }
+          ]},
+        { pref: "三重県", city: "伊賀", feat: "伊賀流忍者・伊賀焼・伊賀牛",
+          cores: [
+            { name: "オンブラ", origin: "イタリア語で「影」＝神出鬼没の伊賀流忍者" },
+            { name: "シノビ", origin: "日本の伝統・伊賀流忍者を世界へ発信する愛称" }
+          ]},
+        { pref: "滋賀県", city: "近江八幡", feat: "近江牛・八幡堀・水郷めぐり",
+          cores: [
+            { name: "メルカンテ", origin: "イタリア語で「商人」＝日本三大商人・近江商人発祥の地" },
+            { name: "リヴィエラ", origin: "イタリア語で「水辺」＝風情ある八幡堀と琵琶湖水郷" }
+          ]},
+        { pref: "滋賀県", city: "甲賀", feat: "甲賀流忍者・信楽焼たぬき・朝宮茶",
+          cores: [
+            { name: "フューマ", origin: "イタリア語で「煙幕・霧」＝甲賀流忍術の秘技" },
+            { name: "タヌキ（プロキオン）", origin: "ラテン語由来＝信楽焼の象徴・福を呼ぶたぬき" }
+          ]},
+        { pref: "京都府", city: "宇治", feat: "宇治茶・平等院鳳凰堂・源氏物語",
+          cores: [
+            { name: "フェニーチェ", origin: "イタリア語で「鳳凰（フェニックス）」＝世界遺産・平等院鳳凰堂" },
+            { name: "ヴェルデ", origin: "スペイン語で「緑」＝日本三大銘茶・宇治茶" }
+          ]},
+        { pref: "京都府", city: "舞鶴", feat: "舞鶴赤れんが倉庫群・肉じゃが・舞鶴港",
+          cores: [
+            { name: "マットーネ", origin: "イタリア語で「赤レンガ」＝国の重要文化財・舞鶴赤れんが倉庫" },
+            { name: "ポルト", origin: "イタリア語で「港」＝日本海側随一の国際貿易港・舞鶴" }
+          ]},
+        { pref: "大阪府", city: "岸和田", feat: "岸和田だんじり祭・岸和田城・泉州水なす",
+          cores: [
+            { name: "カルロ", origin: "イタリア語で「山車（だんじり）」＝勇壮な岸和田だんじり祭" },
+            { name: "パッシオーネ", origin: "イタリア語で「情熱」＝やりまわしに懸ける祭りの熱気" }
+          ]},
+        { pref: "大阪府", city: "堺", feat: "百舌鳥古墳群・堺打刃物・千利休",
+          cores: [
+            { name: "スパダ", origin: "イタリア語で「刀・刃物」＝伝統工芸・堺打刃物" },
+            { name: "レガリア", origin: "ラテン語で「王権・古代遺産」＝世界遺産・百舌鳥古墳群" }
+          ]},
+        { pref: "兵庫県", city: "姫路", feat: "世界遺産姫路城・白鷺城・姫路おでん",
+          cores: [
+            { name: "カステッロ", origin: "イタリア語で「城」＝世界遺産・国宝姫路城" },
+            { name: "イーグレット", origin: "英語で「白鷺」＝白鷺城の別名を持つ優美な姿" }
+          ]},
+        { pref: "兵庫県", city: "豊岡", feat: "コウノトリ・豊岡鞄・城崎温泉",
+          cores: [
+            { name: "チコーニャ", origin: "イタリア語で「コウノトリ」＝野生復帰の聖地・豊岡" },
+            { name: "ヴァリージャ", origin: "イタリア語で「鞄」＝日本一の鞄生産地・豊岡鞄" }
+          ]},
+        { pref: "奈良県", city: "吉野", feat: "吉野千本桜・吉野杉・金峯山寺",
+          cores: [
+            { name: "チリエージョ", origin: "イタリア語で「桜」＝日本一の桜の名所・吉野山" },
+            { name: "チェドロ", origin: "イタリア語で「杉」＝銘木・吉野杉の美林" }
+          ]},
+        { pref: "和歌山県", city: "白浜", feat: "南紀白浜・白良浜ビーチ・パンダ",
+          cores: [
+            { name: "プラヤ", origin: "スペイン語で「砂浜・ビーチ」＝真っ白な白良浜" },
+            { name: "ビアンコ", origin: "イタリア語で「白」＝白浜の名とパンダのコントラスト" }
+          ]},
+        { pref: "和歌山県", city: "有田", feat: "有田みかん・紀伊水道・太刀魚",
+          cores: [
+            { name: "アランチャ", origin: "イタリア語で「オレンジ・みかん」＝日本一の有田みかん" },
+            { name: "ソラーレ", origin: "イタリア語で「太陽の恵み」＝陽光あふれるみかん畑" }
+          ]},
+        { pref: "鳥取県", city: "境港", feat: "水木しげるロード・松葉がに・弓ヶ浜",
+          cores: [
+            { name: "スピリト", origin: "イタリア語で「精霊・妖怪」＝水木しげるロードの街" },
+            { name: "マレ", origin: "イタリア語で「海」＝日本海屈指の水揚げを誇る境漁港" }
+          ]},
+        { pref: "島根県", city: "出雲", feat: "出雲大社・出雲そば・神話の国",
+          cores: [
+            { name: "レガーメ", origin: "イタリア語で「絆・縁結び」＝縁結びの神様・出雲大社" },
+            { name: "ミート", origin: "イタリア語で「神話」＝八百万の神々が集う神話の国・出雲" }
+          ]},
+        { pref: "岡山県", city: "倉敷", feat: "倉敷美観地区・国産ジーンズ発祥・白壁",
+          cores: [
+            { name: "インディゴ", origin: "英語で「藍色」＝国産ジーンズ発祥の地・倉敷児島" },
+            { name: "ビアンカ", origin: "イタリア語で「白壁」＝風情ある倉敷美観地区のなまこ壁" }
+          ]},
+        { pref: "広島県", city: "尾道", feat: "坂の街・しまなみ海道・尾道ラーメン",
+          cores: [
+            { name: "ポンテ", origin: "イタリア語で「橋」＝瀬戸内を繋ぐしまなみ海道" },
+            { name: "コッリーナ", origin: "イタリア語で「丘・坂」＝文学と映画の舞台・坂の街尾道" }
+          ]},
+        { pref: "広島県", city: "呉", feat: "造船の街・大和ミュージアム・海軍カレー",
+          cores: [
+            { name: "ナヴィリオ", origin: "イタリア語で「艦船・造船」＝世界最大の戦艦を生んだ造船の街" },
+            { name: "アンコラ", origin: "イタリア語で「錨」＝瀬戸内海に面した歴史ある軍港・呉" }
+          ]},
+        { pref: "山口県", city: "下関", feat: "関門海峡・とらふぐ・巌流島",
+          cores: [
+            { name: "ストレット", origin: "イタリア語で「海峡」＝本州と九州を結ぶ関門海峡" },
+            { name: "フグ（グローボ）", origin: "イタリア語で「球体」＝下関の代名詞・とらふぐ" }
+          ]},
+        { pref: "徳島県", city: "鳴門", feat: "鳴門の渦潮・鳴門金時・大鳴門橋",
+          cores: [
+            { name: "ヴォルティチェ", origin: "イタリア語で「渦潮」＝世界三大潮流・鳴門の渦潮" },
+            { name: "マレア", origin: "イタリア語で「潮流」＝激流がぶつかり合う鳴門海峡" }
+          ]},
+        { pref: "香川県", city: "琴平", feat: "こんぴらさん（金刀比羅宮）・讃岐うどん",
+          cores: [
+            { name: "スカーラ", origin: "イタリア語で「石段」＝1,368段の石段で知られるこんぴらさん" },
+            { name: "グラーノ", origin: "イタリア語で「小麦」＝本場・讃岐うどんのコシと技" }
+          ]},
+        { pref: "愛媛県", city: "宇和島", feat: "真珠養殖・宇和島鯛めし・闘牛",
+          cores: [
+            { name: "ペルラ", origin: "イタリア語で「真珠」＝日本有数のアコヤ真珠の産地・宇和島" },
+            { name: "マタドール", origin: "スペイン語で「闘牛」＝伝統の宇和島闘牛" }
+          ]},
+        { pref: "高知県", city: "四万十", feat: "日本最後の清流四万十川・沈下橋・天然うなぎ",
+          cores: [
+            { name: "フィウーメ", origin: "イタリア語で「大河」＝日本最後の清流・四万十川" },
+            { name: "アズーロ", origin: "イタリア語で「碧・清流」＝透き通る四万十ブルー" }
+          ]},
+        { pref: "福岡県", city: "柳川", feat: "水郷柳川どんこ舟・うなぎせいろ蒸し・さげもん",
+          cores: [
+            { name: "ゴンドラ", origin: "イタリア語で「水路の舟」＝城下町の掘割をめぐるどんこ舟" },
+            { name: "サリチェ", origin: "イタリア語で「柳」＝水郷柳川の川面を彩る柳並木" }
+          ]},
+        { pref: "福岡県", city: "太宰府", feat: "太宰府天満宮・梅ヶ枝餅・飛梅伝説",
+          cores: [
+            { name: "プルヌス", origin: "ラテン語で「梅」＝菅原道真公と飛梅伝説の太宰府" },
+            { name: "サピエンツァ", origin: "イタリア語で「学問・知恵」＝学問の神様・太宰府天満宮" }
+          ]},
+        { pref: "佐賀県", city: "有田", feat: "有田焼・磁器発祥の地・泉山磁石場",
+          cores: [
+            { name: "ポルチェラーナ", origin: "イタリア語で「磁器」＝日本磁器発祥の地・有田焼" },
+            { name: "ビアンコ", origin: "イタリア語で「白磁」＝透き通るような有田の白磁" }
+          ]},
+        { pref: "佐賀県", city: "唐津", feat: "唐津くんち・虹の松原・呼子イカ",
+          cores: [
+            { name: "ドラゴーネ", origin: "イタリア語で「飛龍・曳山」＝ユネスコ無形文化遺産・唐津くんち" },
+            { name: "ピネータ", origin: "イタリア語で「松林」＝日本三大松原・虹の松原" }
+          ]},
+        { pref: "長崎県", city: "佐世保", feat: "九十九島・佐世保バーガー・ハウステンボス",
+          cores: [
+            { name: "イゾレ", origin: "イタリア語で「島々」＝リアス海岸に浮かぶ九十九島" },
+            { name: "オランダ（ネーデル）", origin: "異国情緒あふれる街並みと港町・佐世保" }
+          ]},
+        { pref: "熊本県", city: "天草", feat: "天草五橋・イルカウォッチング・世界遺産崎津集落",
+          cores: [
+            { name: "デルフィーノ", origin: "イタリア語で「イルカ」＝野生のイルカが泳ぐ天草の海" },
+            { name: "チンクエ・ポンティ", origin: "イタリア語で「五つの橋」＝九州本土と結ぶ天草五橋" }
+          ]},
+        { pref: "熊本県", city: "阿蘇", feat: "阿蘇山カルデラ・あか牛・草千里",
+          cores: [
+            { name: "カルデラ", origin: "スペイン語由来＝世界最大級のカルデラを誇る阿蘇山" },
+            { name: "ヴルカーノ", origin: "イタリア語で「火山」＝火の国・阿蘇の雄大なエネルギー" }
+          ]},
+        { pref: "大分県", city: "別府", feat: "別府地獄めぐり・源泉数日本一・竹細工",
+          cores: [
+            { name: "インフェルノ", origin: "イタリア語で「地獄（熱泉）」＝名物・別府地獄めぐり" },
+            { name: "フォンターナ", origin: "イタリア語で「源泉・湧水」＝源泉数・湧出量日本一の別府温泉" }
+          ]},
+        { pref: "大分県", city: "日田", feat: "日田下駄・豆田町・水郷日田",
+          cores: [
+            { name: "アックア", origin: "イタリア語で「水」＝三隈川が流れる水郷・日田" },
+            { name: "チェドロ", origin: "イタリア語で「杉」＝伝統工芸・日田杉と日田下駄" }
+          ]},
+        { pref: "宮崎県", city: "高千穂", feat: "高千穂峡・天岩戸神話・夜神楽",
+          cores: [
+            { name: "ミステリオ", origin: "スペイン語で「神秘」＝天孫降臨の神話息づく高千穂峡" },
+            { name: "ヴァッレ", origin: "イタリア語で「渓谷」＝柱状節理と真名井の滝が織りなす高千穂峡" }
+          ]},
+        { pref: "宮崎県", city: "日南", feat: "日南海岸・飫肥杉・モアイ像",
+          cores: [
+            { name: "コスタ", origin: "スペイン語で「海岸」＝フェニックス並木続く日南海岸" },
+            { name: "ソラーレ", origin: "イタリア語で「南国の太陽」＝温暖な日南の陽光" }
+          ]},
+        { pref: "鹿児島県", city: "指宿", feat: "天然砂むし温泉・開聞岳（薩摩富士）・菜の花",
+          cores: [
+            { name: "サッビア", origin: "イタリア語で「砂」＝世界でも珍しい天然砂むし温泉" },
+            { name: "コノ", origin: "イタリア語で「円錐峰」＝薩摩富士と呼ばれる美しい開聞岳" }
+          ]},
+        { pref: "鹿児島県", city: "屋久島", feat: "世界自然遺産・縄文杉・宮之浦岳",
+          cores: [
+            { name: "フォレスタ", origin: "イタリア語で「原生林」＝世界自然遺産の深い森" },
+            { name: "ミレニアム", origin: "英語で「千年」＝樹齢数千年を誇る屋久杉・縄文杉" }
+          ]},
+        { pref: "沖縄県", city: "石垣", feat: "川平湾・マンタ・石垣牛",
+          cores: [
+            { name: "マンタ", origin: "南国の海を優雅に舞うオニイトマキエイの聖地・石垣島" },
+            { name: "ズメラルド", origin: "イタリア語で「エメラルドグリーン」＝日本百景・川平湾" }
+          ]},
+        { pref: "沖縄県", city: "宮古", feat: "宮古ブルーの海・東平安名崎・マンゴー",
+          cores: [
+            { name: "アズーロ", origin: "イタリア語で「青」＝世界屈指の透明度・宮古ブルー" },
+            { name: "コラーロ", origin: "イタリア語で「サンゴ礁」＝日本最大のサンゴ礁群・八重干瀬" }
+          ]}
       ];
 
       // 実在Jクラブと一切類似しない完全架空の59クラブ（J1:20, J2:20, J3:19）
@@ -1131,20 +1435,19 @@
         { id: "pr", name: "地域密着プロモーション", desc: "試合ごとの獲得PTボーナス倍率上昇", baseCost: 160, scale: 1.38 }
       ];
 
-      // Draft state for setup modal
-      let draftCity = CITIES_47[0];
-      let draftCore = CITIES_47[0].cores[0];
+      // Draft state for setup modal (default: 姫路カステッロ FC)
+      const defaultHimeji = CITIES_47.find((c) => c.city === "姫路") || CITIES_47[0];
+      let draftCity = defaultHimeji;
+      let draftCoreObj = defaultHimeji.cores[0];
       let draftOrder = "cityFirst"; // cityFirst | teamFirst
       let draftAffix = "FC"; // FC | SC | ユナイテッド | シティ | アスレチック | アルビオン | NONE
       let draftAffixPos = "suffix"; // suffix | prefix | none
 
-      // Main Game State
       let state = null;
 
-      // Match Simulation Runtime
       let matchSim = {
         running: false,
-        speed: 1, // 1 = 10s, 2 = 5s
+        speed: 1,
         elapsedSec: 0,
         durationSec: 10,
         lastTs: 0,
@@ -1158,7 +1461,7 @@
         isUserHome: true,
         events: [],
         nextEventIdx: 0,
-        ball: { x: 0.5, y: 0.5, vx: 0, vy: 0, targetX: 0.5, targetY: 0.5 },
+        ball: { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 },
         homePlayers: [],
         awayPlayers: [],
         goalFlashTimer: 0
@@ -1234,26 +1537,29 @@
           : `${base} ${affix}`;
       }
 
-      function rerollDraftClub() {
-        const pref = $("prefSelect").value;
-        const pool = pref === "ALL"
-          ? CITIES_47
-          : CITIES_47.filter((c) => c.pref === pref);
-        if (pool.length === 0) return;
+      function rerollDraftClub(keepInitial = false) {
+        if (!keepInitial) {
+          const pref = $("prefSelect").value;
+          const pool = pref === "ALL"
+            ? CITIES_47
+            : CITIES_47.filter((c) => c.pref === pref);
+          if (pool.length === 0) return;
 
-        let pick = pool[Math.floor(Math.random() * pool.length)];
-        if (pool.length > 1 && pick === draftCity) {
-          pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+          let pick = pool[Math.floor(Math.random() * pool.length)];
+          if (pool.length > 1 && pick === draftCity) {
+            pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+          }
+          draftCity = pick;
+          draftCoreObj = pick.cores[Math.floor(Math.random() * pick.cores.length)];
         }
-        draftCity = pick;
-        draftCore = pick.cores[Math.floor(Math.random() * pick.cores.length)];
         renderDraftPreview();
       }
 
       function renderDraftPreview() {
         $("prevPref").textContent = `${draftCity.pref} ${draftCity.city}市`;
-        $("prevClubName").textContent = buildClubName(draftCity, draftCore, draftOrder, draftAffix, draftAffixPos);
-        $("prevSpecialty").textContent = `特産・特徴：${draftCity.feat}`;
+        $("prevClubName").textContent = buildClubName(draftCity, draftCoreObj.name, draftOrder, draftAffix, draftAffixPos);
+        $("prevOrigin").textContent = `由来：${draftCoreObj.origin}`;
+        $("prevSpecialty").textContent = `地域の特産・象徴：${draftCity.feat}`;
 
         $("btnOrderCityFirst").classList.toggle("selected", draftOrder === "cityFirst");
         $("btnOrderTeamFirst").classList.toggle("selected", draftOrder === "teamFirst");
@@ -1318,7 +1624,7 @@
       }
 
       function startNewCampaign() {
-        const clubName = buildClubName(draftCity, draftCore, draftOrder, draftAffix, draftAffixPos);
+        const clubName = buildClubName(draftCity, draftCoreObj.name, draftOrder, draftAffix, draftAffixPos);
         state = {
           clubName,
           city: draftCity.city,
@@ -2082,7 +2388,7 @@
         }
       }
 
-      function openSetupModal() {
+      function openSetupModal(isFirstBoot = false) {
         const saved = loadSavedGame();
         const resumeBox = $("resumeBox");
         if (saved && saved.clubName) {
@@ -2092,7 +2398,7 @@
         } else {
           resumeBox.style.display = "none";
         }
-        rerollDraftClub();
+        rerollDraftClub(isFirstBoot);
         $("setupOverlay").classList.add("show");
       }
 
@@ -2107,8 +2413,8 @@
           });
         });
 
-        $("prefSelect").addEventListener("change", rerollDraftClub);
-        $("btnRerollClub").addEventListener("click", rerollDraftClub);
+        $("prefSelect").addEventListener("change", () => rerollDraftClub(false));
+        $("btnRerollClub").addEventListener("click", () => rerollDraftClub(false));
         $("btnOrderCityFirst").addEventListener("click", () => {
           draftOrder = "cityFirst";
           renderDraftPreview();
@@ -2147,7 +2453,7 @@
 
         $("btnOpenSetup").addEventListener("click", () => {
           if (matchSim.running) return;
-          openSetupModal();
+          openSetupModal(false);
         });
 
         $("btnPlayMatch").addEventListener("click", () => startMatch(false));
@@ -2203,7 +2509,7 @@
         initPrefSelect();
         bindEvents();
         drawPitch();
-        openSetupModal();
+        openSetupModal(true);
       });
     })();
   </script>
